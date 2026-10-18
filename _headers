@@ -1,5 +1,5 @@
 # Cloudflare Pages _headers file
-# Hardens the API endpoint against cross-origin abuse.
+# Hardens the API endpoint against cross-origin abuse + SEO-friendly caching.
 
 # Default security headers for all responses
 /*
@@ -7,6 +7,29 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-XSS-Protection: 1; mode=block
+
+# Long-cache static assets (1 year). Webp/jpg/png don't change between deploys.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache styles.css and script.js for a day (so updates pick up quickly)
+/styles.css
+  Cache-Control: public, max-age=86400, must-revalidate
+/script.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# Cache manifest and sitemap for an hour
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600, must-revalidate
+/sitemap.xml
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Never cache the HTML itself (so updates are picked up immediately)
+/index.html
+  Cache-Control: no-cache, must-revalidate
+/
+  Cache-Control: no-cache, must-revalidate
 
 # CORS policy for the API endpoint — only same-origin POST is allowed.
 # (The function itself also does an Origin check; this is a defense-in-depth layer.)

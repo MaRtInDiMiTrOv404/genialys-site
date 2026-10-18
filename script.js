@@ -1,6 +1,7 @@
 /* ====================================================================
    Genialys Peptide Serum — Sales-Optimized Landing Page
    JavaScript: cart, bundles, checkout, gallery, sticky CTA, UX
+   Bug-fixed version (body scroll lock, mobile nav, ESC handler, etc.)
    ==================================================================== */
 
 (function () {
@@ -39,8 +40,12 @@
         const thumbs = $$('.thumb');
         thumbs.forEach((t) => {
             t.addEventListener('click', () => {
-                thumbs.forEach((x) => x.classList.remove('active'));
+                thumbs.forEach((x) => {
+                    x.classList.remove('active');
+                    x.setAttribute('aria-selected', 'false');
+                });
                 t.classList.add('active');
+                t.setAttribute('aria-selected', 'true');
                 main.style.opacity = '0';
                 setTimeout(() => {
                     main.src = t.dataset.img;
@@ -52,17 +57,32 @@
 
     /* ============================================================
        CART: open / close / render / count
+       — Bug fix: track cartOpen / checkoutOpen separately so closing
+         one overlay does NOT restore body scroll while the other is
+         still visible.
        ============================================================ */
+    let cartOpen = false;
+    let checkoutOpen = false;
+
+    const lockScroll = () => { document.body.style.overflow = 'hidden'; };
+    const maybeUnlockScroll = () => {
+        if (!cartOpen && !checkoutOpen) {
+            document.body.style.overflow = '';
+        }
+    };
+
     function openCart() {
+        cartOpen = true;
         $('#cartDrawer').classList.add('is-open');
         $('#cartOverlay').classList.add('is-open');
-        document.body.style.overflow = 'hidden';
+        lockScroll();
     }
 
     function closeCart() {
+        cartOpen = false;
         $('#cartDrawer').classList.remove('is-open');
         $('#cartOverlay').classList.remove('is-open');
-        document.body.style.overflow = '';
+        maybeUnlockScroll();
     }
 
     function addToCart(bundleId) {
@@ -70,7 +90,7 @@
         if (!b) return;
         const existing = STATE.cart.find((i) => i.id === b.id);
         if (existing) {
-            existing.count += 1; // increase line count (one more bundle of same type)
+            existing.count += 1;
         } else {
             STATE.cart.push({ ...b, count: 1 });
         }
@@ -87,12 +107,10 @@
         updateCartCount();
     }
 
-    // Total price = sum(price * count) — `price` is already the discounted bundle total
     function cartTotal() {
         return STATE.cart.reduce((sum, i) => sum + i.price * i.count, 0);
     }
 
-    // Total bottles in cart = sum(units * count)
     function cartCount() {
         return STATE.cart.reduce((sum, i) => sum + i.units * i.count, 0);
     }
@@ -112,20 +130,19 @@
             const countLabel = i.count > 1 ? `${i.count} × ${i.name}` : i.name;
             return `
                 <div class="cart-line" data-id="${i.id}">
-                    <img src="${i.image}" alt="${escapeHtml(i.name)}">
+                    <img src="${i.image}" alt="${escapeHtml(i.name)}" width="56" height="56">
                     <div class="cart-line-info">
                         <h4>${escapeHtml(countLabel)}</h4>
                         <small>${bottles} серума общо · ${money(i.price)} / пакет</small>
                     </div>
                     <div class="cart-line-actions">
                         <span class="cart-line-price">${money(lineTotal)}</span>
-                        <button class="cart-line-remove" data-remove="${i.id}">Премахни</button>
+                        <button type="button" class="cart-line-remove" data-remove="${i.id}">Премахни</button>
                     </div>
                 </div>
             `;
         }).join('');
 
-        // Wire remove buttons
         $$('.cart-line-remove', body).forEach((btn) => {
             btn.addEventListener('click', () => removeFromCart(btn.dataset.remove));
         });
@@ -152,13 +169,17 @@
         renderOrderSummary();
         $('#checkoutModal').classList.add('is-open');
         $('#modalOverlay').classList.add('is-open');
-        document.body.style.overflow = 'hidden';
+        checkoutOpen = true;
+        lockScroll();
+        // Focus first field for accessibility
+        setTimeout(() => $('#cf-name') && $('#cf-name').focus(), 120);
     }
 
     function closeCheckout() {
+        checkoutOpen = false;
         $('#checkoutModal').classList.remove('is-open');
         $('#modalOverlay').classList.remove('is-open');
-        document.body.style.overflow = '';
+        maybeUnlockScroll();
     }
 
     function renderOrderSummary() {
@@ -196,18 +217,6 @@
     }
 
     /* ============================================================
-       SERVER-VALIDATED PRODUCT CATALOG
-       The Cloudflare Function uses the SAME catalog to recompute
-       the total. Client prices are only used for display — the
-       server is the source of truth. NEVER trust client totals.
-       ============================================================ */
-    const SERVER_CATALOG = {
-        'genialys-1': { name: 'Genialys Peptide Serum · 1 брой', units: 1, price: 29.00 },
-        'genialys-2': { name: 'Genialys Peptide Serum · 2 броя', units: 2, price: 49.00 },
-        'genialys-3': { name: 'Genialys Peptide Serum · 3 броя', units: 3, price: 69.00 },
-    };
-
-    /* ============================================================
        SUBMIT CHECKOUT — POST to /api/order (Cloudflare Pages Function)
        ============================================================ */
     async function submitCheckout(e) {
@@ -222,11 +231,17 @@
             return;
         }
 
+        // Client-side required field check (better UX)
+        if (!formData.name || !formData.phone || !formData.city || !formData.address || !formData.courier || !formData.payment) {
+            toast('Моля попълнете всички задължителни полета.');
+            return;
+        }
+
         // Build the order payload — client sends only the bundle IDs + counts.
         // The server recomputes prices from its own catalog to prevent tampering.
         const items = STATE.cart.map((i) => ({
-            id: i.id,        // e.g. "genialys-2"
-            count: i.count,  // how many of this bundle
+            id: i.id,
+            count: i.count,
         }));
 
         const payload = {
@@ -315,12 +330,19 @@
     }
 
     /* ============================================================
-       STICKY MOBILE CTA
+       STICKY MOBILE CTA — with no-JS fallback removal
        ============================================================ */
     function initStickyCta() {
         const cta = $('#stickyCta');
         const bundlesSection = $('#bundles');
         if (!cta || !bundlesSection) return;
+        // Remove the no-JS fallback class so JS-controlled visibility takes over.
+        cta.classList.remove('no-js-fallback');
+        if (!('IntersectionObserver' in window)) {
+            // Old browser — keep sticky CTA always visible on mobile.
+            cta.classList.add('no-js-fallback');
+            return;
+        }
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -364,11 +386,11 @@
         );
         items.forEach((el) => io.observe(el));
 
-        // Safety net: if any item is still pending after 1500ms (e.g., user hasn't scrolled),
+        // Safety net: if any item is still pending after 2500ms (e.g., user hasn't scrolled),
         // reveal everything so nothing stays hidden.
         setTimeout(() => {
             items.forEach((el) => el.classList.add('is-revealed'));
-        }, 1500);
+        }, 2500);
     }
 
     /* ============================================================
@@ -405,7 +427,6 @@
 
     /* ============================================================
        HERO BUNDLE SELECTOR — interactive radio-style cards
-       Lets users pick bundle directly in hero (no scroll needed)
        ============================================================ */
     let selectedBundle = '2'; // default: most popular (matches HTML pre-selected)
 
@@ -462,10 +483,57 @@
                         e.preventDefault();
                         const top = target.getBoundingClientRect().top + window.scrollY - 70;
                         window.scrollTo({ top, behavior: 'smooth' });
+                        closeMobileNav();
                     }
                 }
             });
         });
+    }
+
+    /* ============================================================
+       MOBILE NAV — hamburger menu
+       ============================================================ */
+    let mobileNavOpen = false;
+
+    function openMobileNav() {
+        mobileNavOpen = true;
+        const nav = $('#mobileNav');
+        const toggle = $('#navToggle');
+        if (nav) {
+            nav.classList.add('is-open');
+            nav.setAttribute('aria-hidden', 'false');
+        }
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', 'true');
+        }
+        lockScroll();
+    }
+
+    function closeMobileNav() {
+        mobileNavOpen = false;
+        const nav = $('#mobileNav');
+        const toggle = $('#navToggle');
+        if (nav) {
+            nav.classList.remove('is-open');
+            nav.setAttribute('aria-hidden', 'true');
+        }
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+        // Only restore scroll if no other overlay is open
+        if (!cartOpen && !checkoutOpen) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    function initMobileNav() {
+        const toggle = $('#navToggle');
+        if (toggle) {
+            toggle.addEventListener('click', () => {
+                if (mobileNavOpen) closeMobileNav();
+                else openMobileNav();
+            });
+        }
     }
 
     /* ============================================================
@@ -492,6 +560,7 @@
         initStickyCta();
         initReveal();
         initBundleSelector();
+        initMobileNav();
 
         // Cart open/close
         $('#cartBtn').addEventListener('click', openCart);
@@ -507,11 +576,12 @@
             btn.addEventListener('click', () => addToCart(btn.dataset.bundle));
         });
 
-        // ESC closes modals
+        // ESC closes all overlays (cart + modal + mobile nav)
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeCart();
                 closeCheckout();
+                closeMobileNav();
             }
         });
 

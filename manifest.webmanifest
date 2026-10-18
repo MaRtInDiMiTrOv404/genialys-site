@@ -1,0 +1,59 @@
+{
+  "name": "Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA",
+  "short_name": "Genialys",
+  "description": "Корейски серум с пептиди и Salmon DNA 30мл. Стимулира колагена, намалява бръчките, изравнява тена. 37,000+ доволни клиенти.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF6F4",
+  "theme_color": "#C97D83",
+  "orientation": "portrait-primary",
+  "lang": "bg-BG",
+  "dir": "ltr",
+  "categories": ["beauty", "health", "shopping"],
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Поръчай Genialys",
+      "short_name": "Поръчай",
+      "description": "Избери своя пакет и поръчай",
+      "url": "/?action=order#bundles"
+    },
+    {
+      "name": "Съставки",
+      "short_name": "Съставки",
+      "description": "Виж активните съставки на серума",
+      "url": "/#ingredients"
+    },
+    {
+      "name": "Ревюта",
+      "short_name": "Ревюта",
+      "description": "Прочети клиентски ревюта",
+      "url": "/#reviews"
+    }
+  ]
+}

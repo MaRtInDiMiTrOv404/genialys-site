@@ -1,229 +1,109 @@
-# Genialys Peptide Serum — Premium Static Landing Page + Telegram Order API
+# Genialys Peptide Serum — Static Site (HTML + CSS + JS)
 
-Премиум статичен sales-optimized landing page с интегрирана количка, която изпраща поръчките директно до вашия Telegram акаунт чрез Cloudflare Pages Functions.
+A sales-optimized landing page for the Genialys Peptide Serum product.
+Pure static site — no build step required. Host it on any static host
+(Cloudflare Pages, Netlify, Vercel, GitHub Pages, S3, Nginx, etc.).
 
-## Структура
+## ✨ Features
 
-```
-genialys-site/
-├── index.html              # Single-page лендинг с интегриран bundle selector
-├── styles.css              # Премиум дизайн (soft-pink, glassmorphism, modern SVG icons)
-├── script.js               # Количка, bundle selector, checkout → POST /api/order
-├── _headers                # Security headers + CORS за /api/*
-├── _routes.json            # Казва на Cloudflare кои пътища са Functions
-├── .nojekyll               # За GitHub Pages съвместимост
-├── .gitignore              # Игнорира .env, .dev.vars, node_modules
-├── wrangler.toml           # Конфиг за локален тест с wrangler
-├── .dev.vars.example       # Template за локални env vars (копирай в .dev.vars)
-├── assets/                 # 10 креатива от genialys.store
-├── functions/
-│   └── api/
-│       └── order.js        # ⭐ Cloudflare Pages Function — изпраща в Telegram
-└── README.md               # Този файл
-```
+- **Pure HTML + CSS + JS** — no framework, no build step, no Node runtime required.
+- **SEO-ready for crawlers/bots:**
+  - 5 JSON-LD structured-data blocks: `Organization`, `WebSite`, `Product` (with 3 Offers + `AggregateRating` + 3 `Review`s), `BreadcrumbList`, `FAQPage` (7 Q&As).
+  - Full Open Graph + Twitter Card meta tags with absolute image URLs.
+  - `<link rel="canonical">`, `<link rel="alternate" hreflang="bg-BG">`, `<link rel="sitemap">`.
+  - `robots.txt` (allows Googlebot/Bingbot/Twitter/Facebook/WhatsApp/Telegram/etc + sitemap).
+  - `sitemap.xml` (7 URLs with priority/changefreq).
+  - `manifest.webmanifest` (PWA manifest with maskable icons + shortcuts).
+  - Theme-color, color-scheme, application-name, robots meta, googlebot meta.
+- **Mobile-first responsive design:**
+  - Hamburger menu replaces desktop nav below 720px.
+  - Sticky bottom CTA respects iOS safe-area-inset-bottom.
+  - Larger touch targets (≥44px) on mobile.
+  - No horizontal overflow at any viewport size.
+  - Bundle selector wraps to two rows on very narrow phones (<380px).
+- **Bug-fixed cart/checkout logic:**
+  - Body-scroll-lock tracking — closing one overlay no longer restores scroll while another overlay is still open.
+  - ESC closes all overlays (cart drawer + checkout modal + mobile nav).
+  - Sticky-CTA no-JS fallback — visible even if IntersectionObserver fails.
+  - Modal focus management (auto-focus first field on open).
+- **Accessibility:**
+  - Skip link for screen readers.
+  - `aria-modal`, `role="dialog"`, `aria-labelledby` on the checkout modal.
+  - `role="tablist"` + `role="tab"` + `aria-selected` on the hero gallery.
+  - `role="radiogroup"` + `role="radio"` + `aria-checked` on the bundle selector.
+  - `role="status"` + `aria-live="polite"` on the toast.
+  - `autocomplete` on all form fields (name/tel/address-level2/street-address).
+  - `:focus-visible` outlines on all interactive elements.
+  - `prefers-reduced-motion` support (disables animations + announcement bar scroll).
+  - Print-friendly CSS.
 
-## 🚀 Бърз старт за Cloudflare Pages
+## 📁 Files
 
-### Стъпка 1: Качване на сайта
+| File | Purpose |
+|------|---------|
+| `index.html` | The full landing page (server-rendered HTML, ~1100 lines). |
+| `styles.css` | The stylesheet (~2800 lines, mobile-first responsive). |
+| `script.js` | The cart/checkout/gallery/bundle-selector logic (vanilla JS, no dependencies). |
+| `assets/` | Product images (webp + jpg + png logo). |
+| `functions/api/order.js` | Cloudflare Pages Function that receives orders and forwards them to Telegram. |
+| `robots.txt` | Crawler directives + sitemap reference. |
+| `sitemap.xml` | XML sitemap (7 URLs). |
+| `manifest.webmanifest` | PWA manifest. |
+| `_headers` | Cloudflare Pages headers (security + caching). |
+| `_routes.json` | Cloudflare Pages routes (only `/api/*` runs through the Functions runtime). |
+| `wrangler.toml` | Cloudflare Workers/Pages config (optional). |
+| `README.md` | This file. |
 
-1. Разархивирайте ZIP-а
-2. Влезте в [Cloudflare Dashboard → Pages](https://dash.cloudflare.com/?to=/:account/pages)
-3. **Create a project → Upload assets**
-4. Качете цялата папка `genialys-site/` (drag & drop)
-5. Дайте име на проекта (напр. `genialys`)
-6. **Deploy**
+## 🚀 Deploy on Cloudflare Pages
 
-След deploy ще получите URL като `https://genialys.pages.dev`.
+1. Push this folder to a Git repo (GitHub/GitLab/Bitbucket).
+2. In Cloudflare Pages → Create project → Connect to the Git repo.
+3. Build command: *(leave empty — it's already static)*
+4. Output directory: `.` (the project root)
+5. Set environment variables (Settings → Environment variables):
+   - `BOT_TOKEN` — Telegram bot token from [@BotFather](https://t.me/BotFather)
+   - `CHAT_ID` — your personal Telegram chat ID (numeric, from [@userinfobot](https://t.me/userinfobot))
+6. Deploy. Your site will be live at `https://<your-project>.pages.dev`.
+7. Update `https://genialys.pages.dev/` in `index.html`, `sitemap.xml`, `robots.txt`, and `functions/api/order.js` (`ALLOWED_ORIGINS`) to your real domain.
 
-### Стъпка 2: Намерете вашия Telegram Chat ID
+## 🧪 Local testing
 
-Трябва да знаете вашия личен Chat ID, за да може ботът да ви праща съобщения.
-
-1. Отворете Telegram и потърсете вашия бот: **@Genialys1bot**
-2. Натиснете **Start** и изпратете каквото и да е съобщение (напр. "hello")
-3. Отворете в браузъра:
-   ```
-   https://api.telegram.org/bot<TOKEN>/getUpdates
-   ```
-   (заместете `<TOKEN>` с вашия Bot Token)
-4. Търсете в JSON-а `"chat":{"id":XXXXXXXXX,"first_name":"..."}`
-5. **XXXXXXXXX** е вашият Chat ID (число, може да е негативно за групи)
-
-### Стъпка 3: Задаване на Environment Variables
-
-1. В Cloudflare Pages → вашия проект → **Settings**
-2. **Environment variables** → **Production** → **Add variable**
-3. Добавете:
-
-   | Variable name | Value |
-   |---------------|-------|
-   | `BOT_TOKEN` | `8851015854:AAEl...qMY` (вашия бот токен) |
-   | `CHAT_ID` | `123456789` (вашия личен Chat ID) |
-
-4. **Save**
-5. **Settings → Functions → Compatibility date** = `2024-09-01` (или по-нов)
-6. Задължително: **Redeploy** проекта (Settings → Builds → Retry deployment)
-
-### Стъпка 4: Тестване
-
-1. Отворете сайта: `https://<your-project>.pages.dev/`
-2. Добавете продукти в количката
-3. Натиснете "Преминаване към плащане"
-4. Попълнете формата и изпратете
-5. Трябва да получите съобщение в Telegram от вашия бот
-
-### Стъпка 5 (ВАЖНА): Регенерирайте токена
-
-⚠️ Тъй като токенът `8851015854:AAEl...qMY` беше споделен в чат, **веднага**:
-
-1. Отворете **@BotFather** в Telegram
-2. Изпратете `/revoke` → изберете вашия бот
-3. BotFather ще даде **нов** токен
-4. Обновете `BOT_TOKEN` env var в Cloudflare с новия токен
-
----
-
-## 📡 API Документация
-
-### `POST /api/order`
-
-Приема JSON с данни за поръчка, валидира ги, преизчислява цената на сървъра и изпраща форматирано съобщение до Telegram.
-
-#### Request
-
-```http
-POST /api/order
-Content-Type: application/json
-
-{
-  "ref": "GEN-AB12CD",
-  "items": [
-    { "id": "genialys-2", "count": 1 },
-    { "genialys-3": "genialys-3", "count": 1 }
-  ],
-  "customer": {
-    "name": "Мария Иванова",
-    "phone": "0888 123 456",
-    "city": "София",
-    "address": "ул. Витоша 25, ет. 3, ап. 8",
-    "courier": "econt-address",
-    "payment": "cod-cash",
-    "notes": "Звънне преди доставка"
-  },
-  "clientTotal": 118.00,
-  "placedAt": "2026-09-12T12:00:00.000Z",
-  "source": "https://genialys.pages.dev"
-}
-```
-
-#### Response (успех)
-
-```json
-{
-  "ok": true,
-  "ref": "GEN-AB12CD",
-  "total": 118.00,
-  "messageId": 42,
-  "sentAt": "2026-09-12T12:00:01.234Z"
-}
-```
-
-#### Response (грешка)
-
-```json
-{
-  "ok": false,
-  "error": "Невалиден телефон"
-}
-```
-
-HTTP статуси:
-- `200` — успех
-- `400` — невалидни данни
-- `403` — забранен origin
-- `405` — методът не е POST
-- `413` — payload твърде голям
-- `415` — Content-Type не е JSON
-- `500` — липсват env vars
-- `502` — грешка от Telegram API
-
----
-
-## 🔒 Сигурност
-
-### Какво защитаваме
-
-1. **Bot Token НИКОГА не се показва в клиентския код** — само в Cloudflare env vars
-2. **Origin check** в `order.js` — отхвърля заявки от чужди домейни
-3. **CORS headers** в `_headers` — допълнителна защита
-4. **Server-side price validation** — клиентът праща само `id` и `count`, сървърът преизчислява цената от собствения каталог
-5. **Field length limits** — всички полета са ограничени (name ≤ 80, address ≤ 200, notes ≤ 400)
-6. **Payload size limit** — 8KB max
-7. **Phone validation** — regex за валиден формат
-8. **HTML escaping** — всички данни се escape-ват преди да се изпратят в Telegram (предотвратява injection)
-
-### Какво НЕ пазим в клиента
-
-- ❌ Bot Token (само в `env.BOT_TOKEN`)
-- ❌ Chat ID (само в `env.CHAT_ID`)
-- ❌ Реални цени (клиентския total се игнорира)
-
----
-
-## 🧪 Локален тест с Wrangler
+Just open `index.html` in a browser, OR run a tiny local server:
 
 ```bash
-# 1. Инсталирайте wrangler
-npm install -g wrangler
+# Python 3
+python3 -m http.server 8000
 
-# 2. Копирайте env файла и попълнете стойностите
-cp .dev.vars.example .dev.vars
-# Редактирайте .dev.vars с реалните BOT_TOKEN и CHAT_ID
+# Bun
+bunx serve .
 
-# 3. Стартирайте локалния dev server
-cd genialys-site
-wrangler pages dev . --compatibility-date=2024-09-01
-
-# 4. Отворете http://localhost:8788
+# Node
+npx serve .
 ```
 
----
+Then visit `http://localhost:8000`.
 
-## 📦 Деплойване в GitHub + Cloudflare auto-deploy
+> The order API (`/api/order`) only runs on Cloudflare Pages. Locally,
+> submitting the checkout form will return a 404 — that's expected. To
+> test the form logic, deploy to Cloudflare Pages with the env vars set.
 
-Вместо ръчно качване, можете да свържете GitHub repo:
+## 🔒 Security notes
 
-1. Качете папката в GitHub repo (БЕЗ `.dev.vars`!)
-2. Cloudflare Pages → **Create a project → Connect to Git**
-3. Изберете repo-то
-4. Build command: (празно) — статичен сайт
-5. Build output directory: `.`
-6. Задайте env vars (BOT_TOKEN, CHAT_ID) — стъпка 3 по-горе
-7. **Save and Deploy**
+- The Cloudflare Function recomputes the order total from its own server-side catalog. Client-sent prices are ignored (only logged).
+- The function validates Origin/Referer, method, content-type, payload size, and field lengths.
+- The Telegram bot token is **never** exposed to the client — it lives only in Cloudflare environment variables.
+- All customer input is escaped before being inserted into the Telegram message body (HTML-escaped).
 
-При всеки `git push` Cloudflare ще redeploy-не автоматично.
+## 🛒 Catalog (server-side source of truth)
 
----
+| ID | Bundle | Units | Price |
+|----|--------|-------|-------|
+| `genialys-1` | 1 Серум | 1 × 30ml | €29.00 |
+| `genialys-2` | 2 Серума | 2 × 30ml | €49.00 (−15%) |
+| `genialys-3` | 3 Серума | 3 × 30ml | €69.00 (−21%) |
 
-## 🛒 Bundle цени
+Keep `BUNDLES` in `script.js` in sync with `CATALOG` in `functions/api/order.js`.
 
-| Пакет | Бройки | Цена | Спестяване | Отстъпка |
-|-------|--------|------|------------|---------|
-| 1 Серум | 1 × 30мл | €29,00 | — | 0% |
-| 2 Серума (⭐ Най-популярен) | 2 × 30мл | €49,00 | €9,00 | 15% |
-| 3 Серума (🏆 Най-добра стойност) | 3 × 30мл | €69,00 | €18,00 | 21% |
+## 📝 License
 
-⚠️ **ВАЖНО:** Ако промените цените в `script.js` (BUNDLES), **задължително** променете и същите в `functions/api/order.js` (CATALOG). Сървърът преизчислява total-а от CATALOG, така че несъответствие ще доведе до грешка при поръчка.
-
----
-
-## 📞 Контакти (от оригиналния сайт)
-
-- Телефон: **0876 966 886**
-- Куриери: Еконт и Спиди (безплатна доставка)
-- Плащане: наложен платеж
-- Гаранция: 30 дни връщане на парите + 14 дни право на връщане
-
----
-
-© 2026 Genialys · Всички права запазени
+© 2026 Genialys. All rights reserved.

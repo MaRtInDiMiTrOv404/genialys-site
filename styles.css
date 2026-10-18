@@ -508,12 +508,13 @@ h1 em, h2 em, h3 em {
     box-shadow: var(--shadow-lg);
     aspect-ratio: 4 / 5;
     border: 1px solid var(--color-border);
+    padding: 16px;
 }
 
 .hero-main-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: opacity var(--transition);
 }
 
@@ -557,13 +558,13 @@ h1 em, h2 em, h3 em {
     border: 2px solid var(--color-border);
     background: var(--color-cream);
     transition: all var(--transition);
-    padding: 0;
+    padding: 4px;
 }
 
 .thumb img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .thumb:hover {
@@ -1029,9 +1030,11 @@ h1 em, h2 em, h3 em {
 
 .results-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: 1fr;
     gap: 28px;
     align-items: stretch;
+    max-width: 880px;
+    margin: 0 auto;
 }
 
 .result-image {
@@ -1041,28 +1044,29 @@ h1 em, h2 em, h3 em {
     box-shadow: var(--shadow-md);
     border: 1px solid var(--color-border);
     min-height: 480px;
+    padding: 12px;
 }
 
 .result-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .result-image--wide {
     grid-column: 1 / 2;
-    grid-row: 1 / 3;
+    grid-row: 1 / 2;
 }
 
 .result-image--tall {
-    grid-column: 2 / 3;
-    grid-row: 1 / 2;
-    min-height: 240px;
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    min-height: 360px;
 }
 
 .result-text {
-    grid-column: 2 / 3;
-    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
     padding: 28px;
     display: flex;
     flex-direction: column;
@@ -2503,9 +2507,9 @@ button:disabled {
     .salmon-grid { grid-template-columns: 1fr; gap: 32px; }
     .salmon-image { max-width: 400px; margin: 0 auto; }
     .results-grid { grid-template-columns: 1fr; }
-    .result-image--wide { grid-column: 1 / 2; grid-row: 1 / 2; min-height: 360px; }
-    .result-image--tall { display: none; }
-    .result-text { grid-column: 1 / 2; grid-row: 2 / 3; padding: 24px; }
+    .result-image--wide { grid-column: 1 / 2; grid-row: 1 / 2; min-height: 280px; }
+    .result-image--tall { display: block; grid-column: 1 / 2; grid-row: 2 / 3; min-height: 280px; }
+    .result-text { grid-column: 1 / 2; grid-row: 3 / 4; padding: 24px; }
     .ingredients-layout { grid-template-columns: 1fr; gap: 32px; }
     .ingredients-aside { position: static; }
     .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2642,3 +2646,195 @@ body.js-ready .salmon-grid > .is-revealed {
     .header, .announcement-bar, .cart-drawer, .cart-overlay, .modal-overlay, .modal, .toast, .sticky-cta, .final-cta, .scroll-progress { display: none !important; }
     body { background: #fff; }
 }
+
+/* ====================================================================
+   MOBILE MENU (hamburger) — appears below 720px instead of hiding nav
+   ==================================================================== */
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    transition: background var(--transition);
+    z-index: 60;
+}
+.nav-toggle:hover { background: rgba(160, 64, 48, 0.08); }
+.nav-toggle .icon { width: 24px; height: 24px; }
+.nav-toggle[aria-expanded="true"] .icon-open { display: none; }
+.nav-toggle[aria-expanded="false"] .icon-close { display: none; }
+
+.mobile-nav {
+    position: fixed;
+    inset: 0;
+    background: var(--color-bg);
+    z-index: 55;
+    padding: 80px 24px 32px;
+    transform: translateX(100%);
+    transition: transform var(--transition);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.mobile-nav.is-open { transform: translateX(0); }
+.mobile-nav a {
+    padding: 16px 8px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-border);
+    transition: color var(--transition), padding-left var(--transition);
+}
+.mobile-nav a:hover, .mobile-nav a:focus-visible {
+    color: var(--color-accent-deep);
+    padding-left: 16px;
+}
+.mobile-nav a .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-accent);
+    margin-right: 8px;
+}
+
+@media (max-width: 720px) {
+    .nav-toggle { display: inline-flex; }
+}
+
+/* ====================================================================
+   MOBILE ENHANCEMENTS — touch targets, sticky CTA safe area, etc.
+   ==================================================================== */
+.sticky-cta {
+    /* Respect iOS safe-area so the CTA never covers the home indicator */
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Increase tap target sizes on mobile */
+@media (max-width: 720px) {
+    .thumb { min-height: 60px; }
+    .cart-close, .modal-close { width: 44px; height: 44px; }
+    .cart-line-remove { padding: 8px 4px; min-height: 36px; }
+    .bundle-add, .btn { min-height: 48px; }
+    .faq-item summary { min-height: 48px; padding: 16px 12px; }
+    .ing-item summary { min-height: 56px; }
+    .footer-col ul li a { display: inline-flex; padding: 4px 0; min-height: 36px; align-items: center; }
+}
+
+/* Cart drawer on small phones: full width but leave a sliver of overlay */
+@media (max-width: 480px) {
+    .cart-drawer { max-width: 100%; }
+    .cart-body, .cart-header, .cart-footer { padding-left: 18px; padding-right: 18px; }
+    .modal { max-height: 92vh; padding: 24px 16px; border-radius: var(--radius-md) !important; }
+}
+
+/* Announcement bar: shorter gap on mobile so it doesn't dominate */
+@media (max-width: 480px) {
+    .announcement-bar { font-size: 0.78rem; padding: 9px 0; }
+    .announcement-track { gap: 18px; }
+}
+
+/* Bundle selector: make price column wrap nicely on very narrow phones */
+@media (max-width: 380px) {
+    .bs-option {
+        grid-template-columns: 20px 1fr;
+        grid-template-rows: auto auto;
+    }
+    .bs-radio { grid-row: 1 / 2; }
+    .bs-info { grid-row: 1 / 2; grid-column: 2 / 3; }
+    .bs-price {
+        grid-row: 2 / 3;
+        grid-column: 2 / 3;
+        align-items: flex-start;
+        flex-direction: row;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .bs-badge { right: 8px; font-size: 0.62rem; padding: 3px 8px; }
+}
+
+/* Trust strip: keep 2 cols on phones, 3 on small tablets, 5 on desktop */
+@media (max-width: 560px) {
+    .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .trust-item p { font-size: 0.82rem; }
+}
+
+/* Hero: prevent horizontal overflow on small screens */
+@media (max-width: 380px) {
+    .hero-title { font-size: 2rem; }
+    .hero-thumbs { gap: 6px; }
+    .hero-quick-benefits { padding: 16px; }
+    .hero-quick-benefits li { font-size: 0.88rem; }
+}
+
+/* Modal: improve mobile scrolling behaviour */
+.modal { -webkit-overflow-scrolling: touch; }
+
+/* Fix: hero-buy on very narrow phones — keep total visible above button */
+@media (max-width: 380px) {
+    .hero-buy-total { padding: 2px 2px 0; }
+    .hbt-amount { font-size: 1.6rem; }
+    .hero-buy .btn { padding: 14px 18px; font-size: 0.92rem; }
+}
+
+/* Bundle cards: ensure ribbons don't overflow on small screens */
+@media (max-width: 480px) {
+    .bundle-card { padding-top: 36px; }
+    .bundle-ribbon { font-size: 0.68rem; padding: 5px 14px; }
+}
+
+/* Better focus ring for keyboard users */
+.btn:focus-visible,
+.thumb:focus-visible,
+.cart-close:focus-visible,
+.modal-close:focus-visible,
+.nav-toggle:focus-visible,
+.bundle-add:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Skip link for screen readers */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 200;
+    background: var(--color-espresso);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.skip-link:focus {
+    left: 12px;
+    top: 12px;
+}
+
+/* Reduced motion: also disable the announcement bar scroll */
+@media (prefers-reduced-motion: reduce) {
+    .announcement-track { animation: none; }
+}
+
+/* Hydration-safe: prevent FOUC for reveal-on-scroll elements */
+body:not(.js-ready) .benefit-card,
+body:not(.js-ready) .step-card,
+body:not(.js-ready) .testimonial-card,
+body:not(.js-ready) .bundle-card,
+body:not(.js-ready) .info-card,
+body:not(.js-ready) .faq-item,
+body:not(.js-ready) .ing-item,
+body:not(.js-ready) .ing-stat,
+body:not(.js-ready) .salmon-grid > * {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* No-JS fallback: show the sticky CTA always on mobile (since IntersectionObserver may not run) */
+.sticky-cta.no-js-fallback { transform: translateY(0); }
+
+/* Header offset for anchored sections — accounts for sticky header */
+section[id], .announcement-bar + header { scroll-margin-top: 90px; }
+
