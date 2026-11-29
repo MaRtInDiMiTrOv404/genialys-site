@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Salmon DNA (PDRN) — защо се нарича младежката молекула. Как работи, какво прави за кожата ви и защо е в основата на Genialys Peptide Serum.">
+    <meta property="og:title" content="Salmon DNA (PDRN) — младежката молекула">
+    <meta property="og:type" content="article">
+    <title>Salmon DNA (PDRN) — защо се нарича "младежката молекула" | Genialys Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" type="image/webp" href="../assets/product-main.webp">
+    <style>
+        .article-hero { padding: 64px 0 40px; background: linear-gradient(135deg, #F7E1E3 0%, #EFD4D6 100%); position: relative; overflow: hidden; }
+        .article-hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(201, 125, 131, 0.18), transparent 70%); }
+        .article-hero-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; position: relative; }
+        .article-back { display: inline-flex; align-items: center; gap: 6px; color: var(--color-accent-deep); font-size: 0.88rem; font-weight: 600; margin-bottom: 24px; transition: gap var(--transition); }
+        .article-back:hover { gap: 10px; }
+        .article-back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+        .article-cat { display: inline-block; background: rgba(201, 125, 131, 0.12); color: var(--color-accent-deep); padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+        .article-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.15; margin-bottom: 16px; color: var(--color-ink); }
+        .article-hero h1 em { color: var(--color-accent); font-style: italic; }
+        .article-lead { font-size: 1.1rem; color: var(--color-ink-soft); line-height: 1.7; margin-bottom: 24px; }
+        .article-meta { display: flex; align-items: center; gap: 16px; font-size: 0.86rem; color: var(--color-ink-mute); padding: 14px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+        .article-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .article-meta svg { width: 14px; height: 14px; color: var(--color-accent); }
+        .article-body { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+        .article-body h2 { font-family: var(--font-display); font-size: 1.7rem; margin: 36px 0 14px; color: var(--color-ink); line-height: 1.25; }
+        .article-body h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 28px 0 10px; color: var(--color-accent-deep); }
+        .article-body p { font-size: 1rem; line-height: 1.75; color: var(--color-ink-soft); margin-bottom: 18px; }
+        .article-body strong { color: var(--color-ink); font-weight: 600; }
+        .article-body em { color: var(--color-accent); font-style: italic; }
+        .article-body ul, .article-body ol { margin: 14px 0 22px; padding-left: 24px; }
+        .article-body li { font-size: 0.97rem; line-height: 1.7; color: var(--color-ink-soft); margin-bottom: 8px; }
+        .article-body ul li::marker { color: var(--color-accent); }
+        .article-body ol li::marker { color: var(--color-accent); font-weight: 700; }
+        .article-callout { background: linear-gradient(135deg, rgba(201, 125, 131, 0.08), rgba(201, 162, 74, 0.06)); border-left: 3px solid var(--color-accent); padding: 20px 24px; border-radius: var(--radius-md); margin: 28px 0; }
+        .article-callout p { margin: 0; color: var(--color-ink); font-size: 1rem; }
+        .article-callout strong { color: var(--color-accent-deep); }
+        .article-cta { background: linear-gradient(135deg, var(--color-accent), var(--color-accent-deep)); color: #fff; padding: 32px 28px; border-radius: var(--radius-lg); text-align: center; margin: 40px 0 24px; }
+        .article-cta h3 { color: #fff; font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
+        .article-cta p { color: rgba(255, 255, 255, 0.92); margin-bottom: 20px; }
+        .article-cta .btn-light { background: #fff; color: var(--color-accent-deep); padding: 14px 32px; font-weight: 600; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: 8px; transition: transform var(--transition); }
+        .article-cta .btn-light:hover { transform: translateY(-2px); }
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0; }
+        .article-tag { background: var(--color-bg-alt); color: var(--color-ink-soft); padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 500; }
+        .article-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--color-border); }
+        .article-nav a { background: #fff; border: 1px solid var(--color-border); padding: 18px 20px; border-radius: var(--radius-md); transition: all var(--transition); display: block; }
+        .article-nav a:hover { border-color: var(--color-accent-soft); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .article-nav-label { font-size: 0.74rem; color: var(--color-ink-mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+        .article-nav-title { font-weight: 600; color: var(--color-ink); font-size: 0.95rem; line-height: 1.3; }
+        @media (max-width: 720px) {
+            .article-hero { padding: 48px 0 32px; }
+            .article-hero h1 { font-size: 1.8rem; }
+            .article-body { padding: 32px 18px 64px; }
+            .article-body h2 { font-size: 1.4rem; }
+            .article-nav { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<!-- Reuse SVG sprite from main site -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3c0 4 8 5 8 9s-8 5-8 9M20 3c0 4-8 5-8 9s8 5 8 9M6 6h12M6 18h12M8 12h8"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7L12 12l8.7-5M12 22V12"/></symbol>
+  </defs>
+</svg>
+
+<!-- Compact header -->
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="../index.html" class="logo" aria-label="Genialys">
+            <span class="logo-mark">G</span>
+            <span class="logo-text">Genialys</span>
+        </a>
+        <nav class="nav" aria-label="Основна навигация">
+            <a href="../index.html#benefits">Ползи</a>
+            <a href="../index.html#ingredients">Съставки</a>
+            <a href="../index.html#bundles">Цени</a>
+            <a href="../index.html#blog">Блог</a>
+        </nav>
+        <a href="../index.html#bundles" class="btn btn-primary btn-small">Купи сега</a>
+    </div>
+</header>
+
+<main>
+    <section class="article-hero">
+        <div class="article-hero-inner">
+            <a href="../index.html#blog" class="article-back">
+                <svg><use href="#i-arrow-right"/></svg>
+                Обратно към блога
+            </a>
+            <span class="article-cat">Активни съставки</span>
+            <h1>Salmon DNA (PDRN) — защо се нарича <em>"младежката молекула"</em></h1>
+            <p class="article-lead">
+                PDRN е може би най-ценната съставка в Genialys Peptide Serum. Научете какво точно представлява, как работи на клетъчно ниво и защо се ползва в най-престижните корейски козметични продукти.
+            </p>
+            <div class="article-meta">
+                <span><svg><use href="#i-package"/></svg> 5 мин четене</span>
+                <span>·</span>
+                <span>От екипа на Genialys</span>
+                <span>·</span>
+                <span>Актуализиран: Септември 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <article class="article-body">
+        <h2>Какво е Salmon DNA (PDRN)?</h2>
+        <p>
+            <strong>PDRN</strong> (полидезоксирибонуклеотид) е пречистен ДНК фрагмент, извлечен от сперматозоидите на сьомга. На пръв поглед звучи странно, но науката зад тази съставка е впечатляваща. ДНК фрагментите се извличат чрез специален процес, който отстранява всички примеси и активни протеини — остава само чистият фрагмент от нуклеотиди.
+        </p>
+        <p>
+            Това, което прави PDRN толкова ценен, е <em>98% сходство с човешката ДНК</em>. Това означава, че кожата ни веднага разпознава молекулата като "своя" и я усвоява без да предизвиква имунна реакция, алергии или раздразнения. Точно затова се ползва и в медицината за възстановяване на тъкани.
+        </p>
+
+        <h2>Как работи PDRN в кожата</h2>
+        <p>
+            Когато се нанесе върху кожата, PDRN влиза в контакт с фибробластите — клетките, които произвеждат <strong>колаген и еластин</strong>. Тези две протеини са "грата" на кожата и с възрастта тяхното производство намалява. Резултатът? Отпусната кожа, бръчки, загуба на стегнатост.
+        </p>
+        <p>
+            PDRN действа като "сигнал" към фибробластите да се събудят и да започнат да произвеждат повече колаген и еластин. Процесът е биологичен — не се намесва в естествените механизми на кожата, а просто ги стимулира да работят като млади.
+        </p>
+
+        <div class="article-callout">
+            <p><strong>Ключово:</strong> PDRN не маскира симптомите на стареене — той атакува причината. Затова резултатите се виждат бавно (3-6 седмици), но са кумулативни и дълготрайни.</p>
+        </div>
+
+        <h2>5 доказани ефекта на Salmon DNA върху кожата</h2>
+        <ol>
+            <li><strong>Стимулира производството на колаген и еластин</strong> — кожата става по-стегната и еластична</li>
+            <li><strong>Ускорява клетъчното обновяване</strong> — мъртвите клетки се сменят по-бързо, тенът изглежда по-свеж</li>
+            <li><strong>Намалява възпаленията</strong> — успокоява раздразнена и чувствителна кожа</li>
+            <li><strong>Възстановява кожната бариера</strong> — кожата задържа влагата по-добре и се предпазва от външни агресори</li>
+            <li><strong>Намалява фините линии и бръчки</strong> — особено около очите и устата</li>
+        </ol>
+
+        <h2>Защо сьомга?</h2>
+        <p>
+            Може би се питате — защо точно сьомга? Причината е в еволюцията. Сьомгата извършва едни от най-тежките еволюционни пътешествия в природата — от сладководни към соленоводни води и обратно. За да оцелее в тези екстремни условия, ДНК-то ѝ е развило изключителна устойчивост и регенеративен капацитет.
+        </p>
+        <p>
+            Когато този регенеративен потенциал се пренесе в човешката кожа, се получава ефект, който не може да се постигне с нито една синтетична съставка. Затова Salmon DNA се смята за една от най-мощните естествени съставки в съвременната козметика.
+        </p>
+
+        <h2>PDRN в корейската козметика</h2>
+        <p>
+            Корейската козметична индустрия инвестира в PDRN изследвания повече от 15 години. Първоначално се ползва само в <em>професионални мезотерапевтични процедури</em> (инжекционно). С развитието на трансдермални носители обаче, стана възможно PDRN да се достави дълбоко в кожата и през локални форми — като серуми.
+        </p>
+        <p>
+            Genialys Peptide Serum използва <strong>1% концентрация на PDRN</strong> — това е оптималното количество, което клиничните изследвания показват като ефективно за daily-use серум без риск на дразнене.
+        </p>
+
+        <h2>Кой може да ползва PDRN?</h2>
+        <p>
+            PDRN е изключително щадяща съставка и е подходяща за всички типове кожа, включително чувствителна и реактивна. Тъй като е с 98% сходство с човешката ДНК, рискът от алергична реакция е практически нулев.
+        </p>
+        <p>
+            Препоръчва се за:
+        </p>
+        <ul>
+            <li>Жени над 30, които искат да забавят признаците на стареене</li>
+            <li>Кожа с видими фини линии и бръчки</li>
+            <li>Кожа със загубена стегнатост и еластичност</li>
+            <li>Чувствителна кожа, която не понася агресивни съставки</li>
+            <li>Кожа с увреждания от слънце или замърсяване</li>
+        </ul>
+
+        <h2>Колко време отнема да видим резултати?</h2>
+        <p>
+            Според клинични проучвания на корейския производител и обратна връзка от нашите клиенти:
+        </p>
+        <ul>
+            <li><strong>Седмица 1-2:</strong> Кожата се усеща по-хидратирана и мека</li>
+            <li><strong>Седмица 3-4:</strong> Тена се изравнява, появява се сияние</li>
+            <li><strong>Седмица 6-8:</strong> Фините линии около очите се забелязват по-малко</li>
+            <li><strong>Седмица 12+:</strong> Кожата е видимо по-стегната и млада</li>
+        </ul>
+        <p>
+            Затова препоръчваме <strong>3-месечен курс</strong> (3 серума) за пълни резултати.
+        </p>
+
+        <div class="article-cta">
+            <h3>Готови да изпитате Salmon DNA?</h3>
+            <p>Genialys Peptide Serum съдържа 1% PDRN + 5 пептида + хиалуронова киселина.</p>
+            <a href="../index.html#bundles" class="btn-light">
+                Виж предложения и отстъпки
+                <svg width="18" height="18"><use href="#i-arrow-right"/></svg>
+            </a>
+        </div>
+
+        <div class="article-tags">
+            <span class="article-tag">PDRN</span>
+            <span class="article-tag">Salmon DNA</span>
+            <span class="article-tag">Анти-ейдж</span>
+            <span class="article-tag">Колаген</span>
+            <span class="article-tag">Корейска козметика</span>
+        </div>
+
+        <nav class="article-nav">
+            <a href="peptides-guide.html">
+                <div class="article-nav-label">← Предишна статия</div>
+                <div class="article-nav-title">5-те пептида в Genialys — какво прави всеки от тях</div>
+            </a>
+            <a href="results-timeline.html" style="text-align: right;">
+                <div class="article-nav-label">Следваща статия →</div>
+                <div class="article-nav-title">Какво да очаквате от Genialys — седмица по седмица</div>
+            </a>
+        </nav>
+    </article>
+</main>
+
+<!-- Footer (compact) -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom" style="border-top: none; padding: 32px 0;">
+            <p>&copy; 2026 Genialys · Всички права запазени</p>
+            <p class="footer-tagline">Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA · 30мл</p>
+        </div>
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

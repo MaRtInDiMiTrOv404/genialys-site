@@ -50,6 +50,12 @@
       "url": "/#ingredients"
     },
     {
+      "name": "Блог",
+      "short_name": "Блог",
+      "description": "Прочети статии за съставките и резултатите",
+      "url": "/#blog"
+    },
+    {
       "name": "Ревюта",
       "short_name": "Ревюта",
       "description": "Прочети клиентски ревюта",

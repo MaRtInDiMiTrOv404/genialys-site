@@ -26,6 +26,41 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://genialys.pages.dev/#blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://genialys.pages.dev/blog/salmon-dna-pdrn.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://genialys.pages.dev/blog/peptides-guide.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://genialys.pages.dev/blog/niacinamide.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://genialys.pages.dev/blog/results-timeline.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://genialys.pages.dev/blog/hyaluronic-acid.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://genialys.pages.dev/blog/korean-skincare.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://genialys.pages.dev/#reviews</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

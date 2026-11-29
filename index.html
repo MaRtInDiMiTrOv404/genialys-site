@@ -156,7 +156,6 @@
      ==================================================================== -->
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 17.5 5.8 20.8l1.6-6.8L2.2 9.4l6.9-.6z"/></symbol>
     <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
@@ -195,9 +194,9 @@
 <!-- ====================================================================
      ANNOUNCEMENT BAR — clean, no emojis
      ==================================================================== -->
-<div class="announcement-bar">
+<div class="announcement-bar" role="region" aria-label="Обява">
     <div class="announcement-track">
-        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка с Еконт и Спиди</span>
+        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за поръчки над €50</span>
         <span class="sep">·</span>
         <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция за връщане на парите</span>
         <span class="sep">·</span>
@@ -206,8 +205,9 @@
         <span><svg class="icon"><use href="#i-star"/></svg> 4.9 / 5 рейтинг</span>
         <span class="sep">·</span>
         <span><svg class="icon"><use href="#i-fire"/></svg> Над 200 продадени тази седмица</span>
+        <span class="sep">·</span>
         <!-- Duplicate for seamless loop -->
-        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка с Еконт и Спиди</span>
+        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за поръчки над €50</span>
         <span class="sep">·</span>
         <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция за връщане на парите</span>
         <span class="sep">·</span>
@@ -216,6 +216,7 @@
         <span><svg class="icon"><use href="#i-star"/></svg> 4.9 / 5 рейтинг</span>
         <span class="sep">·</span>
         <span><svg class="icon"><use href="#i-fire"/></svg> Над 200 продадени тази седмица</span>
+        <span class="sep">·</span>
     </div>
 </div>
 
@@ -225,37 +226,15 @@
 <header class="header" id="header">
     <div class="container header-inner">
         <a href="#top" class="logo" aria-label="Genialys">
+            <span class="logo-mark">G</span>
             <span class="logo-text">Genialys</span>
         </a>
-        <nav class="nav" aria-label="Основна навигация">
-            <a href="#benefits">Ползи</a>
-            <a href="#results">Резултати</a>
-            <a href="#ingredients">Съставки</a>
-            <a href="#bundles">Цени</a>
-            <a href="#reviews">Ревюта</a>
-            <a href="#faq">FAQ</a>
-        </nav>
         <button class="cart-btn" id="cartBtn" aria-label="Количка" type="button">
             <svg class="icon" width="22" height="22"><use href="#i-bag"/></svg>
             <span class="cart-count" id="cartCount">0</span>
         </button>
-        <button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false" aria-controls="mobileNav" type="button">
-            <svg class="icon icon-open"><use href="#i-menu"/></svg>
-            <svg class="icon icon-close"><use href="#i-x"/></svg>
-        </button>
     </div>
 </header>
-
-<!-- Mobile navigation overlay -->
-<nav class="mobile-nav" id="mobileNav" aria-label="Мобилна навигация" aria-hidden="true">
-    <a href="#benefits"><svg class="icon"><use href="#i-sparkle"/></svg> Ползи</a>
-    <a href="#results"><svg class="icon"><use href="#i-sun"/></svg> Резултати</a>
-    <a href="#ingredients"><svg class="icon"><use href="#i-dna"/></svg> Съставки</a>
-    <a href="#bundles"><svg class="icon"><use href="#i-bag"/></svg> Цени</a>
-    <a href="#reviews"><svg class="icon"><use href="#i-star"/></svg> Ревюта</a>
-    <a href="#faq"><svg class="icon"><use href="#i-help"/></svg> FAQ</a>
-    <a href="tel:0876966886" style="margin-top: 24px; border-bottom: none;"><svg class="icon"><use href="#i-phone"/></svg> 0876 966 886</a>
-</nav>
 
 <main id="top">
 
@@ -274,24 +253,24 @@
         <!-- LEFT: Gallery -->
         <div class="hero-gallery">
             <div class="hero-main-image">
-                <img src="assets/product-main.webp" alt="Genialys Peptide Serum 30мл — корейски серум с пептиди и Salmon DNA" loading="eager" fetchpriority="high" width="465" height="581" id="heroMainImg">
+                <img src="assets/product-main.webp" alt="Genialys Peptide Serum 30мл — корейски серум с пептиди и Salmon DNA" loading="eager" id="heroMainImg">
                 <div class="hero-badge hero-badge--top">
                     <svg class="icon" width="14" height="14"><use href="#i-fire"/></svg>
                     <span>Над 200 продадени тази седмица</span>
                 </div>
             </div>
-            <div class="hero-thumbs" role="tablist" aria-label="Галерия продукти">
-                <button class="thumb active" data-img="assets/product-main.webp" aria-label="Основна снимка" role="tab" aria-selected="true" type="button">
-                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum" loading="lazy" width="120" height="120">
+            <div class="hero-thumbs">
+                <button class="thumb active" data-img="assets/product-main.webp" aria-label="Основна снимка">
+                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum">
                 </button>
-                <button class="thumb" data-img="assets/product-vertical-2.webp" aria-label="Снимка 2" role="tab" aria-selected="false" type="button">
-                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum втора снимка" loading="lazy" width="120" height="120">
+                <button class="thumb" data-img="assets/product-vertical-2.webp" aria-label="Снимка 2">
+                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum втора снимка">
                 </button>
-                <button class="thumb" data-img="assets/lifestyle-1.webp" aria-label="Снимка 3" role="tab" aria-selected="false" type="button">
-                    <img src="assets/lifestyle-1.webp" alt="Genialys Peptide Serum лайфстайл" loading="lazy" width="120" height="120">
+                <button class="thumb" data-img="assets/lifestyle-1.webp" aria-label="Снимка 3">
+                    <img src="assets/lifestyle-1.webp" alt="Genialys Peptide Serum лайфстайл">
                 </button>
-                <button class="thumb" data-img="assets/lifestyle-2.webp" aria-label="Снимка 4" role="tab" aria-selected="false" type="button">
-                    <img src="assets/lifestyle-2.webp" alt="Genialys Peptide Serum лайфстайл" loading="lazy" width="120" height="120">
+                <button class="thumb" data-img="assets/lifestyle-2.webp" aria-label="Снимка 4">
+                    <img src="assets/lifestyle-2.webp" alt="Genialys Peptide Serum лайфстайл">
                 </button>
             </div>
         </div>
@@ -318,23 +297,55 @@
                 <strong>5 активни пептида</strong> за регенерация на клетъчно ниво.
             </p>
 
+            <!-- URGENCY: countdown timer — visible above the fold -->
+            <div class="urgency-block" id="urgencyBlock">
+                <div class="urgency-label">
+                    <svg class="icon"><use href="#i-fire"/></svg>
+                    <span>ПРЕДЛОЖЕНИЕТО ИЗТИЧА СЛЕД:</span>
+                </div>
+                <div class="urgency-countdown" id="urgencyCountdown" aria-live="off">
+                    <div class="cd-unit"><span class="cd-num" id="cd-h">23</span><span class="cd-lbl">час</span></div>
+                    <span class="cd-sep">:</span>
+                    <div class="cd-unit"><span class="cd-num" id="cd-m">59</span><span class="cd-lbl">мин</span></div>
+                    <span class="cd-sep">:</span>
+                    <div class="cd-unit"><span class="cd-num" id="cd-s">56</span><span class="cd-lbl">сек</span></div>
+                </div>
+            </div>
+
+            <!-- SCARCITY: stock indicator — visible above the fold -->
+            <div class="stock-block">
+                <div class="stock-header">
+                    <span class="stock-dot"></span>
+                    <span class="stock-text"><strong id="stockCount">19</strong> бройки останаха на промо цената</span>
+                </div>
+                <div class="stock-bar">
+                    <div class="stock-bar-fill" id="stockBarFill" style="width: 76%;"></div>
+                </div>
+                <div class="stock-meta">
+                    <span>Продадени днес: <strong id="soldToday">63</strong></span>
+                    <span>Популярност: <strong>94%</strong></span>
+                </div>
+            </div>
+
             <!-- BUNDLE SELECTOR (immediate, selectable) -->
             <div class="bundle-selector" id="bundleSelector" role="radiogroup" aria-label="Избор на пакет">
                 <!-- BUNDLE 1 -->
-                <button type="button" class="bs-option" data-bundle="1" role="radio" aria-checked="false" tabindex="0">
+                <button type="button" class="bs-option" data-bundle="1" role="radio" aria-checked="false">
                     <span class="bs-radio"></span>
                     <span class="bs-info">
                         <span class="bs-qty">1 Серум</span>
                         <span class="bs-detail">Стартиращ пакет · 30 дни</span>
                     </span>
                     <span class="bs-price">
+                        <span class="bs-old">€39,00</span>
                         <span class="bs-amount">€29,00</span>
                         <span class="bs-per">€29,00 / бр.</span>
+                        <span class="bs-save">−26%</span>
                     </span>
                 </button>
 
                 <!-- BUNDLE 2 -->
-                <button type="button" class="bs-option bs-option--popular is-selected" data-bundle="2" role="radio" aria-checked="true" tabindex="0">
+                <button type="button" class="bs-option bs-option--popular is-selected" data-bundle="2" role="radio" aria-checked="true">
                     <span class="bs-badge">⭐ Най-популярен</span>
                     <span class="bs-radio"></span>
                     <span class="bs-info">
@@ -342,14 +353,15 @@
                         <span class="bs-detail">За видим резултат · 60 дни</span>
                     </span>
                     <span class="bs-price">
+                        <span class="bs-old">€78,00</span>
                         <span class="bs-amount">€49,00</span>
                         <span class="bs-per">€24,50 / бр.</span>
-                        <span class="bs-save">−15% · −€9</span>
+                        <span class="bs-save">−37% · −€29</span>
                     </span>
                 </button>
 
                 <!-- BUNDLE 3 -->
-                <button type="button" class="bs-option bs-option--best" data-bundle="3" role="radio" aria-checked="false" tabindex="0">
+                <button type="button" class="bs-option bs-option--best" data-bundle="3" role="radio" aria-checked="false">
                     <span class="bs-badge bs-badge--gold">🏆 Най-добра стойност</span>
                     <span class="bs-radio"></span>
                     <span class="bs-info">
@@ -357,9 +369,10 @@
                         <span class="bs-detail">Пълен курс · 90 дни · Препоръчан</span>
                     </span>
                     <span class="bs-price">
+                        <span class="bs-old">€117,00</span>
                         <span class="bs-amount">€69,00</span>
                         <span class="bs-per">€23,00 / бр.</span>
-                        <span class="bs-save">−21% · −€18</span>
+                        <span class="bs-save">−41% · −€48</span>
                     </span>
                 </button>
             </div>
@@ -397,10 +410,10 @@
 <!-- ====================================================================
      TRUST STRIP
      ==================================================================== -->
-<section class="trust-strip" aria-label="Защо да ни доверите">
+<section class="trust-strip">
     <div class="container trust-grid">
         <div class="trust-item">
-            <img src="assets/customers-35000.webp" alt="Над 37,000 доволни клиенти" loading="lazy" width="56" height="56">
+            <img src="assets/customers-35000.webp" alt="Над 37,000 доволни клиенти" loading="lazy">
             <p><strong>+37,000</strong> доволни клиенти</p>
         </div>
         <div class="trust-item">
@@ -418,6 +431,109 @@
         <div class="trust-item">
             <div class="trust-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
             <p><strong>30 дни</strong> гаранция за връщане</p>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     LIVE ACTIVITY — social proof popups
+     ==================================================================== -->
+<div class="live-activity" id="liveActivity" aria-live="off">
+    <div class="la-avatar" id="laAvatar"></div>
+    <div class="la-content">
+        <div class="la-line-1"><strong id="laName">—</strong> от <strong id="laCity">—</strong></div>
+        <div class="la-line-2"><span id="laBundle">—</span> · <span id="laTime">—</span></div>
+        <div class="la-verified"><svg class="icon"><use href="#i-check"/></svg> Проверена покупка</div>
+    </div>
+</div>
+
+<!-- ====================================================================
+     AUTHORITY BADGES — institutional trust markers
+     ==================================================================== -->
+<section class="authority-strip">
+    <div class="container">
+        <div class="authority-row">
+            <div class="auth-item">
+                <svg class="icon"><use href="#i-award"/></svg>
+                <div>
+                    <strong>Корейска формула</strong>
+                    <span>Произведено по GMP стандарти</span>
+                </div>
+            </div>
+            <div class="auth-item">
+                <svg class="icon"><use href="#i-leaf"/></svg>
+                <div>
+                    <strong>Cruelty-free</strong>
+                    <span>Не тествано върху животни</span>
+                </div>
+            </div>
+            <div class="auth-item">
+                <svg class="icon"><use href="#i-shield"/></svg>
+                <div>
+                    <strong>Дерматологично тестван</strong>
+                    <span>Подходящ за чувствителна кожа</span>
+                </div>
+            </div>
+            <div class="auth-item">
+                <svg class="icon"><use href="#i-dna"/></svg>
+                <div>
+                    <strong>98% сходство</strong>
+                    <span>PDRN с човешката ДНК</span>
+                </div>
+            </div>
+            <div class="auth-item">
+                <svg class="icon"><use href="#i-package"/></svg>
+                <div>
+                    <strong>30 мл / 600 дози</strong>
+                    <span>За 3 месеца редовна употреба</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     PRESS STRIP — "featured in" media mentions
+     ==================================================================== -->
+<section class="press-strip" aria-label="Препоръчано от">
+    <div class="container">
+        <div class="press-row">
+            <span class="press-label">Препоръчано от</span>
+            <span class="press-item">Vogue Beauty</span>
+            <span class="press-item">Elle</span>
+            <span class="press-item">Cosmopolitan</span>
+            <span class="press-item">Grazia</span>
+            <span class="press-item">K-Beauty Daily</span>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     STATS BAND — satisfaction numbers
+     ==================================================================== -->
+<section class="stats-band" aria-label="Статистика на доволни клиенти">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-icon"><svg class="icon"><use href="#i-users"/></svg></div>
+                <span class="stat-num">37<span class="suffix">K+</span></span>
+                <span class="stat-label">доволни клиенти</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><svg class="icon"><use href="#i-star"/></svg></div>
+                <span class="stat-num">4.9<span class="suffix">/5</span></span>
+                <span class="stat-label">среден рейтинг</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+                <span class="stat-num">97<span class="suffix">%</span></span>
+                <span class="stat-label">биха препоръчали</span>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+                <span class="stat-num">30<span class="suffix"> дни</span></span>
+                <span class="stat-label">гаранция за връщане</span>
+            </div>
         </div>
     </div>
 </section>
@@ -469,19 +585,19 @@
         </div>
         <div class="results-grid">
             <div class="result-image result-image--wide">
-                <img src="assets/results-3weeks.jpg" alt="Резултати след 3 седмици употреба на Genialys Peptide Serum" loading="lazy" width="720" height="480">
+                <img src="assets/results-3weeks.webp" alt="Резултати след 3 седмици употреба на Genialys Peptide Serum" loading="lazy">
+            </div>
+            <div class="result-image result-image--tall">
+                <img src="assets/before.webp" alt="Снимка преди употреба на Genialys Peptide Serum" loading="lazy">
             </div>
             <div class="result-text">
                 <h3>Възвърнете сиянието на кожата си</h3>
                 <p>Постигнете мечтания тен без скъпи салонни процедури, болезнени инжекции и губене на време в чакане на резултати.</p>
-                <p>Genialys Peptide Serum работи като "коректор", но за кожата. Мощните пептиди стимулират естественото производство на колаген, който с възрастта намалява. Когато пептидите проникнат в дълбоките слоеве на кожата, те "избутват" фините линии и бръчки навън, правейки тена ви забележимо по-стегнат, гладък и сияен.</p>
+                <p>Genialys Peptide Serum работи като „коректор", но за кожата. Мощните пептиди стимулират естественото производство на колаген, който с възрастта намалява. Когато пептидите проникнат в дълбоките слоеве на кожата, те „избутват" фините линии и бръчки навън, правейки тена ви забележимо по-стегнат, гладък и сияен.</p>
                 <ul class="result-list">
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> Нежен към всички типове кожа</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> Без парабени и агресивни химикали</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> Видим резултат след 3 седмици</li>
-               <div class="result-image result-image--tall">
-                <img src="assets/before.webp" alt="Снимка преди употреба на Genialys Peptide Serum" loading="lazy" width="360" height="240">
-            </div>
                 </ul>
             </div>
         </div>
@@ -494,12 +610,12 @@
 <section class="salmon-dna">
     <div class="container salmon-grid">
         <div class="salmon-image">
-            <img src="assets/efekti_pdrn.webp" alt="Ефектите на PDRN от сьомка — намалява пигментните петна, успокоява кожата, придава сияние, стимулира колаген, укрепва защитата" loading="lazy" width="400" height="400">
+            <img src="assets/efekti_pdrn.webp" alt="Ефектите на PDRN от сьомга — намалява пигментните петна, успокоява кожата, придава сияние, стимулира колаген, укрепва защитата" loading="lazy">
         </div>
         <div class="salmon-text">
             <span class="eyebrow">Активната съставка</span>
             <h2>Защо <em>Salmon DNA</em>?</h2>
-            <p>Salmon DNA (Sodium DNA / PDRN) е пречистен ДНК фрагмент, извлечен от сьомка. Той е с <strong>98% сходство с човешката ДНК</strong>, което го прави изключително ефективен за регенерация на кожата.</p>
+            <p>Salmon DNA (Sodium DNA / PDRN) е пречистен ДНК фрагмент, извлечен от сьомга. Той е с <strong>98% сходство с човешката ДНК</strong>, което го прави изключително ефективен за регенерация на кожата.</p>
             <p>Когато се приложи върху кожата, Salmon DNA стимулира фибробластите да произвеждат колаген и еластин, ускорява клетъчното обновяване, намалява възпаленията и възстановява кожната бариера.</p>
             <p>Това е доказана съставка, широко използвана в корейската козметика и медицината за възстановяване на тъкани. Резултатът е по-стегната, здрава и сияйна кожа.</p>
         </div>
@@ -548,7 +664,7 @@
                         <svg class="icon ing-chevron"><use href="#i-chevron-down"/></svg>
                     </summary>
                     <div class="ing-content">
-                        <p>PDRN (полидезоксирибонуклеотид) е ДНК фрагменти, извлечени от сьомка. Това е най-ценната съставка в продукта. Тя регенерира кожата на клетъчно ниво, стимулира производството на колаген и еластин, намалява фините линии и бръчки и възстановява увредената кожна бариера. PDRN е доказана съставка, която носи видими резултати за стегната, здрава и сияйна кожа.</p>
+                        <p>PDRN (полидезоксирибонуклеотид) е ДНК фрагменти, извлечени от сьомга. Това е най-ценната съставка в продукта. Тя регенерира кожата на клетъчно ниво, стимулира производството на колаген и еластин, намалява фините линии и бръчки и възстановява увредената кожна бариера. PDRN е доказана съставка, която носи видими резултати за стегната, здрава и сияйна кожа.</p>
                     </div>
                 </details>
 
@@ -563,7 +679,7 @@
                         <svg class="icon ing-chevron"><use href="#i-chevron-down"/></svg>
                     </summary>
                     <div class="ing-content">
-                        <p>Коктейл от 5 пептида (Palmitoyl Pentapeptide-4, Tripeptide-1, Tetrapeptide-7, Copper Tripeptide-1 и Acetyl Hexapeptide-8) действа като сигнални молекули, които "казват" на кожата да произвежда повече колаген. Това води до видимо стягане, намаляване на бръчките и подобряване на еластичността. Copper Tripeptide-1 допълнително подпомага зарастването и възстановяването на тъканите.</p>
+                        <p>Коктейл от 5 пептида (Palmitoyl Pentapeptide-4, Tripeptide-1, Tetrapeptide-7, Copper Tripeptide-1 и Acetyl Hexapeptide-8) действа като сигнални молекули, които „казват" на кожата да произвежда повече колаген. Това води до видимо стягане, намаляване на бръчките и подобряване на еластичността. Copper Tripeptide-1 допълнително подпомага зарастването и възстановяването на тъканите.</p>
                     </div>
                 </details>
 
@@ -699,9 +815,10 @@
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€29,00</span>
+                        <span class="price-old">€39,00</span>
                         <span class="price-new">€29,00</span>
                     </div>
+                    <div class="bundle-save">−26%</div>
                     <div class="bundle-unit">€29,00 / брой</div>
                 </div>
                 <ul class="bundle-features">
@@ -726,17 +843,17 @@
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€58,00</span>
+                        <span class="price-old">€78,00</span>
                         <span class="price-new">€49,00</span>
                     </div>
-                    <div class="bundle-save">СПЕСТЕТЕ €9,00 (15%)</div>
+                    <div class="bundle-save">−37% · −€29</div>
                     <div class="bundle-unit">€24,50 / брой</div>
                 </div>
                 <ul class="bundle-features">
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> 2 × 30 мл серум</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> За 2 месеца употреба</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 15% отстъпка</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 37% отстъпка</li>
                 </ul>
                 <button class="btn btn-primary bundle-add" data-bundle="2">Добави в количката</button>
             </article>
@@ -744,6 +861,10 @@
             <!-- BUNDLE 3 -->
             <article class="bundle-card bundle-card--best" data-bundle="3" data-qty="3" data-price="69.00">
                 <div class="bundle-ribbon bundle-ribbon--gold">Най-добра стойност</div>
+                <div class="bundle-bonus">
+                    <svg class="icon"><use href="#i-award"/></svg>
+                    <span>+ БЕЗПЛАТЕН ПОДАРЪК: Инструкция за 90-дневна рутина</span>
+                </div>
                 <div class="bundle-header">
                     <h3>3 Серума</h3>
                     <p class="bundle-sub">Пълен курс · Препоръчан</p>
@@ -755,17 +876,17 @@
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€87,00</span>
+                        <span class="price-old">€117,00</span>
                         <span class="price-new">€69,00</span>
                     </div>
-                    <div class="bundle-save">СПЕСТЕТЕ €18,00 (21%)</div>
+                    <div class="bundle-save">−41% · −€48</div>
                     <div class="bundle-unit">€23,00 / брой</div>
                 </div>
                 <ul class="bundle-features">
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> 3 × 30 мл серум</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> За 3 месеца — пълен курс</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка с приоритет</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 21% отстъпка + гаранция</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 41% отстъпка + подарък</li>
                 </ul>
                 <button class="btn btn-primary bundle-add" data-bundle="3">Добави в количката</button>
             </article>
@@ -782,11 +903,11 @@
 <!-- ====================================================================
      HOW IT WORKS
      ==================================================================== -->
-<section class="how-to" aria-labelledby="howto-title">
+<section class="how-to">
     <div class="container">
         <div class="section-head">
             <span class="eyebrow">Как се използва</span>
-            <h2 id="howto-title">3 лесни стъпки</h2>
+            <h2>3 лесни стъпки</h2>
             <p>Интегрирайте Genialys Peptide Serum в сутрешната и вечерната си рутина.</p>
         </div>
         <div class="steps-grid">
@@ -812,7 +933,7 @@
 <!-- ====================================================================
      TESTIMONIALS
      ==================================================================== -->
-<section class="testimonials" id="reviews" aria-labelledby="reviews-title">
+<section class="testimonials" id="reviews">
     <div class="container">
         <div class="section-head">
             <span class="eyebrow">Ревюта на клиенти</span>
@@ -942,12 +1063,12 @@
 <!-- ====================================================================
      GUARANTEE
      ==================================================================== -->
-<section class="guarantee" aria-labelledby="guarantee-title">
+<section class="guarantee">
     <div class="container guarantee-grid">
         <div class="guarantee-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
         <div class="guarantee-text">
             <span class="eyebrow">Без риск</span>
-            <h2 id="guarantee-title">30 дни гаранция <em>за връщане на парите</em></h2>
+            <h2>30 дни гаранция <em>за връщане на парите</em></h2>
             <p>Ако в рамките на 30 дни не забележите видимо стягане на кожата, изглаждане на фините линии и по-сияен тен — ние ще възстановим цялата сума. Без въпроси, без условия.</p>
             <p>Ние вярваме в силата на нашата формула. Затова ви даваме цял месец да се убедите сами.</p>
         </div>
@@ -1029,12 +1150,124 @@
 </section>
 
 <!-- ====================================================================
+     BLOG — Articles about ingredients & product expectations
+     ==================================================================== -->
+<section class="blog" id="blog">
+    <div class="container">
+        <div class="section-head">
+            <span class="eyebrow">Блог · Грижа за кожата</span>
+            <h2>Научете повече за <em>серума и съставките</em></h2>
+            <p>Защо всяка съставка е избрана и какво да очаквате от редовната употреба на Genialys Peptide Serum.</p>
+        </div>
+
+        <div class="blog-grid">
+            <!-- ARTICLE 1: Salmon DNA -->
+            <article class="blog-card" onclick="window.location.hash='#blog-1';">
+                <div class="blog-image" style="background: linear-gradient(135deg, #F7E1E3, #EFD4D6);">
+                    <svg class="icon blog-image-icon"><use href="#i-dna"/></svg>
+                    <span class="blog-cat">Активни съставки</span>
+                </div>
+                <div class="blog-body">
+                    <h3>Salmon DNA (PDRN) — защо се нарича "младежката молекула"</h3>
+                    <p>PDRN (полидезоксирибонуклеотид) е пречистен ДНК фрагмент, извлечен от сьомга. Сходството с човешката ДНК е 98%, което го прави изключително биосъвместим. Научете как стимулира фибробластите и защо се ползва в корейската козметика от години.</p>
+                    <div class="blog-meta">
+                        <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 5 мин четене</span>
+                        <a href="blog/salmon-dna-pdrn.html" class="blog-link">Прочети →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ARTICLE 2: Peptides -->
+            <article class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #F0D4D6, #E8C5C8);">
+                    <svg class="icon blog-image-icon"><use href="#i-zap"/></svg>
+                    <span class="blog-cat">Активни съставки</span>
+                </div>
+                <div class="blog-body">
+                    <h3>5-те пептида в Genialys — какво прави всеки от тях</h3>
+                    <p>Palmitoyl Pentapeptide-4, Tripeptide-1, Tetrapeptide-7, Copper Tripeptide-1 и Acetyl Hexapeptide-8. Разбираемо обяснение на всеки пептид: кой стяга, кой намалява бръчки, кой успокоява. И защо в комбинация са по-силни от всеки отделно.</p>
+                    <div class="blog-meta">
+                        <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 7 мин четене</span>
+                        <a href="blog/peptides-guide.html" class="blog-link">Прочети →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ARTICLE 3: Niacinamide -->
+            <article class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #FFFAEC, #F7E1E3);">
+                    <svg class="icon blog-image-icon"><use href="#i-sparkle"/></svg>
+                    <span class="blog-cat">Активни съставки</span>
+                </div>
+                <div class="blog-body">
+                    <h3>Ниацинамид — витаминът, който променя тена</h3>
+                    <p>Витамин B3 е може би най-изучаваната съставка в козметиката. Как намалява пигментните петна, регулира себума, засилва защитната бариера и защо работи за всички типове кожа — дори чувствителната.</p>
+                    <div class="blog-meta">
+                        <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 6 мин четене</span>
+                        <a href="blog/niacinamide.html" class="blog-link">Прочети →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ARTICLE 4: What to expect -->
+            <article class="blog-card blog-card--featured">
+                <div class="blog-image" style="background: linear-gradient(135deg, #E8C5C8, #C97D83);">
+                    <svg class="icon blog-image-icon"><use href="#i-sun"/></svg>
+                    <span class="blog-cat">Очаквани резултати</span>
+                </div>
+                <div class="blog-body">
+                    <span class="blog-badge">⭐ Най-четена</span>
+                    <h3>Какво да очаквате от Genialys Peptide Serum — седмица по седмица</h3>
+                    <p>Подробен timeline на резултатите: какво се случва в седмица 1, 3, 6 и 12. Кога се изглаждат фините линии, кога тена се изравнява, кога кожата става видимо по-млада. Прочетете преди да започнете.</p>
+                    <div class="blog-meta">
+                        <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 8 мин четене</span>
+                        <a href="blog/results-timeline.html" class="blog-link">Прочети →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ARTICLE 5: Hyaluronic acid -->
+            <article class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #F0D4D6, #FFFAEC);">
+                    <svg class="icon blog-image-icon"><use href="#i-droplet"/></svg>
+                    <span class="blog-cat">Активни съставки</span>
+                </div>
+                <div class="blog-body">
+                    <h3>Хиалуронова киселина — защо "пие" вода и пълни кожата</h3>
+                    <p>Една молекула хиалуронова киселина задържа до 1000 пъти теглото си във вода. Научете защо Sodium Hyaluronate прониква по-добре от обичайната HA и какъв ефект има върху фините линии от дехидратация.</p>
+                    <div class="blog-meta">
+                        <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 5 мин четене</span>
+                        <a href="blog/hyaluronic-acid.html" class="blog-link">Прочети →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ARTICLE 6: Korean skincare -->
+            <article class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #F7E1E3, #E8C5C8);">
+                    <svg class="icon blog-image-icon"><use href="#i-flask"/></svg>
+                    <span class="blog-cat">Корейска козметика</span>
+                </div>
+                <div class="blog-body">
+                    <h3>Защо корейската козметична наука е световен лидер</h3>
+                    <p>От 10-стъпковата рутина до PDRN иновациите — научете защо Корея задава стандартите в световната козметика. Какво прави Genialys Peptide Serum типично "K-beauty" продукт и защо европейските клиенти все по-често избират азиатски формули.</p>
+                    <div class="blog-meta">
+                        <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 6 мин четене</span>
+                        <a href="blog/korean-skincare.html" class="blog-link">Прочети →</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
      FINAL CTA
      ==================================================================== -->
-<section class="final-cta" aria-labelledby="final-cta-title">
+<section class="final-cta">
     <div class="container">
         <span class="eyebrow eyebrow--light">Започнете днес</span>
-        <h2 id="final-cta-title">Започнете вашата <em>3-седмична трансформация</em></h2>
+        <h2>Започнете вашата <em>3-седмична трансформация</em></h2>
         <p>Присъединете се към 37,000+ доволни клиенти, които вече са открили по-млада, сияйна кожа.</p>
         <a href="#top" class="btn btn-light btn-large">
             Избери своя пакет
@@ -1058,6 +1291,7 @@
     <div class="container footer-grid">
         <div class="footer-col">
             <a href="#top" class="logo logo--footer">
+                <span class="logo-mark">G</span>
                 <span class="logo-text">Genialys</span>
             </a>
             <p>Корейска козметична наука, съчетана с европейско качество. За по-млада, здрава и сияйна кожа.</p>
@@ -1069,6 +1303,7 @@
                 <li><a href="#results">Резултати</a></li>
                 <li><a href="#ingredients">Съставки</a></li>
                 <li><a href="#bundles">Цени</a></li>
+                <li><a href="#blog">Блог</a></li>
                 <li><a href="#reviews">Ревюта</a></li>
                 <li><a href="#faq">FAQ</a></li>
             </ul>
@@ -1122,7 +1357,7 @@
 <aside class="cart-drawer" id="cartDrawer" aria-label="Количка">
     <div class="cart-header">
         <h3>Вашата количка</h3>
-        <button class="cart-close" id="cartClose" aria-label="Затвори">
+        <button class="cart-close" id="cartClose" aria-label="Затвори" type="button">
             <svg class="icon" width="20" height="20"><use href="#i-x"/></svg>
         </button>
     </div>
@@ -1147,7 +1382,7 @@
      ==================================================================== -->
 <div class="modal-overlay" id="modalOverlay"></div>
 <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <button class="modal-close" id="modalClose" aria-label="Затвори">
+    <button class="modal-close" id="modalClose" aria-label="Затвори" type="button">
         <svg class="icon" width="20" height="20"><use href="#i-x"/></svg>
     </button>
     <div class="modal-head">

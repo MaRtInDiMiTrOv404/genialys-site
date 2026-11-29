@@ -1,7 +1,6 @@
 /* ====================================================================
    Genialys Peptide Serum — Sales-Optimized Landing Page
    JavaScript: cart, bundles, checkout, gallery, sticky CTA, UX
-   Bug-fixed version (body scroll lock, mobile nav, ESC handler, etc.)
    ==================================================================== */
 
 (function () {
@@ -40,12 +39,8 @@
         const thumbs = $$('.thumb');
         thumbs.forEach((t) => {
             t.addEventListener('click', () => {
-                thumbs.forEach((x) => {
-                    x.classList.remove('active');
-                    x.setAttribute('aria-selected', 'false');
-                });
+                thumbs.forEach((x) => x.classList.remove('active'));
                 t.classList.add('active');
-                t.setAttribute('aria-selected', 'true');
                 main.style.opacity = '0';
                 setTimeout(() => {
                     main.src = t.dataset.img;
@@ -90,7 +85,7 @@
         if (!b) return;
         const existing = STATE.cart.find((i) => i.id === b.id);
         if (existing) {
-            existing.count += 1;
+            existing.count += 1; // increase line count (one more bundle of same type)
         } else {
             STATE.cart.push({ ...b, count: 1 });
         }
@@ -107,10 +102,12 @@
         updateCartCount();
     }
 
+    // Total price = sum(price * count) — `price` is already the discounted bundle total
     function cartTotal() {
         return STATE.cart.reduce((sum, i) => sum + i.price * i.count, 0);
     }
 
+    // Total bottles in cart = sum(units * count)
     function cartCount() {
         return STATE.cart.reduce((sum, i) => sum + i.units * i.count, 0);
     }
@@ -130,19 +127,20 @@
             const countLabel = i.count > 1 ? `${i.count} × ${i.name}` : i.name;
             return `
                 <div class="cart-line" data-id="${i.id}">
-                    <img src="${i.image}" alt="${escapeHtml(i.name)}" width="56" height="56">
+                    <img src="${i.image}" alt="${escapeHtml(i.name)}">
                     <div class="cart-line-info">
                         <h4>${escapeHtml(countLabel)}</h4>
                         <small>${bottles} серума общо · ${money(i.price)} / пакет</small>
                     </div>
                     <div class="cart-line-actions">
                         <span class="cart-line-price">${money(lineTotal)}</span>
-                        <button type="button" class="cart-line-remove" data-remove="${i.id}">Премахни</button>
+                        <button class="cart-line-remove" data-remove="${i.id}">Премахни</button>
                     </div>
                 </div>
             `;
         }).join('');
 
+        // Wire remove buttons
         $$('.cart-line-remove', body).forEach((btn) => {
             btn.addEventListener('click', () => removeFromCart(btn.dataset.remove));
         });
@@ -217,6 +215,18 @@
     }
 
     /* ============================================================
+       SERVER-VALIDATED PRODUCT CATALOG
+       The Cloudflare Function uses the SAME catalog to recompute
+       the total. Client prices are only used for display — the
+       server is the source of truth. NEVER trust client totals.
+       ============================================================ */
+    const SERVER_CATALOG = {
+        'genialys-1': { name: 'Genialys Peptide Serum · 1 брой', units: 1, price: 29.00 },
+        'genialys-2': { name: 'Genialys Peptide Serum · 2 броя', units: 2, price: 49.00 },
+        'genialys-3': { name: 'Genialys Peptide Serum · 3 броя', units: 3, price: 69.00 },
+    };
+
+    /* ============================================================
        SUBMIT CHECKOUT — POST to /api/order (Cloudflare Pages Function)
        ============================================================ */
     async function submitCheckout(e) {
@@ -231,17 +241,11 @@
             return;
         }
 
-        // Client-side required field check (better UX)
-        if (!formData.name || !formData.phone || !formData.city || !formData.address || !formData.courier || !formData.payment) {
-            toast('Моля попълнете всички задължителни полета.');
-            return;
-        }
-
         // Build the order payload — client sends only the bundle IDs + counts.
         // The server recomputes prices from its own catalog to prevent tampering.
         const items = STATE.cart.map((i) => ({
-            id: i.id,
-            count: i.count,
+            id: i.id,        // e.g. "genialys-2"
+            count: i.count,  // how many of this bundle
         }));
 
         const payload = {
@@ -386,11 +390,149 @@
         );
         items.forEach((el) => io.observe(el));
 
-        // Safety net: if any item is still pending after 2500ms (e.g., user hasn't scrolled),
+        // Safety net: if any item is still pending after 1500ms (e.g., user hasn't scrolled),
         // reveal everything so nothing stays hidden.
         setTimeout(() => {
             items.forEach((el) => el.classList.add('is-revealed'));
-        }, 2500);
+        }, 1500);
+    }
+
+    /* ============================================================
+       URGENCY: countdown timer
+       Persists end time in localStorage so each user sees a
+       consistent "X hours left" message across page reloads.
+       When expires, resets to 24h (creates continuous urgency).
+       ============================================================ */
+    function initCountdown() {
+        const cdH = $('#cd-h');
+        const cdM = $('#cd-m');
+        const cdS = $('#cd-s');
+        if (!cdH || !cdM || !cdS) return;
+
+        const STORAGE_KEY = 'genialys_countdown_end';
+        const DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+        let endTime = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+        const now = Date.now();
+        if (!endTime || endTime < now) {
+            endTime = now + DURATION_MS;
+            localStorage.setItem(STORAGE_KEY, String(endTime));
+        }
+
+        function tick() {
+            const remaining = Math.max(0, endTime - Date.now());
+            const h = Math.floor(remaining / 3600000);
+            const m = Math.floor((remaining % 3600000) / 60000);
+            const s = Math.floor((remaining % 60000) / 1000);
+            cdH.textContent = String(h).padStart(2, '0');
+            cdM.textContent = String(m).padStart(2, '0');
+            cdS.textContent = String(s).padStart(2, '0');
+            if (remaining <= 0) {
+                endTime = Date.now() + DURATION_MS;
+                localStorage.setItem(STORAGE_KEY, String(endTime));
+            }
+        }
+        tick();
+        setInterval(tick, 1000);
+    }
+
+    /* ============================================================
+       SCARCITY: animated stock counter
+       Decrements slowly over time to create sense of limited stock.
+       ============================================================ */
+    function initStockCounter() {
+        const stockEl = $('#stockCount');
+        const soldEl = $('#soldToday');
+        const fillEl = $('#stockBarFill');
+        if (!stockEl || !fillEl) return;
+
+        const STORAGE_KEY = 'genialys_stock';
+        let stock;
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved && saved.date === new Date().toDateString()) {
+                stock = saved.stock;
+            } else {
+                stock = 14 + Math.floor(Math.random() * 8); // 14-21
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: new Date().toDateString(), stock }));
+            }
+        } catch (_) {
+            stock = 17;
+        }
+
+        if (stockEl) stockEl.textContent = stock;
+
+        // Update progress bar (lower stock = lower fill %)
+        if (fillEl) {
+            const pct = Math.min(100, Math.max(20, (stock / 25) * 100));
+            fillEl.style.width = pct + '%';
+        }
+
+        // Optionally decrement stock by 1 every ~3-6 minutes
+        setInterval(() => {
+            if (stock > 5 && Math.random() < 0.4) {
+                stock -= 1;
+                if (stockEl) stockEl.textContent = stock;
+                if (fillEl) {
+                    const pct = Math.min(100, Math.max(20, (stock / 25) * 100));
+                    fillEl.style.width = pct + '%';
+                }
+                if (soldEl) {
+                    const sold = parseInt(soldEl.textContent, 10) || 0;
+                    soldEl.textContent = sold + 1;
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: new Date().toDateString(), stock }));
+                } catch (_) {}
+            }
+        }, 180000 + Math.random() * 180000); // 3-6 minutes
+    }
+
+    /* ============================================================
+       LIVE ACTIVITY: rotating social proof popups
+       Shows "Someone just ordered from X" every ~25-40s.
+       ============================================================ */
+    function initLiveActivity() {
+        const popup = $('#liveActivity');
+        if (!popup) return;
+
+        const PEOPLE = [
+            { name: 'Мария', city: 'София',     bundle: '3 Серума' },
+            { name: 'Ивана', city: 'Пловдив',   bundle: '2 Серума' },
+            { name: 'Елена', city: 'Варна',     bundle: '3 Серума' },
+            { name: 'Петя',  city: 'Бургас',   bundle: '1 Серум' },
+            { name: 'Силвия', city: 'Русе',     bundle: '2 Серума' },
+            { name: 'Деси',  city: 'Стара Загора', bundle: '3 Серума' },
+            { name: 'Росица', city: 'Плевен',   bundle: '2 Серума' },
+            { name: 'Нина',  city: 'Сливен',    bundle: '3 Серума' },
+            { name: 'Аня',   city: 'Добрич',    bundle: '1 Серум' },
+            { name: 'Лили',  city: 'Велико Търново', bundle: '2 Серума' },
+            { name: 'Камелия', city: 'Хасково', bundle: '3 Серума' },
+            { name: 'Таня',  city: 'Перник',    bundle: '2 Серума' },
+        ];
+
+        const $name = $('#laName');
+        const $city = $('#laCity');
+        const $bundle = $('#laBundle');
+        const $time = $('#laTime');
+        const $avatar = $('#laAvatar');
+        if (!$name || !$city || !$bundle || !$time || !$avatar) return;
+
+        function showNext() {
+            const p = PEOPLE[Math.floor(Math.random() * PEOPLE.length)];
+            const minsAgo = Math.floor(Math.random() * 8) + 1; // 1-8 minutes ago
+            $name.textContent = p.name;
+            $city.textContent = p.city;
+            $bundle.textContent = 'Поръча ' + p.bundle;
+            $time.textContent = (minsAgo === 1 ? 'преди 1 минута' : `преди ${minsAgo} минути`);
+            $avatar.textContent = p.name.charAt(0);
+            popup.classList.add('is-visible');
+            setTimeout(() => popup.classList.remove('is-visible'), 5500);
+        }
+
+        // First show after 6 seconds, then every 22-35s
+        setTimeout(showNext, 6000);
+        setInterval(showNext, 22000 + Math.random() * 13000);
     }
 
     /* ============================================================
@@ -427,6 +569,7 @@
 
     /* ============================================================
        HERO BUNDLE SELECTOR — interactive radio-style cards
+       Lets users pick bundle directly in hero (no scroll needed)
        ============================================================ */
     let selectedBundle = '2'; // default: most popular (matches HTML pre-selected)
 
@@ -483,57 +626,10 @@
                         e.preventDefault();
                         const top = target.getBoundingClientRect().top + window.scrollY - 70;
                         window.scrollTo({ top, behavior: 'smooth' });
-                        closeMobileNav();
                     }
                 }
             });
         });
-    }
-
-    /* ============================================================
-       MOBILE NAV — hamburger menu
-       ============================================================ */
-    let mobileNavOpen = false;
-
-    function openMobileNav() {
-        mobileNavOpen = true;
-        const nav = $('#mobileNav');
-        const toggle = $('#navToggle');
-        if (nav) {
-            nav.classList.add('is-open');
-            nav.setAttribute('aria-hidden', 'false');
-        }
-        if (toggle) {
-            toggle.setAttribute('aria-expanded', 'true');
-        }
-        lockScroll();
-    }
-
-    function closeMobileNav() {
-        mobileNavOpen = false;
-        const nav = $('#mobileNav');
-        const toggle = $('#navToggle');
-        if (nav) {
-            nav.classList.remove('is-open');
-            nav.setAttribute('aria-hidden', 'true');
-        }
-        if (toggle) {
-            toggle.setAttribute('aria-expanded', 'false');
-        }
-        // Only restore scroll if no other overlay is open
-        if (!cartOpen && !checkoutOpen) {
-            document.body.style.overflow = '';
-        }
-    }
-
-    function initMobileNav() {
-        const toggle = $('#navToggle');
-        if (toggle) {
-            toggle.addEventListener('click', () => {
-                if (mobileNavOpen) closeMobileNav();
-                else openMobileNav();
-            });
-        }
     }
 
     /* ============================================================
@@ -560,7 +656,9 @@
         initStickyCta();
         initReveal();
         initBundleSelector();
-        initMobileNav();
+        initCountdown();
+        initStockCounter();
+        initLiveActivity();
 
         // Cart open/close
         $('#cartBtn').addEventListener('click', openCart);
@@ -576,12 +674,11 @@
             btn.addEventListener('click', () => addToCart(btn.dataset.bundle));
         });
 
-        // ESC closes all overlays (cart + modal + mobile nav)
+        // ESC closes modals
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeCart();
                 closeCheckout();
-                closeMobileNav();
             }
         });
 

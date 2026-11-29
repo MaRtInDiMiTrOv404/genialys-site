@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Хиалуроновата киселина — защо 'пие' вода и пълни кожата. Как работи и защо е толкова важна за хидратацията.">
+    <title>Хиалуронова киселина — защо "пие" вода и пълни кожата | Genialys Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" type="image/webp" href="../assets/product-main.webp">
+    <style>
+        .article-hero { padding: 64px 0 40px; background: linear-gradient(135deg, #F0D4D6 0%, #FFFAEC 100%); position: relative; overflow: hidden; }
+        .article-hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(201, 125, 131, 0.18), transparent 70%); }
+        .article-hero-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; position: relative; }
+        .article-back { display: inline-flex; align-items: center; gap: 6px; color: var(--color-accent-deep); font-size: 0.88rem; font-weight: 600; margin-bottom: 24px; }
+        .article-back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+        .article-cat { display: inline-block; background: rgba(201, 125, 131, 0.12); color: var(--color-accent-deep); padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+        .article-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.15; margin-bottom: 16px; color: var(--color-ink); }
+        .article-hero h1 em { color: var(--color-accent); font-style: italic; }
+        .article-lead { font-size: 1.1rem; color: var(--color-ink-soft); line-height: 1.7; margin-bottom: 24px; }
+        .article-meta { display: flex; align-items: center; gap: 16px; font-size: 0.86rem; color: var(--color-ink-mute); padding: 14px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+        .article-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .article-meta svg { width: 14px; height: 14px; color: var(--color-accent); }
+        .article-body { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+        .article-body h2 { font-family: var(--font-display); font-size: 1.7rem; margin: 36px 0 14px; color: var(--color-ink); line-height: 1.25; }
+        .article-body h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 28px 0 10px; color: var(--color-accent-deep); }
+        .article-body p { font-size: 1rem; line-height: 1.75; color: var(--color-ink-soft); margin-bottom: 18px; }
+        .article-body strong { color: var(--color-ink); font-weight: 600; }
+        .article-body em { color: var(--color-accent); font-style: italic; }
+        .article-body ul, .article-body ol { margin: 14px 0 22px; padding-left: 24px; }
+        .article-body li { font-size: 0.97rem; line-height: 1.7; color: var(--color-ink-soft); margin-bottom: 8px; }
+        .article-body ul li::marker, .article-body ol li::marker { color: var(--color-accent); }
+        .article-callout { background: linear-gradient(135deg, rgba(201, 125, 131, 0.08), rgba(201, 162, 74, 0.06)); border-left: 3px solid var(--color-accent); padding: 20px 24px; border-radius: var(--radius-md); margin: 28px 0; }
+        .article-callout p { margin: 0; color: var(--color-ink); }
+        .article-callout strong { color: var(--color-accent-deep); }
+        .article-cta { background: linear-gradient(135deg, var(--color-accent), var(--color-accent-deep)); color: #fff; padding: 32px 28px; border-radius: var(--radius-lg); text-align: center; margin: 40px 0 24px; }
+        .article-cta h3 { color: #fff; font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
+        .article-cta p { color: rgba(255, 255, 255, 0.92); margin-bottom: 20px; }
+        .article-cta .btn-light { background: #fff; color: var(--color-accent-deep); padding: 14px 32px; font-weight: 600; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: 8px; }
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0; }
+        .article-tag { background: var(--color-bg-alt); color: var(--color-ink-soft); padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 500; }
+        .article-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--color-border); }
+        .article-nav a { background: #fff; border: 1px solid var(--color-border); padding: 18px 20px; border-radius: var(--radius-md); transition: all var(--transition); display: block; }
+        .article-nav a:hover { border-color: var(--color-accent-soft); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .article-nav-label { font-size: 0.74rem; color: var(--color-ink-mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+        .article-nav-title { font-weight: 600; color: var(--color-ink); font-size: 0.95rem; line-height: 1.3; }
+        @media (max-width: 720px) { .article-hero { padding: 48px 0 32px; } .article-hero h1 { font-size: 1.8rem; } .article-body { padding: 32px 18px 64px; } .article-body h2 { font-size: 1.4rem; } .article-nav { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7L12 12l8.7-5M12 22V12"/></symbol>
+  </defs>
+</svg>
+
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="../index.html" class="logo"><span class="logo-mark">G</span><span class="logo-text">Genialys</span></a>
+        <nav class="nav">
+            <a href="../index.html#benefits">Ползи</a>
+            <a href="../index.html#ingredients">Съставки</a>
+            <a href="../index.html#bundles">Цени</a>
+            <a href="../index.html#blog">Блог</a>
+        </nav>
+        <a href="../index.html#bundles" class="btn btn-primary btn-small">Купи сега</a>
+    </div>
+</header>
+
+<main>
+    <section class="article-hero">
+        <div class="article-hero-inner">
+            <a href="../index.html#blog" class="article-back">
+                <svg><use href="#i-arrow-right"/></svg>
+                Обратно към блога
+            </a>
+            <span class="article-cat">Активни съставки</span>
+            <h1>Хиалуронова киселина — <em>защо "пие" вода и пълни кожата</em></h1>
+            <p class="article-lead">
+                Една молекула хиалуронова киселина задържа до 1000 пъти теглото си във вода. Научете защо Sodium Hyaluronate прониква по-добре от обичайната HA и какъв ефект има върху фините линии от дехидратация.
+            </p>
+            <div class="article-meta">
+                <span><svg><use href="#i-package"/></svg> 5 мин четене</span>
+                <span>·</span>
+                <span>От екипа на Genialys</span>
+                <span>·</span>
+                <span>Септември 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <article class="article-body">
+        <h2>Какво е хиалуронова киселина?</h2>
+        <p>
+            <strong>Хиалуроновата киселина (HA)</strong> е естествена съставка на човешката кожа. Тя е в дерма слоя и е отговорна за <em>"пълненето"</em> на кожата — придава обем и плътност.
+        </p>
+        <p>
+            С възрастта производството на HA намалява — до <strong>50% до 50-годишна възраст</strong>. Затова кожата с възрастта изглежда по-тънка, по-суха и по-насечена от фини линии. Хиалуроновата киселина в козметиката компенсира това намаляване.
+        </p>
+
+        <div class="article-callout">
+            <p><strong>Шеметен факт:</strong> Една молекула HA може да задържа <em>до 1000 пъти теглото си във вода</em>. Това я прави най-мощния хидрататор в природата.</p>
+        </div>
+
+        <h2>HA vs Sodium Hyaluronate — каква е разликата?</h2>
+        <p>
+            В Genialys Peptide Serum използваме <strong>Sodium Hyaluronate</strong> — натриевата сол на хиалуроновата киселина. Тя има няколко предимства пред обикновената HA:
+        </p>
+        <ul>
+            <li><strong>По-малки молекули</strong> — проникват по-дълбоко в кожата</li>
+            <li><strong>По-стабилна</strong> — не се разгражда от светлина и кислород</li>
+            <li><strong>По-лесно усвоима</strong> — кожата я разпознава по-добре</li>
+            <li><strong>По-малко лепкава</strong> — по-приятна за нанасяне</li>
+        </ul>
+
+        <h2>Как работи HA в кожата</h2>
+        <p>
+            Когато се нанесе върху кожата, HA привлича вода от въздуха и я "заключва" в горните слоеве на кожата. Резултатът?
+        </p>
+        <ol>
+            <li>Кожата става веднага по-хидратирана (още от първото нанасяне)</li>
+            <li>Фините линии от дехидратация се изглаждат (за 2-3 дни)</li>
+            <li>Кожата става "по-пълна" и плътна (след 2-3 седмици)</li>
+            <li>Кожната бариера се укрепва (след 4 седмици)</li>
+        </ol>
+
+        <h2>Мит: Хиалуроновата киселина може да "изсъха" кожата</h2>
+        <p>
+            Често се чува, че ако ползвате HA при сух климат, тя може да "изсмука" водата от кожата и да я направи по-суха. <strong>Това е полу-истина.</strong>
+        </p>
+        <p>
+            HA привлича вода от където може — ако влажността на въздуха е над 50%, тя привлича оттам. Ако влажността е под 30% (зима, клима), тя може да "изсмука" вода от дълбоките слоеве на кожата.
+        </p>
+        <p>
+            Затова е важно HA винаги да се ползва заедно с <strong>овлажняващ крем</strong>, който да "запечата" влагата. В Genialys серумът се нанася първи, а след него — крем.
+        </p>
+
+        <div class="article-callout">
+            <p><strong>Препоръка:</strong> След нанасяне на Genialys, изчакайте 30 секунди и нанесете овлажняващ крем. Това "запечатва" хиалуроновата киселина и предотвратява изпарението.</p>
+        </div>
+
+        <h2>HA в Genialys Peptide Serum</h2>
+        <p>
+            В Genialys хиалуроновата киселина е една от <strong>9-те активни съставки</strong>, работещи синергично:
+        </p>
+        <ul>
+            <li>PDRN стимулира колаген</li>
+            <li>5-те пептида стягат и еластизират</li>
+            <li>Ниацинамидът изравнява тена</li>
+            <li>HA доставя интензивна хидратация</li>
+            <li>Коензим Q10 предпазва от свободни радикали</li>
+        </ul>
+        <p>
+            Това е пълна "рутина" в една бутилка — не е нужно да ползвате 5 различни продукта.
+        </p>
+
+        <h2>Кога да се ползва HA?</h2>
+        <p>
+            <strong>Сутрин:</strong> след почистване, преди крем. Изчакайте 30 секунди, нанесете крем със SPF 30+.
+        </p>
+        <p>
+            <strong>Вечер:</strong> след почистване, преди нощен крем. HA работи най-добре през нощта, когато кожата се възстановява.
+        </p>
+        <p>
+            <strong>Винаги върху леко влажна кожа</strong> — не напълно суха. Това помага на HA да "хване" вода още от първия момент.
+        </p>
+
+        <h2>Резултати: какво да очаквате</h2>
+        <ul>
+            <li><strong>Още първия ден:</strong> Кожата се усеща по-мека и "пълна"</li>
+            <li><strong>След 3 дни:</strong> Фините линии от дехидратация се изглаждат</li>
+            <li><strong>След 2 седмици:</strong> Кожата е видимо по-хидратирана и сияйна</li>
+            <li><strong>След 4 седмици:</strong> Кожната бариера е по-силна, по-малко раздразнения</li>
+        </ul>
+
+        <div class="article-cta">
+            <h3>Опитайте Genialys с HA</h3>
+            <p>Sodium Hyaluronate + PDRN + 5 пептида в една формула.</p>
+            <a href="../index.html#bundles" class="btn-light">
+                Виж предложения
+                <svg width="18" height="18"><use href="#i-arrow-right"/></svg>
+            </a>
+        </div>
+
+        <div class="article-tags">
+            <span class="article-tag">Хиалуронова киселина</span>
+            <span class="article-tag">Sodium Hyaluronate</span>
+            <span class="article-tag">Хидратация</span>
+            <span class="article-tag">Дехидратация</span>
+        </div>
+
+        <nav class="article-nav">
+            <a href="results-timeline.html">
+                <div class="article-nav-label">← Предишна статия</div>
+                <div class="article-nav-title">Какво да очаквате — седмица по седмица</div>
+            </a>
+            <a href="korean-skincare.html" style="text-align: right;">
+                <div class="article-nav-label">Следваща статия →</div>
+                <div class="article-nav-title">Корейската козметична наука — световен лидер</div>
+            </a>
+        </nav>
+    </article>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom" style="border-top: none; padding: 32px 0;">
+            <p>&copy; 2026 Genialys · Всички права запазени</p>
+            <p class="footer-tagline">Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA · 30мл</p>
+        </div>
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

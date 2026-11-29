@@ -38,8 +38,9 @@ Allow: /
 Disallow: /api/
 Disallow: /functions/
 
-# Allow crawling of product assets
+# Allow crawling of product assets and blog
 Allow: /assets/
+Allow: /blog/
 
 # Sitemap
 Sitemap: https://genialys.pages.dev/sitemap.xml

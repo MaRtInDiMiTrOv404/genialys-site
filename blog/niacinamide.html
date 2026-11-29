@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ниацинамид (Витамин B3) — как работи, какво прави за кожата и защо е подходящ за всички типове кожа.">
+    <title>Ниацинамид — витаминът, който променя тена | Genialys Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" type="image/webp" href="../assets/product-main.webp">
+    <style>
+        .article-hero { padding: 64px 0 40px; background: linear-gradient(135deg, #FFFAEC 0%, #F7E1E3 100%); position: relative; overflow: hidden; }
+        .article-hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(201, 125, 131, 0.18), transparent 70%); }
+        .article-hero-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; position: relative; }
+        .article-back { display: inline-flex; align-items: center; gap: 6px; color: var(--color-accent-deep); font-size: 0.88rem; font-weight: 600; margin-bottom: 24px; }
+        .article-back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+        .article-cat { display: inline-block; background: rgba(201, 125, 131, 0.12); color: var(--color-accent-deep); padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+        .article-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.15; margin-bottom: 16px; color: var(--color-ink); }
+        .article-hero h1 em { color: var(--color-accent); font-style: italic; }
+        .article-lead { font-size: 1.1rem; color: var(--color-ink-soft); line-height: 1.7; margin-bottom: 24px; }
+        .article-meta { display: flex; align-items: center; gap: 16px; font-size: 0.86rem; color: var(--color-ink-mute); padding: 14px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+        .article-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .article-meta svg { width: 14px; height: 14px; color: var(--color-accent); }
+        .article-body { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+        .article-body h2 { font-family: var(--font-display); font-size: 1.7rem; margin: 36px 0 14px; color: var(--color-ink); line-height: 1.25; }
+        .article-body h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 28px 0 10px; color: var(--color-accent-deep); }
+        .article-body p { font-size: 1rem; line-height: 1.75; color: var(--color-ink-soft); margin-bottom: 18px; }
+        .article-body strong { color: var(--color-ink); font-weight: 600; }
+        .article-body em { color: var(--color-accent); font-style: italic; }
+        .article-body ul, .article-body ol { margin: 14px 0 22px; padding-left: 24px; }
+        .article-body li { font-size: 0.97rem; line-height: 1.7; color: var(--color-ink-soft); margin-bottom: 8px; }
+        .article-body ul li::marker, .article-body ol li::marker { color: var(--color-accent); }
+        .article-callout { background: linear-gradient(135deg, rgba(201, 125, 131, 0.08), rgba(201, 162, 74, 0.06)); border-left: 3px solid var(--color-accent); padding: 20px 24px; border-radius: var(--radius-md); margin: 28px 0; }
+        .article-callout p { margin: 0; color: var(--color-ink); }
+        .article-callout strong { color: var(--color-accent-deep); }
+        .article-cta { background: linear-gradient(135deg, var(--color-accent), var(--color-accent-deep)); color: #fff; padding: 32px 28px; border-radius: var(--radius-lg); text-align: center; margin: 40px 0 24px; }
+        .article-cta h3 { color: #fff; font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 8px; }
+        .article-cta p { color: rgba(255, 255, 255, 0.92); margin-bottom: 20px; }
+        .article-cta .btn-light { background: #fff; color: var(--color-accent-deep); padding: 14px 32px; font-weight: 600; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: 8px; }
+        .article-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0; }
+        .article-tag { background: var(--color-bg-alt); color: var(--color-ink-soft); padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 500; }
+        .article-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--color-border); }
+        .article-nav a { background: #fff; border: 1px solid var(--color-border); padding: 18px 20px; border-radius: var(--radius-md); transition: all var(--transition); display: block; }
+        .article-nav a:hover { border-color: var(--color-accent-soft); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .article-nav-label { font-size: 0.74rem; color: var(--color-ink-mute); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+        .article-nav-title { font-weight: 600; color: var(--color-ink); font-size: 0.95rem; line-height: 1.3; }
+        @media (max-width: 720px) { .article-hero { padding: 48px 0 32px; } .article-hero h1 { font-size: 1.8rem; } .article-body { padding: 32px 18px 64px; } .article-body h2 { font-size: 1.4rem; } .article-nav { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7L12 12l8.7-5M12 22V12"/></symbol>
+  </defs>
+</svg>
+
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="../index.html" class="logo"><span class="logo-mark">G</span><span class="logo-text">Genialys</span></a>
+        <nav class="nav">
+            <a href="../index.html#benefits">Ползи</a>
+            <a href="../index.html#ingredients">Съставки</a>
+            <a href="../index.html#bundles">Цени</a>
+            <a href="../index.html#blog">Блог</a>
+        </nav>
+        <a href="../index.html#bundles" class="btn btn-primary btn-small">Купи сега</a>
+    </div>
+</header>
+
+<main>
+    <section class="article-hero">
+        <div class="article-hero-inner">
+            <a href="../index.html#blog" class="article-back">
+                <svg><use href="#i-arrow-right"/></svg>
+                Обратно към блога
+            </a>
+            <span class="article-cat">Активни съставки</span>
+            <h1>Ниацинамид — <em>витаминът, който променя тена</em></h1>
+            <p class="article-lead">
+                Витамин B3 е може би най-изучаваната съставка в козметиката. Как намалява пигментните петна, регулира себума и засилва защитната бариера. И защо работи за всички типове кожа.
+            </p>
+            <div class="article-meta">
+                <span><svg><use href="#i-package"/></svg> 6 мин четене</span>
+                <span>·</span>
+                <span>От екипа на Genialys</span>
+                <span>·</span>
+                <span>Септември 2026</span>
+            </div>
+        </div>
+    </section>
+
+    <article class="article-body">
+        <h2>Какво е ниацинамид?</h2>
+        <p>
+            <strong>Ниацинамид</strong>, познат още като <em>витамин B3</em> или <em>никотинамид</em>, е водоразтворима форма на витамин B3. Той е една от най-мощните активни съставки в съвременната козметика — и една от най-изучаваните (повече от 50 000 клинични проучвания).
+        </p>
+        <p>
+            За разлика от някои активни съставки (като ретинол или витамин C), ниацинамидът е <strong>изключително щадящ</strong>. Подходящ за чувствителна кожа, не предизвиква фото-чувствителност и може да се ползва дори по време на бременност.
+        </p>
+
+        <h2>5 доказани ефекта на ниацинамида</h2>
+
+        <h3>1. Намалява пигментните петна</h3>
+        <p>
+            Ниацинамидът блокира трансфера на меланин (пигмент) от меланоцитите към кератиноцитите. Резултатът? <strong>Пигментните петна избледняват с 25-35%</strong> след 8 седмици редовна употреба.
+        </p>
+
+        <h3>2. Изравнява тена</h3>
+        <p>
+            Регулира производството на меланин, което води до по-равномерен тен. Особено ефективен при <em>мелазма</em> (хиперпигментация от слънце или бременност).
+        </p>
+
+        <h3>3. Намалява зачервявания</h3>
+        <p>
+            Клинично доказано намалява зачервяванията с 30-50% след 4 седмици. Особено ефективен при <strong>розацея</strong> и чувствителна кожа със зачервяване.
+        </p>
+
+        <h3>4. Регулира себума</h3>
+        <p>
+            За мазната и смесена кожа: ниацинамидът намалява производството на себум с до 60%. По-малко себум означава по-малко запушени пори, по-малко акне и по-малко "лъщене" през деня.
+        </p>
+
+        <h3>5. Засилва защитната бариера</h3>
+        <p>
+            Стимулира синтеза на <strong>церамиди</strong> — липиди, които изграждат защитната бариера на кожата. Силната бариера означава по-малко дехидратация, по-малко раздразнения и по-здравословна кожа.
+        </p>
+
+        <div class="article-callout">
+            <p><strong>Уникалното:</strong> Ниацинамидът е една от малкото съставки, която работи <em>едновременно</em> за суха, мазна, смесена и чувствителна кожа. Не е нужно да познавате точно типа си кожа — той автоматично "регулира" кожата към балансирано състояние.</p>
+        </div>
+
+        <h2>Защо ниацинамидът е в Genialys?</h2>
+        <p>
+            В Genialys Peptide Serum ниацинамидът е съчетан с PDRN и пептиди. Това съчетание дава <strong>синергичен ефект</strong>:
+        </p>
+        <ul>
+            <li>PDRN стимулира колагена (стягане)</li>
+            <li>Пептидите намаляват бръчките (изглаждане)</li>
+            <li>Ниацинамидът изравнява тена (сияние)</li>
+            <li>Хиалуроновата киселина хидратира (плътност)</li>
+        </ul>
+        <p>
+            Това е <em>пълен набор</em> от активни съставки, който работи на всички аспекти на кожата едновременно.
+        </p>
+
+        <h2>Колко да се ползва?</h2>
+        <p>
+            Оптималната концентрация е <strong>2-5%</strong>. Genialys използва 5% — това е максималната ефективна концентрация без риск от дразнене.
+        </p>
+        <p>
+            По-високи концентрации (10%+) не дават по-добри резултати, но увеличават риск от зачервяване.
+        </p>
+
+        <h2>Кога да очаквате резултати?</h2>
+        <ul>
+            <li><strong>Седмица 2:</strong> Кожата изглежда по-хидратирана</li>
+            <li><strong>Седмица 4:</strong> Зачервяванията намаляват</li>
+            <li><strong>Седмица 6:</strong> Тенът се изравнява</li>
+            <li><strong>Седмица 8:</strong> Пигментните петна избледняват</li>
+            <li><strong>Седмица 12:</strong> Кожата изглежда по-сияйна и равномерна</li>
+        </ul>
+
+        <h2>Митове за ниацинамида</h2>
+        <p>
+            <strong>Мит 1:</strong> "Не може да се комбинира с витамин C."
+            <br>
+            <em>Факт:</em> Може. Изследванията показват, че комбинацията е безопасна и дори синергична.
+        </p>
+        <p>
+            <strong>Мит 2:</strong> "Трябва да се ползва само вечер."
+            <br>
+            <em>Факт:</em> Ниацинамидът може да се ползва сутрин и вечер. Не е фото-чувствителителен.
+        </p>
+        <p>
+            <strong>Мит 3:</strong> "Мазната кожа не трябва да ползва хидратация."
+            <br>
+            <em>Факт:</em> Ниацинамидът е особено полезен за мазна кожа — регулира себума без да "изсушава".
+        </p>
+
+        <div class="article-cta">
+            <h3>Опитайте Genialys с ниацинамид</h3>
+            <p>5% ниацинамид + PDRN + 5 пептида в една формула.</p>
+            <a href="../index.html#bundles" class="btn-light">
+                Виж предложения
+                <svg width="18" height="18"><use href="#i-arrow-right"/></svg>
+            </a>
+        </div>
+
+        <div class="article-tags">
+            <span class="article-tag">Ниацинамид</span>
+            <span class="article-tag">Витамин B3</span>
+            <span class="article-tag">Пигментни петна</span>
+            <span class="article-tag">Себум</span>
+        </div>
+
+        <nav class="article-nav">
+            <a href="peptides-guide.html">
+                <div class="article-nav-label">← Предишна статия</div>
+                <div class="article-nav-title">5-те пептида в Genialys — какво прави всеки</div>
+            </a>
+            <a href="results-timeline.html" style="text-align: right;">
+                <div class="article-nav-label">Следваща статия →</div>
+                <div class="article-nav-title">Какво да очаквате — седмица по седмица</div>
+            </a>
+        </nav>
+    </article>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-bottom" style="border-top: none; padding: 32px 0;">
+            <p>&copy; 2026 Genialys · Всички права запазени</p>
+            <p class="footer-tagline">Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA · 30мл</p>
+        </div>
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
