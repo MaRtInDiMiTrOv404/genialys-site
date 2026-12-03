@@ -94,6 +94,21 @@
         toast(`✓ Добавено в количката: ${b.name}`);
         openCart();
         STATE.lastBundle = bundleId;
+       // Изпращане на данни към Google Tag Manager
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'add_to_cart',
+    ecommerce: {
+        currency: 'EUR',
+        value: b.price,
+        items: [{
+            item_id: b.id,
+            item_name: b.name,
+            price: b.price,
+            quantity: 1 // Изпращаме 1, защото всяко натискане е +1 бройка
+        }]
+    }
+});
     }
 
     function removeFromCart(id) {
