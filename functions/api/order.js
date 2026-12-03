@@ -43,8 +43,8 @@ const SHIPPING_COST = 0; // free shipping
 const ALLOWED_ORIGINS = [
     'https://genialys.pages.dev',          // default Cloudflare Pages subdomain
     'https://genialys-site.pages.dev',     // alternative name
-    // 'https://genialys.store',           // uncomment when you wire up a custom domain
-    // 'https://www.genialys.store',
+    'https://genialys.store',           // uncomment when you wire up a custom domain
+    'https://www.genialys.store',
 ];
 
 // Telegram message size limit is 4096 chars — keep us well under that.
