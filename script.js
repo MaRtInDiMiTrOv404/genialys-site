@@ -6,7 +6,13 @@
 (function () {
     'use strict';
 
-    /* ---------------- CONFIG ---------------- */
+    /* ---------------- CONFIG ----------------
+       БРОЯЧ ЗА ПРОМОЦИЯ: задай реалната крайна дата/час на промоцията
+       в ISO формат, напр. '2027-01-15T23:59:59+02:00'. Докато е null
+       (или датата е минала), броячът НЕ се показва. Никога не се
+       рестартира сам — като изтече, изчезва. */
+    const PROMO_ENDS_AT = '2027-01-04T23:59:59+02:00';
+
     const BUNDLES = {
         1: { id: 'genialys-1', name: 'Genialys Peptide Serum · 1 брой',    units: 1, price: 29.00, image: 'assets/product-main.webp' },
         2: { id: 'genialys-2', name: 'Genialys Peptide Serum · 2 броя',    units: 2, price: 49.00, image: 'assets/product-main.webp' },
@@ -30,6 +36,66 @@
     const $  = (sel, ctx = document) => ctx.querySelector(sel);
     const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
     const money = (n) => '€' + n.toFixed(2).replace('.', ',');
+    const bottlesLabel = (n) => n === 1 ? '1 серум' : n + ' серума';
+
+    /* ---------------- COOKIE CONSENT + GTM ----------------
+       GTM се зарежда САМО след изрично съгласие. Изборът се пази
+       в localStorage. Без съгласие не се изпращат analytics събития. */
+    const CONSENT_KEY = 'genialys_cookie_consent';
+    let gtmLoaded = false;
+    function consentState() {
+        try { return localStorage.getItem(CONSENT_KEY); } catch (_) { return null; }
+    }
+    function loadGtm() {
+        if (gtmLoaded) return;
+        gtmLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        const j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KGDXKTPC';
+        document.head.appendChild(j);
+    }
+    function gtmPush(payload) {
+        if (consentState() !== 'granted') return;
+        loadGtm();
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ ecommerce: null });
+        window.dataLayer.push(payload);
+    }
+    function ecommerceItems() {
+        return STATE.cart.map((i) => ({
+            item_id: i.id, item_name: i.name, price: i.price, quantity: i.count,
+        }));
+    }
+    function fireViewItem() {
+        const b = BUNDLES[selectedBundle] || BUNDLES[2];
+        gtmPush({ event: 'view_item', ecommerce: { currency: 'EUR', value: b.price,
+            items: [{ item_id: b.id, item_name: b.name, price: b.price, quantity: 1 }] } });
+    }
+    function initConsent() {
+        const state = consentState();
+        if (state === 'granted') { loadGtm(); return; }
+        if (state === 'denied') return;
+        const bar = document.createElement('div');
+        bar.className = 'cookie-consent';
+        bar.setAttribute('role', 'dialog');
+        bar.setAttribute('aria-label', 'Съгласие за бисквитки');
+        bar.innerHTML = '<p>Използваме бисквитки за статистика (Google Tag Manager) само с ваше съгласие. ' +
+            'Вижте <a href="/cookies">Политиката за бисквитки</a>.</p>' +
+            '<div class="cookie-consent-actions">' +
+            '<button type="button" class="btn btn-outline btn-small" id="consentDeny">Отказвам</button>' +
+            '<button type="button" class="btn btn-primary btn-small" id="consentAccept">Приемам</button></div>';
+        document.body.appendChild(bar);
+        bar.querySelector('#consentAccept').addEventListener('click', () => {
+            try { localStorage.setItem(CONSENT_KEY, 'granted'); } catch (_) {}
+            bar.remove(); loadGtm(); fireViewItem();
+        });
+        bar.querySelector('#consentDeny').addEventListener('click', () => {
+            try { localStorage.setItem(CONSENT_KEY, 'denied'); } catch (_) {}
+            bar.remove();
+        });
+    }
 
     /* ============================================================
        GALLERY: hero thumbnail switching
@@ -94,21 +160,8 @@
         toast(`✓ Добавено в количката: ${b.name}`);
         openCart();
         STATE.lastBundle = bundleId;
-       // Изпращане на данни към Google Tag Manager
-window.dataLayer = window.dataLayer || [];
-window.dataLayer.push({
-    event: 'add_to_cart',
-    ecommerce: {
-        currency: 'EUR',
-        value: b.price,
-        items: [{
-            item_id: b.id,
-            item_name: b.name,
-            price: b.price,
-            quantity: 1 // Изпращаме 1, защото всяко натискане е +1 бройка
-        }]
-    }
-});
+        gtmPush({ event: 'add_to_cart', ecommerce: { currency: 'EUR', value: b.price,
+            items: [{ item_id: b.id, item_name: b.name, price: b.price, quantity: 1 }] } });
     }
 
     function removeFromCart(id) {
@@ -145,7 +198,7 @@ window.dataLayer.push({
                     <img src="${i.image}" alt="${escapeHtml(i.name)}">
                     <div class="cart-line-info">
                         <h4>${escapeHtml(countLabel)}</h4>
-                        <small>${bottles} серума общо · ${money(i.price)} / пакет</small>
+                        <small>${bottlesLabel(bottles)} общо · ${money(i.price)} / пакет</small>
                     </div>
                     <div class="cart-line-actions">
                         <span class="cart-line-price">${money(lineTotal)}</span>
@@ -180,6 +233,8 @@ window.dataLayer.push({
             return;
         }
         renderOrderSummary();
+        const ts = $('#cf-form-ts'); if (ts) ts.value = String(Date.now());
+        gtmPush({ event: 'begin_checkout', ecommerce: { currency: 'EUR', value: cartTotal(), items: ecommerceItems() } });
         $('#checkoutModal').classList.add('is-open');
         $('#modalOverlay').classList.add('is-open');
         checkoutOpen = true;
@@ -202,8 +257,8 @@ window.dataLayer.push({
             const lineTotal = i.price * i.count;
             const bottles = i.units * i.count;
             const label = i.count > 1
-                ? `${i.count} × ${i.name} (${bottles} серума)`
-                : `${i.name} (${bottles} серума)`;
+                ? `${i.count} × ${i.name} (${bottlesLabel(bottles)})`
+                : `${i.name} (${bottlesLabel(bottles)})`;
             return `
                 <div class="order-summary-row">
                     <span>${escapeHtml(label)}</span>
@@ -249,6 +304,35 @@ window.dataLayer.push({
         const form = e.target;
         const submitBtn = form.querySelector('button[type="submit"]');
         const formData = Object.fromEntries(new FormData(form).entries());
+        const errorBox = $('#formError');
+        const showError = (msg, fieldId) => {
+            if (errorBox) { errorBox.textContent = msg; errorBox.hidden = false; }
+            toast(msg, 5000);
+            const f = fieldId && document.getElementById(fieldId);
+            if (f) f.focus();
+        };
+        if (errorBox) errorBox.hidden = true;
+        const name = (formData.name || '').trim();
+        const phone = (formData.phone || '').trim();
+        const email = (formData.email || '').trim();
+        const city = (formData.city || '').trim();
+        const address = (formData.address || '').trim();
+        if (name.length < 2) { showError('Моля, попълнете име и фамилия.', 'cf-name'); return; }
+        if (!/^\+?[\d\s\-()]{6,20}$/.test(phone) || phone.replace(/\D/g, '').length < 9) {
+            showError('Моля, въведете валиден телефонен номер.', 'cf-phone'); return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+            showError('Моля, въведете валиден имейл или оставете полето празно.', 'cf-email'); return;
+        }
+        if (city.length < 2) { showError('Моля, попълнете град.', 'cf-city'); return; }
+        if (!formData.courier) { showError('Моля, изберете куриер и начин на доставка.', 'cf-courier'); return; }
+        if (address.length < 5) {
+            showError(formData.courier.endsWith('-address')
+                ? 'Моля, попълнете пълен адрес за доставка.'
+                : 'Моля, посочете офиса на куриера (име/номер и адрес).', 'cf-address'); return;
+        }
+        if (!formData.payment) { showError('Моля, изберете начин на плащане.', 'cf-payment'); return; }
+        if (!formData.consent) { showError('Моля, потвърдете съгласието с Общите условия и Политиката за поверителност.', 'cf-consent'); return; }
 
         // Validate cart is not empty
         if (STATE.cart.length === 0) {
@@ -264,21 +348,20 @@ window.dataLayer.push({
         }));
 
         const payload = {
-            ref: 'GEN-' + Date.now().toString(36).toUpperCase().slice(-6),
             items,
             customer: {
-                name:    (formData.name    || '').slice(0, 80),
-                phone:   (formData.phone   || '').slice(0, 30),
-                city:    (formData.city    || '').slice(0, 60),
-                address: (formData.address || '').slice(0, 200),
-                courier: formData.courier  || '',
-                payment: formData.payment  || '',
-                notes:   (formData.notes   || '').slice(0, 400),
+                name: name.slice(0, 80),
+                phone: phone.slice(0, 30),
+                email: email.slice(0, 120),
+                city: city.slice(0, 60),
+                address: address.slice(0, 200),
+                courier: formData.courier || '',
+                payment: formData.payment || '',
+                notes: (formData.notes || '').slice(0, 400),
             },
-            // Client-side total is sent for logging only — server recomputes.
-            clientTotal: cartTotal(),
-            placedAt: new Date().toISOString(),
-            source: location.origin,
+            website: formData.website || '',
+            formTs: parseInt(formData.formTs, 10) || 0,
+            consent: true,
         };
 
         // Disable button + show loading state
@@ -287,11 +370,17 @@ window.dataLayer.push({
         submitBtn.innerHTML = '<span class="btn-spinner"></span> Изпращане...';
 
         try {
-            const res = await fetch('/api/order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-            });
+            const ctrl = new AbortController();
+            const timeoutId = setTimeout(() => ctrl.abort(), 15000);
+            let res;
+            try {
+                res = await fetch('/api/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: ctrl.signal,
+                });
+            } finally { clearTimeout(timeoutId); }
 
             let data;
             const contentType = res.headers.get('content-type') || '';
@@ -306,7 +395,9 @@ window.dataLayer.push({
                 throw new Error(data.error || `Грешка ${res.status}`);
             }
 
-            // Success — Telegram message was sent
+            // Success — server accepted the order
+            gtmPush({ event: 'purchase', ecommerce: { transaction_id: data.ref, currency: 'EUR',
+                value: data.total, shipping: 0, items: ecommerceItems() } });
             closeCheckout();
             STATE.cart = [];
             renderCart();
@@ -316,20 +407,27 @@ window.dataLayer.push({
             // Keep a local copy for the user's reference
             try {
                 const all = JSON.parse(localStorage.getItem('genialys_orders') || '[]');
-                all.push({
-                    ref: payload.ref,
-                    placedAt: payload.placedAt,
+                const cutoff = Date.now() - 90 * 24 * 3600 * 1000;
+                const kept = all.filter((o) => !o.placedAt || Date.parse(o.placedAt) > cutoff);
+                kept.push({
+                    ref: data.ref,
+                    placedAt: new Date().toISOString(),
                     status: 'sent',
                     serverTotal: data.total,
                 });
+                all.length = 0; all.push(...kept);
                 localStorage.setItem('genialys_orders', JSON.stringify(all));
             } catch (_) {}
 
-            toast(`✓ Поръчката е изпратена! Референция: ${payload.ref}. Ще се свържем с вас на ${escapeHtml(formData.phone || '')}.`, 7000);
+            toast(`✓ Поръчката е приета! Референция: ${data.ref}. Ще се свържем с вас за потвърждение.`, 7000);
 
         } catch (err) {
             console.error('Order submission failed:', err);
-            toast('✗ Възникна грешка при изпращане: ' + (err.message || 'Unknown'), 6000);
+            const msg = err && err.name === 'AbortError'
+                ? 'Връзката отне твърде дълго. Моля, опитайте отново или се обадете на 0876 966 886.'
+                : (err.message || 'Възникна грешка. Моля, опитайте отново или се обадете на 0876 966 886.');
+            if (errorBox) { errorBox.textContent = msg; errorBox.hidden = false; }
+            toast('✗ ' + msg, 6000);
         } finally {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnText;
@@ -342,6 +440,7 @@ window.dataLayer.push({
     let toastTimer = null;
     function toast(message, duration = 3500) {
         const el = $('#toast');
+        if (!el) return;
         el.textContent = message;
         el.classList.add('is-visible');
         clearTimeout(toastTimer);
@@ -410,144 +509,6 @@ window.dataLayer.push({
         setTimeout(() => {
             items.forEach((el) => el.classList.add('is-revealed'));
         }, 1500);
-    }
-
-    /* ============================================================
-       URGENCY: countdown timer
-       Persists end time in localStorage so each user sees a
-       consistent "X hours left" message across page reloads.
-       When expires, resets to 24h (creates continuous urgency).
-       ============================================================ */
-    function initCountdown() {
-        const cdH = $('#cd-h');
-        const cdM = $('#cd-m');
-        const cdS = $('#cd-s');
-        if (!cdH || !cdM || !cdS) return;
-
-        const STORAGE_KEY = 'genialys_countdown_end';
-        const DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
-
-        let endTime = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
-        const now = Date.now();
-        if (!endTime || endTime < now) {
-            endTime = now + DURATION_MS;
-            localStorage.setItem(STORAGE_KEY, String(endTime));
-        }
-
-        function tick() {
-            const remaining = Math.max(0, endTime - Date.now());
-            const h = Math.floor(remaining / 3600000);
-            const m = Math.floor((remaining % 3600000) / 60000);
-            const s = Math.floor((remaining % 60000) / 1000);
-            cdH.textContent = String(h).padStart(2, '0');
-            cdM.textContent = String(m).padStart(2, '0');
-            cdS.textContent = String(s).padStart(2, '0');
-            if (remaining <= 0) {
-                endTime = Date.now() + DURATION_MS;
-                localStorage.setItem(STORAGE_KEY, String(endTime));
-            }
-        }
-        tick();
-        setInterval(tick, 1000);
-    }
-
-    /* ============================================================
-       SCARCITY: animated stock counter
-       Decrements slowly over time to create sense of limited stock.
-       ============================================================ */
-    function initStockCounter() {
-        const stockEl = $('#stockCount');
-        const soldEl = $('#soldToday');
-        const fillEl = $('#stockBarFill');
-        if (!stockEl || !fillEl) return;
-
-        const STORAGE_KEY = 'genialys_stock';
-        let stock;
-        try {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-            if (saved && saved.date === new Date().toDateString()) {
-                stock = saved.stock;
-            } else {
-                stock = 14 + Math.floor(Math.random() * 8); // 14-21
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: new Date().toDateString(), stock }));
-            }
-        } catch (_) {
-            stock = 17;
-        }
-
-        if (stockEl) stockEl.textContent = stock;
-
-        // Update progress bar (lower stock = lower fill %)
-        if (fillEl) {
-            const pct = Math.min(100, Math.max(20, (stock / 25) * 100));
-            fillEl.style.width = pct + '%';
-        }
-
-        // Optionally decrement stock by 1 every ~3-6 minutes
-        setInterval(() => {
-            if (stock > 5 && Math.random() < 0.4) {
-                stock -= 1;
-                if (stockEl) stockEl.textContent = stock;
-                if (fillEl) {
-                    const pct = Math.min(100, Math.max(20, (stock / 25) * 100));
-                    fillEl.style.width = pct + '%';
-                }
-                if (soldEl) {
-                    const sold = parseInt(soldEl.textContent, 10) || 0;
-                    soldEl.textContent = sold + 1;
-                }
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: new Date().toDateString(), stock }));
-                } catch (_) {}
-            }
-        }, 180000 + Math.random() * 180000); // 3-6 minutes
-    }
-
-    /* ============================================================
-       LIVE ACTIVITY: rotating social proof popups
-       Shows "Someone just ordered from X" every ~25-40s.
-       ============================================================ */
-    function initLiveActivity() {
-        const popup = $('#liveActivity');
-        if (!popup) return;
-
-        const PEOPLE = [
-            { name: 'Мария', city: 'София',     bundle: '3 Серума' },
-            { name: 'Ивана', city: 'Пловдив',   bundle: '2 Серума' },
-            { name: 'Елена', city: 'Варна',     bundle: '3 Серума' },
-            { name: 'Петя',  city: 'Бургас',   bundle: '1 Серум' },
-            { name: 'Силвия', city: 'Русе',     bundle: '2 Серума' },
-            { name: 'Деси',  city: 'Стара Загора', bundle: '3 Серума' },
-            { name: 'Росица', city: 'Плевен',   bundle: '2 Серума' },
-            { name: 'Нина',  city: 'Сливен',    bundle: '3 Серума' },
-            { name: 'Аня',   city: 'Добрич',    bundle: '1 Серум' },
-            { name: 'Лили',  city: 'Велико Търново', bundle: '2 Серума' },
-            { name: 'Камелия', city: 'Хасково', bundle: '3 Серума' },
-            { name: 'Таня',  city: 'Перник',    bundle: '2 Серума' },
-        ];
-
-        const $name = $('#laName');
-        const $city = $('#laCity');
-        const $bundle = $('#laBundle');
-        const $time = $('#laTime');
-        const $avatar = $('#laAvatar');
-        if (!$name || !$city || !$bundle || !$time || !$avatar) return;
-
-        function showNext() {
-            const p = PEOPLE[Math.floor(Math.random() * PEOPLE.length)];
-            const minsAgo = Math.floor(Math.random() * 8) + 1; // 1-8 minutes ago
-            $name.textContent = p.name;
-            $city.textContent = p.city;
-            $bundle.textContent = 'Поръча ' + p.bundle;
-            $time.textContent = (minsAgo === 1 ? 'преди 1 минута' : `преди ${minsAgo} минути`);
-            $avatar.textContent = p.name.charAt(0);
-            popup.classList.add('is-visible');
-            setTimeout(() => popup.classList.remove('is-visible'), 5500);
-        }
-
-        // First show after 6 seconds, then every 22-35s
-        setTimeout(showNext, 6000);
-        setInterval(showNext, 22000 + Math.random() * 13000);
     }
 
     /* ============================================================
@@ -663,7 +624,134 @@ window.dataLayer.push({
     /* ============================================================
        INIT
        ============================================================ */
+    function initCourierField() {
+        const select = $('#cf-courier');
+        const label = $('#cf-address-label');
+        const input = $('#cf-address');
+        const help = $('#cf-address-help');
+        if (!select || !label || !input) return;
+        const update = () => {
+            const v = select.value;
+            if (v === 'econt' || v === 'speedy') {
+                const name = v === 'econt' ? 'Еконт' : 'Спиди';
+                label.textContent = 'Офис на ' + name + ' *';
+                input.placeholder = 'Напр. офис ' + name + ' — име/номер и адрес на офиса';
+                if (help) help.textContent = 'Посочете кой офис на ' + name + ' ви е удобен. Ако не знаете точния адрес, напишете квартала/улицата и ще уточним по телефона.';
+            } else {
+                label.textContent = 'Адрес за доставка *';
+                input.placeholder = 'ул. ... № ... ет. ... ап. ...';
+                if (help) help.textContent = 'Попълнете адреса, на който куриерът да достави пратката.';
+            }
+        };
+        select.addEventListener('change', update);
+        update();
+    }
+
+    /* ---------------- БРОЯЧ (само с реална крайна дата) ---------------- */
+    function initCountdown() {
+        const block = $('#urgencyBlock');
+        if (!block || !PROMO_ENDS_AT) return;
+        const end = new Date(PROMO_ENDS_AT).getTime();
+        if (isNaN(end) || end <= Date.now()) return; // минала дата — не се показва
+        const hEl = $('#cd-h'), mEl = $('#cd-m'), sEl = $('#cd-s');
+        if (!hEl || !mEl || !sEl) return;
+        const pad = (n) => String(n).padStart(2, '0');
+        function tick() {
+            const left = end - Date.now();
+            if (left <= 0) { block.hidden = true; clearInterval(timer); return; }
+            const totalSec = Math.floor(left / 1000);
+            hEl.textContent = pad(Math.floor(totalSec / 3600));
+            mEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
+            sEl.textContent = pad(totalSec % 60);
+        }
+        block.hidden = false;
+        tick();
+        const timer = setInterval(tick, 1000);
+    }
+
+    /* ---------------- РЕАЛНИ ПОРЪЧКИ: „поръчки днес“ + известия ----------------
+       Данните идват от /api/recent-orders (анонимно: град, брой серуми, време).
+       Без реални поръчки нищо не се показва. */
+    function relativeTimeBg(iso) {
+        const diffMs = Date.now() - new Date(iso).getTime();
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 1) return 'току-що';
+        if (mins < 60) return mins === 1 ? 'преди 1 минута' : `преди ${mins} минути`;
+        const hours = Math.floor(mins / 60);
+        if (hours < 24) return hours === 1 ? 'преди 1 час' : `преди ${hours} часа`;
+        const days = Math.floor(hours / 24);
+        return days === 1 ? 'преди 1 ден' : `преди ${days} дни`;
+    }
+
+    function initRecentOrders() {
+        const popup = $('#liveActivity');
+        const todayBlock = $('#ordersTodayBlock');
+        if (!popup && !todayBlock) return;
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem('genialys_la_dismissed') === '1'; } catch (_) {}
+
+        fetch('/api/recent-orders', { headers: { 'Accept': 'application/json' } })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+                if (!data || !data.ok) return;
+
+                // „Поръчки днес“ — само с реално число > 0
+                if (todayBlock && Number.isInteger(data.ordersToday) && data.ordersToday > 0) {
+                    $('#ordersToday').textContent = data.ordersToday;
+                    todayBlock.hidden = false;
+                }
+
+                const orders = Array.isArray(data.orders) ? data.orders : [];
+                if (!popup || dismissed || orders.length === 0) return;
+
+                const cityEl = $('#laCity'), bundleEl = $('#laBundle'), timeEl = $('#laTime');
+                const closeBtn = $('#laClose');
+                if (!cityEl || !bundleEl || !timeEl) return;
+
+                let idx = 0, showTimer = null, hideTimer = null, stopped = false;
+                function stop() {
+                    stopped = true;
+                    clearTimeout(showTimer); clearTimeout(hideTimer);
+                    popup.classList.remove('is-visible');
+                    popup.hidden = true;
+                }
+                if (closeBtn) closeBtn.addEventListener('click', () => {
+                    try { sessionStorage.setItem('genialys_la_dismissed', '1'); } catch (_) {}
+                    stop();
+                });
+
+                function showNext() {
+                    if (stopped || idx >= orders.length) return; // всяка поръчка — веднъж
+                    // Не пречи, докато количката или checkout-ът са отворени
+                    if ($('#cartDrawer.is-open') || $('#checkoutModal.is-open')) {
+                        showTimer = setTimeout(showNext, 8000);
+                        return;
+                    }
+                    const o = orders[idx++];
+                    cityEl.textContent = o.city;
+                    bundleEl.textContent = bottlesLabel(o.bottles);
+                    timeEl.textContent = relativeTimeBg(o.placedAt);
+                    popup.hidden = false;
+                    // Малка пауза, за да тръгне CSS преходът от скрито състояние
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        if (!stopped) popup.classList.add('is-visible');
+                    }));
+                    hideTimer = setTimeout(() => {
+                        popup.classList.remove('is-visible');
+                        if (idx < orders.length && !stopped) {
+                            showTimer = setTimeout(showNext, 20000);
+                        }
+                    }, 5500);
+                }
+                showTimer = setTimeout(showNext, 6000);
+            })
+            .catch(() => { /* без данни — нищо не се показва */ });
+    }
+
     function init() {
+        initConsent();
+        initCountdown();
+        initRecentOrders();
         initGallery();
         initSmoothScroll();
         initHeaderShadow();
@@ -671,18 +759,18 @@ window.dataLayer.push({
         initStickyCta();
         initReveal();
         initBundleSelector();
-        initCountdown();
-        initStockCounter();
-        initLiveActivity();
+        initCourierField();
+        if ($('#heroMainImg')) fireViewItem();
 
-        // Cart open/close
-        $('#cartBtn').addEventListener('click', openCart);
-        $('#cartClose').addEventListener('click', closeCart);
-        $('#cartOverlay').addEventListener('click', closeCart);
-        $('#modalClose').addEventListener('click', closeCheckout);
-        $('#modalOverlay').addEventListener('click', closeCheckout);
-        $('#checkoutBtn').addEventListener('click', openCheckout);
-        $('#checkoutForm').addEventListener('submit', submitCheckout);
+        // Cart open/close (elements exist only on the home page)
+        const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
+        on('#cartBtn', 'click', openCart);
+        on('#cartClose', 'click', closeCart);
+        on('#cartOverlay', 'click', closeCart);
+        on('#modalClose', 'click', closeCheckout);
+        on('#modalOverlay', 'click', closeCheckout);
+        on('#checkoutBtn', 'click', openCheckout);
+        on('#checkoutForm', 'submit', submitCheckout);
 
         // Bundle add-to-cart (the detailed comparison section further down)
         $$('.bundle-add').forEach((btn) => {
@@ -697,9 +785,8 @@ window.dataLayer.push({
             }
         });
 
-        // Initial render
-        renderCart();
-        updateCartCount();
+        // Initial render (home page only)
+        if ($('#cartBody')) { renderCart(); updateCartCount(); }
     }
 
     if (document.readyState === 'loading') {

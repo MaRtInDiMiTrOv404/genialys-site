@@ -1267,6 +1267,24 @@ h1 em, h2 em, h3 em {
     color: var(--color-success);
 }
 
+/* Реални известия: скрити, докато няма данни; кликваеми само когато се виждат */
+.live-activity[hidden],
+.urgency-block[hidden],
+.stock-block[hidden] { display: none !important; }
+.live-activity.is-visible { pointer-events: auto; }
+.la-close {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 4px;
+    margin: -4px -6px 0 0;
+    color: var(--color-ink-mute);
+    cursor: pointer;
+    line-height: 0;
+}
+.la-close .icon { width: 14px; height: 14px; }
+.la-close:hover { color: var(--color-ink); }
+
 @media (max-width: 720px) {
     .urgency-block { flex-direction: column; gap: 10px; }
     .urgency-countdown { width: 100%; justify-content: center; }
@@ -1278,10 +1296,12 @@ h1 em, h2 em, h3 em {
         gap: 18px;
     }
     .live-activity {
-        bottom: 80px;
+        /* Над лепкавия CTA бутон, компактно вляво — не закрива цени/бутони */
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
         left: 12px;
-        right: 12px;
-        max-width: none;
+        right: auto;
+        max-width: min(300px, calc(100vw - 24px));
+        padding: 10px 12px;
     }
 }
 .trust-strip {
@@ -3336,4 +3356,78 @@ section[id], .announcement-bar + header { scroll-margin-top: 90px; }
 @media print {
     .header, .announcement-bar, .cart-drawer, .cart-overlay, .modal-overlay, .modal, .toast, .sticky-cta, .final-cta, .scroll-progress, .live-activity { display: none !important; }
     body { background: #fff; }
+}
+
+/* ====================================================================
+   AUDIT FIXES 2026-12-28
+   ==================================================================== */
+/* Logo ring was clipped by the container edge */
+.logo { padding-left: 5px; }
+.logo-mark { flex-shrink: 0; }
+
+/* Bundle badges must not cover prices */
+.bs-option--popular, .bs-option--best { padding-top: 24px; }
+.bs-badge { left: 16px; right: auto; }
+.bundles-grid { margin-top: 18px; }
+
+/* Toast above drawers/modals, not over the checkout button */
+.toast {
+    top: 16px; bottom: auto; z-index: 130;
+    max-width: min(92vw, 520px); text-align: center;
+    transform: translateX(-50%) translateY(-140%);
+}
+.toast.is-visible { transform: translateX(-50%) translateY(0); }
+
+/* Checkout form helpers */
+.form-help { display: block; margin-top: 6px; font-size: 0.82rem; color: var(--color-ink-mute); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-consent { margin-top: 14px; }
+.consent-label { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; cursor: pointer; }
+.consent-label input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+.form-error {
+    background: #FDECEA; color: #8A2A20; border: 1px solid #F3C2BC;
+    border-radius: var(--radius-sm); padding: 12px 14px; margin: 14px 0;
+    font-size: 0.92rem;
+}
+.testimonials-note { color: var(--color-ink-mute); font-size: 0.92rem; }
+
+/* Cookie consent */
+.cookie-consent {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 120;
+    max-width: 560px; margin: 0 auto;
+    background: #fff; border: 1px solid var(--color-border);
+    border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+    padding: 18px; font-size: 0.92rem; color: var(--color-ink-soft);
+}
+.cookie-consent p { margin: 0 0 14px; }
+.cookie-consent-actions { display: flex; gap: 10px; }
+.cookie-consent-actions .btn { flex: 1; min-height: 44px; }
+
+/* Legal pages */
+.legal-page { padding: 56px 0 80px; }
+.legal-inner { max-width: 760px; }
+.legal-inner h1 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 8px; }
+.legal-inner h2 { font-family: var(--font-display); font-size: 1.45rem; margin: 32px 0 10px; }
+.legal-inner p, .legal-inner li { line-height: 1.75; color: var(--color-ink-soft); }
+.legal-inner ul { padding-left: 22px; }
+.legal-updated { color: var(--color-ink-mute); font-size: 0.9rem; }
+
+/* Mobile hero: title, price and CTA on the first screen */
+@media (max-width: 720px) {
+    .announcement-bar { display: none; }
+    .hero { padding: 18px 0 48px; }
+    .hero-grid { gap: 22px; }
+    .hero-content { order: -1; padding: 0; }
+    .hero-gallery { order: 1; max-width: 420px; width: 100%; }
+    .hero-rating { margin-bottom: 12px; padding: 6px 12px; font-size: 0.82rem; }
+    .hero-title { font-size: clamp(1.9rem, 8vw, 2.4rem); margin-bottom: 6px; }
+    .hero-subtitle { margin-bottom: 10px; }
+    .hero-tagline { display: none; }
+    .bundle-selector { gap: 8px; margin-bottom: 12px; }
+    .bs-option { padding: 10px 12px; }
+    .bs-option--popular, .bs-option--best { padding-top: 22px; }
+    .hero-buy { grid-template-columns: auto 1fr; gap: 10px; margin-bottom: 10px; }
+    .hero-quick-benefits { display: none; }
+    .hero-thumbs { display: none; }
+    .cookie-consent { bottom: 84px; }
 }

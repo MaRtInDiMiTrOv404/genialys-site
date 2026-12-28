@@ -1,45 +1,40 @@
-# Cloudflare Pages _headers file
-# Hardens the API endpoint against cross-origin abuse + SEO-friendly caching.
+# Cloudflare Pages _headers
+# Security headers + caching. API is same-origin only (no CORS grant).
 
-# Default security headers for all responses
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  X-XSS-Protection: 1; mode=block
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
-# Long-cache static assets (1 year). Webp/jpg/png don't change between deploys.
+# Static assets: filenames are not hashed, so no immutable/year-long cache.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=2592000, must-revalidate
 
-# Cache styles.css and script.js for a day (so updates pick up quickly)
 /styles.css
   Cache-Control: public, max-age=86400, must-revalidate
 /script.js
   Cache-Control: public, max-age=86400, must-revalidate
-
-# Cache blog articles for a day
 /blog/*
   Cache-Control: public, max-age=86400, must-revalidate
-
-# Cache manifest and sitemap for an hour
 /manifest.webmanifest
   Cache-Control: public, max-age=3600, must-revalidate
 /sitemap.xml
   Cache-Control: public, max-age=3600, must-revalidate
-
-# Never cache the HTML itself (so updates are picked up immediately)
 /index.html
   Cache-Control: no-cache, must-revalidate
 /
   Cache-Control: no-cache, must-revalidate
+/terms
+  Cache-Control: no-cache, must-revalidate
+/privacy
+  Cache-Control: no-cache, must-revalidate
+/cookies
+  Cache-Control: no-cache, must-revalidate
 
-# CORS policy for the API endpoint — only same-origin POST is allowed.
-# (The function itself also does an Origin check; this is a defense-in-depth layer.)
+# API: same-origin only — deliberately NO Access-Control-Allow-Origin.
 /api/*
-  Access-Control-Allow-Origin: *
-  Access-Control-Allow-Methods: POST, OPTIONS
-  Access-Control-Allow-Headers: Content-Type
-  Access-Control-Max-Age: 86400
+  Cache-Control: no-store
   Vary: Origin
