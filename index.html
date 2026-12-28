@@ -89,24 +89,154 @@
 
     <!-- JSON-LD: Product + Offers -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Genialys Peptide Serum",
+  "sku": "genialys-30ml",
+  "mpn": "GEN-SERUM-30",
+  "brand": {
+    "@type": "Brand",
+    "name": "Genialys"
+  },
+  "description": "Корейски серум с пептиди и Salmon DNA (PDRN) 30мл. Стимулира колагена, намалява бръчките, изравнява тена. Съчетава Salmon DNA (PDRN) с комплекс от 5 активни пептида за регенерация на клетъчно ниво.",
+  "image": [
+    "https://genialys.store/assets/product-main.webp"
+  ],
+  "category": "Beauty & Personal Care",
+  "size": "30ml",
+  "offers": [
     {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": "Genialys Peptide Serum",
-      "sku": "genialys-30ml",
-      "mpn": "GEN-SERUM-30",
-      "brand": { "@type": "Brand", "name": "Genialys" },
-      "description": "Корейски серум с пептиди и Salmon DNA (PDRN) 30мл. Стимулира колагена, намалява бръчките, изравнява тена. Съчетава Salmon DNA (PDRN) с комплекс от 5 активни пептида за регенерация на клетъчно ниво.",
-      "image": ["https://genialys.store/assets/product-main.webp"],
-      "category": "Beauty & Personal Care",
-      "size": "30ml",
-      "offers": [
-        { "@type": "Offer", "url": "https://genialys.store/", "priceCurrency": "EUR", "price": "29.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition" },
-        { "@type": "Offer", "url": "https://genialys.store/", "priceCurrency": "EUR", "price": "49.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "name": "Genialys Peptide Serum · 2 броя" },
-        { "@type": "Offer", "url": "https://genialys.store/", "priceCurrency": "EUR", "price": "69.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "name": "Genialys Peptide Serum · 3 броя" }
-      ]
+      "@type": "Offer",
+      "url": "https://genialys.store/",
+      "priceCurrency": "EUR",
+      "price": "29.00",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "EUR"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "BG"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "BG",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail"
+      }
+    },
+    {
+      "@type": "Offer",
+      "url": "https://genialys.store/",
+      "priceCurrency": "EUR",
+      "price": "49.00",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "name": "Genialys Peptide Serum · 2 броя",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "EUR"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "BG"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "BG",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail"
+      }
+    },
+    {
+      "@type": "Offer",
+      "url": "https://genialys.store/",
+      "priceCurrency": "EUR",
+      "price": "69.00",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "name": "Genialys Peptide Serum · 3 броя",
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "EUR"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "BG"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "BG",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail"
+      }
     }
-    </script>
+  ]
+}
+</script>
 
     <!-- JSON-LD: BreadcrumbList -->
     <script type="application/ld+json">
