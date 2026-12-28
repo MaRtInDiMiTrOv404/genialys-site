@@ -3365,11 +3365,6 @@ section[id], .announcement-bar + header { scroll-margin-top: 90px; }
 .logo { padding-left: 5px; }
 .logo-mark { flex-shrink: 0; }
 
-/* Bundle badges must not cover prices */
-.bs-option--popular, .bs-option--best { padding-top: 24px; }
-.bs-badge { left: 16px; right: auto; }
-.bundles-grid { margin-top: 18px; }
-
 /* Toast above drawers/modals, not over the checkout button */
 .toast {
     top: 16px; bottom: auto; z-index: 130;
@@ -3412,23 +3407,7 @@ section[id], .announcement-bar + header { scroll-margin-top: 90px; }
 .legal-inner ul { padding-left: 22px; }
 .legal-updated { color: var(--color-ink-mute); font-size: 0.9rem; }
 
-/* Mobile hero: title, price and CTA on the first screen */
 @media (max-width: 720px) {
-    .announcement-bar { display: none; }
-    .hero { padding: 18px 0 48px; }
-    .hero-grid { gap: 22px; }
-    .hero-content { order: -1; padding: 0; }
-    .hero-gallery { order: 1; max-width: 420px; width: 100%; }
-    .hero-rating { margin-bottom: 12px; padding: 6px 12px; font-size: 0.82rem; }
-    .hero-title { font-size: clamp(1.9rem, 8vw, 2.4rem); margin-bottom: 6px; }
-    .hero-subtitle { margin-bottom: 10px; }
-    .hero-tagline { display: none; }
-    .bundle-selector { gap: 8px; margin-bottom: 12px; }
-    .bs-option { padding: 10px 12px; }
-    .bs-option--popular, .bs-option--best { padding-top: 22px; }
-    .hero-buy { grid-template-columns: auto 1fr; gap: 10px; margin-bottom: 10px; }
-    .hero-quick-benefits { display: none; }
-    .hero-thumbs { display: none; }
     .cookie-consent { bottom: 84px; }
 }
 

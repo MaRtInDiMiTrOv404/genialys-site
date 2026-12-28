@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/product-main.webp" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20261228c">
+    <link rel="stylesheet" href="styles.css?v=20261228d">
     <link rel="icon" type="image/png" href="assets/logo.png" sizes="192x192">
     <link rel="apple-touch-icon" href="assets/logo.png" sizes="192x192">
     <link rel="manifest" href="manifest.webmanifest">
@@ -189,19 +189,24 @@
     <div class="announcement-track">
         <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за всички пакети</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-card"/></svg> Наложен платеж при получаване</span>
+        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция за връщане на парите</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция</span>
+        <span><svg class="icon"><use href="#i-card"/></svg> Наложен платеж при получаване</span>
         <span class="sep">·</span>
         <span><svg class="icon"><use href="#i-phone"/></svg> 0876 966 886</span>
         <span class="sep">·</span>
+        <span><svg class="icon"><use href="#i-fire"/></svg> Промо цена до 4 януари</span>
+        <span class="sep">·</span>
+        <!-- Duplicate for seamless loop -->
         <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за всички пакети</span>
         <span class="sep">·</span>
+        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция за връщане на парите</span>
+        <span class="sep">·</span>
         <span><svg class="icon"><use href="#i-card"/></svg> Наложен платеж при получаване</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция</span>
-        <span class="sep">·</span>
         <span><svg class="icon"><use href="#i-phone"/></svg> 0876 966 886</span>
+        <span class="sep">·</span>
+        <span><svg class="icon"><use href="#i-fire"/></svg> Промо цена до 4 януари</span>
         <span class="sep">·</span>
     </div>
 </div>
@@ -241,8 +246,8 @@
             <div class="hero-main-image">
                 <img src="assets/product-main.webp" alt="Genialys Peptide Serum 30мл — корейски серум с пептиди и Salmon DNA" loading="eager" fetchpriority="high" width="714" height="1023" id="heroMainImg">
                 <div class="hero-badge hero-badge--top">
-                    <svg class="icon" width="14" height="14"><use href="#i-truck"/></svg>
-                    <span>Безплатна доставка</span>
+                    <svg class="icon" width="14" height="14"><use href="#i-fire"/></svg>
+                    <span>Промо цена до 4 януари</span>
                 </div>
             </div>
             <div class="hero-thumbs">
@@ -263,7 +268,16 @@
 
         <!-- RIGHT: Content + Bundle selector -->
         <div class="hero-content">
-            <div class="hero-rating"><span class="rating-text">Корейска формула · PDRN + 5 пептида · 30 мл</span></div>
+            <div class="hero-rating">
+                <span class="stars-row">
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                </span>
+                <span class="rating-text">Корейска формула · PDRN + 5 пептида · 30 мл</span>
+            </div>
             <h1 class="hero-title">
                 Genialys <span class="hero-title-accent">Peptide Serum</span>
             </h1>
@@ -298,6 +312,13 @@
                     <span class="stock-dot"></span>
                     <span class="stock-text">Поръчки днес: <strong id="ordersToday">0</strong></span>
                 </div>
+                <div class="stock-bar">
+                    <div class="stock-bar-fill" id="stockBarFill" style="width: 0%;"></div>
+                </div>
+                <div class="stock-meta">
+                    <span>Промо цената важи до <strong>4 януари</strong></span>
+                    <span>Безплатна доставка</span>
+                </div>
             </div>
 
             <!-- BUNDLE SELECTOR (immediate, selectable) -->
@@ -310,41 +331,42 @@
                         <span class="bs-detail">Стартиращ пакет · 30 дни</span>
                     </span>
                     <span class="bs-price">
+                        <span class="bs-old">€39,00</span>
                         <span class="bs-amount">€29,00</span>
                         <span class="bs-per">€29,00 / бр.</span>
-                        <span class="bs-save">Базова цена</span>
+                        <span class="bs-save">−26%</span>
                     </span>
                 </button>
 
                 <!-- BUNDLE 2 -->
                 <button type="button" class="bs-option bs-option--popular is-selected" data-bundle="2" role="radio" aria-checked="true">
-                    <span class="bs-badge">Най-популярен</span>
+                    <span class="bs-badge">⭐ Най-популярен</span>
                     <span class="bs-radio"></span>
                     <span class="bs-info">
                         <span class="bs-qty">2 Серума</span>
                         <span class="bs-detail">За видим резултат · 60 дни</span>
                     </span>
                     <span class="bs-price">
-                        <span class="bs-old">€58,00</span>
+                        <span class="bs-old">€78,00</span>
                         <span class="bs-amount">€49,00</span>
                         <span class="bs-per">€24,50 / бр.</span>
-                        <span class="bs-save">−15% · спестявате €9</span>
+                        <span class="bs-save">−37% · −€29</span>
                     </span>
                 </button>
 
                 <!-- BUNDLE 3 -->
                 <button type="button" class="bs-option bs-option--best" data-bundle="3" role="radio" aria-checked="false">
-                    <span class="bs-badge bs-badge--gold">Най-добра стойност</span>
+                    <span class="bs-badge bs-badge--gold">🏆 Най-добра стойност</span>
                     <span class="bs-radio"></span>
                     <span class="bs-info">
                         <span class="bs-qty">3 Серума</span>
                         <span class="bs-detail">Пълен курс · 90 дни · Препоръчан</span>
                     </span>
                     <span class="bs-price">
-                        <span class="bs-old">€87,00</span>
+                        <span class="bs-old">€117,00</span>
                         <span class="bs-amount">€69,00</span>
                         <span class="bs-per">€23,00 / бр.</span>
-                        <span class="bs-save">−21% · спестявате €18</span>
+                        <span class="bs-save">−41% · −€48</span>
                     </span>
                 </button>
             </div>
@@ -385,7 +407,7 @@
 <section class="trust-strip">
     <div class="container trust-grid">
         <div class="trust-item">
-            <img src="assets/lifestyle-3.webp" alt="Genialys Peptide Serum" loading="lazy" width="768" height="1376">
+            <img src="assets/customers-35000.webp" alt="Genialys Peptide Serum" loading="lazy">
             <p><strong>PDRN + 5 пептида</strong> в една формула</p>
         </div>
         <div class="trust-item">
@@ -468,6 +490,22 @@
     </div>
 </section>
 
+
+<!-- ====================================================================
+     PRESS STRIP — предимства в оригиналния стил на лентата
+     ==================================================================== -->
+<section class="press-strip" aria-label="Предимства">
+    <div class="container">
+        <div class="press-row">
+            <span class="press-label">Предимства</span>
+            <span class="press-item">Без парабени</span>
+            <span class="press-item">Дерматологично тестван</span>
+            <span class="press-item">Cruelty-free</span>
+            <span class="press-item">Корейска формула</span>
+            <span class="press-item">GMP стандарти</span>
+        </div>
+    </div>
+</section>
 
 <!-- ====================================================================
      STATS BAND — satisfaction numbers
@@ -776,9 +814,10 @@
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
+                        <span class="price-old">€39,00</span>
                         <span class="price-new">€29,00</span>
                     </div>
-                    <div class="bundle-save">Базова цена за 1 брой</div>
+                    <div class="bundle-save">−26%</div>
                     <div class="bundle-unit">€29,00 / брой</div>
                 </div>
                 <ul class="bundle-features">
@@ -803,17 +842,17 @@
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€58,00</span>
+                        <span class="price-old">€78,00</span>
                         <span class="price-new">€49,00</span>
                     </div>
-                    <div class="bundle-save">−15% спрямо 2 × €29 · спестявате €9</div>
+                    <div class="bundle-save">−37% · −€29</div>
                     <div class="bundle-unit">€24,50 / брой</div>
                 </div>
                 <ul class="bundle-features">
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> 2 × 30 мл серум</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> За 2 месеца употреба</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Спестявате €9 спрямо 2 отделни броя</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 37% отстъпка</li>
                 </ul>
                 <button class="btn btn-primary bundle-add" data-bundle="2">Добави в количката</button>
             </article>
@@ -836,17 +875,17 @@
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€87,00</span>
+                        <span class="price-old">€117,00</span>
                         <span class="price-new">€69,00</span>
                     </div>
-                    <div class="bundle-save">−21% спрямо 3 × €29 · спестявате €18</div>
+                    <div class="bundle-save">−41% · −€48</div>
                     <div class="bundle-unit">€23,00 / брой</div>
                 </div>
                 <ul class="bundle-features">
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> 3 × 30 мл серум</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> За 3 месеца — пълен курс</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Спестявате €18 + подарък</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка с приоритет</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 41% отстъпка + подарък</li>
                 </ul>
                 <button class="btn btn-primary bundle-add" data-bundle="3">Добави в количката</button>
             </article>
@@ -899,7 +938,16 @@
             <span class="eyebrow">Ревюта на клиенти</span>
             <h2>Какво казват <em>нашите клиенти</em></h2>
             <p>Истории от жени, които са изпробвали Genialys Peptide Serum.</p>
-            <p class="testimonials-note">Отзиви, споделени от клиенти. Резултатите са индивидуални и зависят от типа кожа и редовността на употреба.</p>
+            <div class="testimonials-summary">
+                <div class="ts-stars">
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                    <svg class="icon"><use href="#i-star"/></svg>
+                </div>
+                <div class="ts-text">Отзиви, споделени от клиенти · Резултатите са индивидуални</div>
+            </div>
         </div>
 
         <div class="testimonials-grid">
@@ -1167,7 +1215,7 @@
                     <span class="blog-cat">Очаквани резултати</span>
                 </div>
                 <div class="blog-body">
-                    <span class="blog-badge">Препоръчана статия</span>
+                    <span class="blog-badge">⭐ Препоръчана статия</span>
                     <h3>Какво да очаквате от Genialys Peptide Serum — седмица по седмица</h3>
                     <p>Подробен timeline на резултатите: какво се случва в седмица 1, 3, 6 и 12. Кога се изглаждат фините линии, кога тена се изравнява, кога кожата става видимо по-млада. Прочетете преди да започнете.</p>
                     <div class="blog-meta">
@@ -1267,19 +1315,13 @@
                 <li><svg class="icon"><use href="#i-refresh"/></svg> 14 дни право на връщане</li>
                 <li><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция</li>
                 <li><svg class="icon"><use href="#i-card"/></svg> Наложен платеж</li>
-            </ul>
-        </div>
-        <div class="footer-col">
-            <h4>Информация</h4>
-            <ul>
                 <li><a href="/terms">Общи условия</a></li>
                 <li><a href="/privacy">Поверителност</a></li>
                 <li><a href="/cookies">Бисквитки</a></li>
-                <li><a href="tel:0876966886">0876 966 886</a></li>
             </ul>
         </div>
         <div class="footer-col">
-            <h4>Качества</h4>
+            <h4>Сертификати</h4>
             <ul class="footer-badges">
                 <li><svg class="icon"><use href="#i-check"/></svg> Без парабени</li>
                 <li><svg class="icon"><use href="#i-check"/></svg> За всички типове кожа</li>
@@ -1304,7 +1346,7 @@
         <img src="assets/product-main.webp" alt="Genialys Peptide Serum" width="40" height="40">
         <div>
             <strong>Genialys Peptide Serum</strong>
-            <span>€29,00 за 1 брой · пакети до −21%</span>
+            <span>от €23,00 / брой</span>
         </div>
     </div>
     <a href="#bundles" class="btn btn-primary btn-small">Поръчай</a>
@@ -1419,6 +1461,6 @@
      ==================================================================== -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=20261228c"></script>
+<script src="script.js?v=20261228d"></script>
 </body>
 </html>
