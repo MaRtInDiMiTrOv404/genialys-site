@@ -1296,12 +1296,10 @@ h1 em, h2 em, h3 em {
         gap: 18px;
     }
     .live-activity {
-        /* Над лепкавия CTA бутон, компактно вляво — не закрива цени/бутони */
-        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        bottom: 80px;
         left: 12px;
-        right: auto;
-        max-width: min(300px, calc(100vw - 24px));
-        padding: 10px 12px;
+        right: 12px;
+        max-width: none;
     }
 }
 .trust-strip {
@@ -3362,8 +3360,6 @@ section[id], .announcement-bar + header { scroll-margin-top: 90px; }
    AUDIT FIXES 2026-12-28
    ==================================================================== */
 /* Logo ring was clipped by the container edge */
-.logo { padding-left: 5px; }
-.logo-mark { flex-shrink: 0; }
 
 /* Toast above drawers/modals, not over the checkout button */
 .toast {
@@ -3411,4 +3407,4 @@ section[id], .announcement-bar + header { scroll-margin-top: 90px; }
     .cookie-consent { bottom: 84px; }
 }
 
-.urgency-packs{margin-top:8px;font-size:.92rem;text-align:center}
+.urgency-packs{margin-top:8px;text-align:center}
