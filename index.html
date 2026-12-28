@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/product-main.webp" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261228c">
     <link rel="icon" type="image/png" href="assets/logo.png" sizes="192x192">
     <link rel="apple-touch-icon" href="assets/logo.png" sizes="192x192">
     <link rel="manifest" href="manifest.webmanifest">
@@ -288,6 +288,7 @@
                     <span class="cd-sep">:</span>
                     <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">сек</span></div>
                 </div>
+                <div class="urgency-packs">Пакети на промо цена: <strong>1 бр. €29</strong> · <strong>2 бр. €49</strong> · <strong>3 бр. €69 + подарък</strong></div>
             </div>
 
             <!-- ПОРЪЧКИ ДНЕС: реално число от /api/recent-orders.
@@ -1393,9 +1394,8 @@
             <label for="cf-notes">Бележка (по желание)</label>
             <textarea id="cf-notes" name="notes" rows="2" placeholder="Например: звънне преди доставка"></textarea>
         </div>
-        <div class="hp-field" aria-hidden="true">
-            <label for="cf-website">Уебсайт</label>
-            <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+        <div class="hp-field" aria-hidden="true" style="display:none!important;position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+            <input type="text" id="cf-hp" name="hpCheck" tabindex="-1" autocomplete="off">
         </div>
         <input type="hidden" id="cf-form-ts" name="formTs" value="">
         <div class="form-row form-consent">
@@ -1419,6 +1419,6 @@
      ==================================================================== -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261228c"></script>
 </body>
 </html>

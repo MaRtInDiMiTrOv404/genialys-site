@@ -359,7 +359,7 @@
                 payment: formData.payment || '',
                 notes: (formData.notes || '').slice(0, 400),
             },
-            website: formData.website || '',
+            website: formData.hpCheck || '',
             formTs: parseInt(formData.formTs, 10) || 0,
             consent: true,
         };

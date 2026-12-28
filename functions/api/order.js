@@ -32,7 +32,7 @@ const PAYMENTS = {
 const ALLOWED_ORIGINS = ['https://genialys.store', 'https://www.genialys.store'];
 const MAX_PAYLOAD_BYTES = 8192;
 const MAX_TOTAL_BOTTLES = 10;
-const MIN_FORM_MS = 3000;          // по-бързо попълване = вероятно бот
+const MIN_FORM_MS = 1200;          // по-бързо попълване = вероятно бот
 const MAX_FORM_AGE_MS = 2 * 3600 * 1000;
 
 function json(data, status = 200) {
