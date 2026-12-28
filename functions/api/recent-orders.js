@@ -16,6 +16,10 @@
 const MAX_ORDERS = 10;
 const WINDOW_MS = 7 * 24 * 3600 * 1000;
 const MAX_KEYS = 1000; // предпазен лимит при четене от KV
+// Промо наличност, зададена от собственика на 2026-12-28: 17 бройки.
+// Намалява с бройките от реалните поръчки след този момент.
+const PROMO_STOCK_START = 17;
+const PROMO_STOCK_SINCE = Date.parse('2026-12-28T14:05:00Z');
 
 function json(data, status = 200) {
     return new Response(JSON.stringify(data), {
@@ -63,7 +67,7 @@ function anonymize(order) {
 }
 
 export async function onRequestGet({ env }) {
-    const empty = { ok: true, orders: [], ordersToday: 0 };
+    const empty = { ok: true, orders: [], ordersToday: 0, stockLeft: PROMO_STOCK_START };
     if (!env || !env.ORDERS || typeof env.ORDERS.list !== 'function') return json(empty);
 
     try {
@@ -108,12 +112,17 @@ export async function onRequestGet({ env }) {
 
         const today = sofiaDate(new Date(now));
         const ordersToday = inWindow.filter((o) => sofiaDate(new Date(o.ts)) === today).length;
+        const soldSince = recent
+            .filter((o) => o.ts > PROMO_STOCK_SINCE && o.ts <= now)
+            .reduce((sum, o) => sum + o.bottles, 0);
+        const stockLeft = Math.max(0, PROMO_STOCK_START - soldSince);
 
         return json({
             ok: true,
             orders: inWindow.slice(0, MAX_ORDERS)
                 .map(({ city, bottles, placedAt }) => ({ city, bottles, placedAt })),
             ordersToday,
+            stockLeft,
         });
     } catch (err) {
         console.error('recent_orders_failed', String(err && err.message || err));

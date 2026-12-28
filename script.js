@@ -695,6 +695,12 @@
             .then((data) => {
                 if (!data || !data.ok) return;
 
+                if (Number.isInteger(data.stockLeft)) {
+                    const sc = $('#stockCount');
+                    if (sc) sc.textContent = data.stockLeft;
+                    const fill = $('#stockBarFill');
+                    if (fill) fill.style.width = Math.min(100, data.stockLeft / 25 * 100) + '%';
+                }
                 // „Поръчки днес“ — само с реално число > 0
                 if (todayBlock && Number.isInteger(data.ordersToday) && data.ordersToday > 0) {
                     $('#ordersToday').textContent = data.ordersToday;
