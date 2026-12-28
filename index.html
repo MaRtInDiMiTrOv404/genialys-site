@@ -1,15 +1,10 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KGDXKTPC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
- </script> 
+    <!-- Google Tag Manager се зарежда само след cookie съгласие (виж script.js) -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-    <meta name="description" content="Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA 30мл. Стимулира колагена, намалява бръчките, изравнява тена. 37,000+ доволни клиенти. Безплатна доставка и 30 дни гаранция.">
+    <meta name="description" content="Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA 30мл. Стимулира колагена, намалява бръчките, изравнява тена. Безплатна доставка за всички пакети и 30 дни гаранция.">
     <meta name="keywords" content="genialys, peptide serum, salmon dna, pdrn, корейски серум, пептиди, анти-ейдж, кожа, колаген, серум за лице, PDRN серум">
     <meta name="author" content="Genialys">
     <meta name="application-name" content="Genialys">
@@ -22,19 +17,20 @@
     <meta name="color-scheme" content="light">
 
     <!-- Canonical + hreflang -->
-    <link rel="canonical" href="https://genialys.pages.dev/">
-    <link rel="alternate" hreflang="bg-BG" href="https://genialys.pages.dev/">
+    <link rel="canonical" href="https://genialys.store/">
+    <link rel="alternate" hreflang="bg-BG" href="https://genialys.store/">
+    <link rel="alternate" hreflang="x-default" href="https://genialys.store/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="product">
     <meta property="og:locale" content="bg_BG">
     <meta property="og:site_name" content="Genialys">
-    <meta property="og:url" content="https://genialys.pages.dev/">
+    <meta property="og:url" content="https://genialys.store/">
     <meta property="og:title" content="Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA">
-    <meta property="og:description" content="Клетъчен еликсир за видимо по-млада кожа. Salmon DNA (PDRN) + 5 активни пептида. 37,000+ доволни клиенти. Безплатна доставка и 30 дни гаранция.">
-    <meta property="og:image" content="https://genialys.pages.dev/assets/product-main.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:description" content="Клетъчен еликсир за видимо по-млада кожа. Salmon DNA (PDRN) + 5 активни пептида. Безплатна доставка за всички пакети и 30 дни гаранция.">
+    <meta property="og:image" content="https://genialys.store/assets/product-main.webp">
+    <meta property="og:image:width" content="714">
+    <meta property="og:image:height" content="1023">
     <meta property="og:image:alt" content="Genialys Peptide Serum 30мл — корейски серум с пептиди и Salmon DNA">
     <meta property="product:brand" content="Genialys">
     <meta property="product:availability" content="in stock">
@@ -46,16 +42,17 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA">
-    <meta name="twitter:description" content="Клетъчен еликсир за видимо по-млада кожа. Salmon DNA (PDRN) + 5 активни пептида. 37,000+ доволни клиенти.">
-    <meta name="twitter:image" content="https://genialys.pages.dev/assets/product-main.webp">
+    <meta name="twitter:description" content="Клетъчен еликсир за видимо по-млада кожа. Salmon DNA (PDRN) + 5 активни пептида. Безплатна доставка и наложен платеж.">
+    <meta name="twitter:image" content="https://genialys.store/assets/product-main.webp">
 
     <title>Genialys Peptide Serum — Корейски серум с пептиди и Salmon DNA 30мл</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/product-main.webp" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" href="assets/logo.png" sizes="192x192">
-    <link rel="apple-touch-icon" href="assets/logo.png" sizes="180x180">
+    <link rel="apple-touch-icon" href="assets/logo.png" sizes="192x192">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="sitemap" type="application/xml" href="sitemap.xml">
 
@@ -65,8 +62,8 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Genialys",
-      "url": "https://genialys.pages.dev",
-      "logo": "https://genialys.pages.dev/assets/logo.png",
+      "url": "https://genialys.store",
+      "logo": "https://genialys.store/assets/logo.png",
       "description": "Genialys — корейска козметична наука, съчетана с европейско качество. За по-млада, здрава и сияйна кожа.",
       "contactPoint": {
         "@type": "ContactPoint",
@@ -84,13 +81,13 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Genialys",
-      "url": "https://genialys.pages.dev",
+      "url": "https://genialys.store",
       "inLanguage": "bg-BG",
       "publisher": { "@type": "Organization", "name": "Genialys" }
     }
     </script>
 
-    <!-- JSON-LD: Product + AggregateRating + Reviews + Offers -->
+    <!-- JSON-LD: Product + Offers -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -100,25 +97,13 @@
       "mpn": "GEN-SERUM-30",
       "brand": { "@type": "Brand", "name": "Genialys" },
       "description": "Корейски серум с пептиди и Salmon DNA (PDRN) 30мл. Стимулира колагена, намалява бръчките, изравнява тена. Съчетава Salmon DNA (PDRN) с комплекс от 5 активни пептида за регенерация на клетъчно ниво.",
-      "image": ["https://genialys.pages.dev/assets/product-main.webp"],
+      "image": ["https://genialys.store/assets/product-main.webp"],
       "category": "Beauty & Personal Care",
       "size": "30ml",
       "offers": [
-        { "@type": "Offer", "url": "https://genialys.pages.dev/", "priceCurrency": "EUR", "price": "29.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition" },
-        { "@type": "Offer", "url": "https://genialys.pages.dev/", "priceCurrency": "EUR", "price": "49.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "name": "Genialys Peptide Serum · 2 броя" },
-        { "@type": "Offer", "url": "https://genialys.pages.dev/", "priceCurrency": "EUR", "price": "69.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "name": "Genialys Peptide Serum · 3 броя" }
-      ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "12400",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": [
-        { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "author": { "@type": "Person", "name": "Петя Р." }, "reviewBody": "След 3 седмици кожата ми е по-стегната, линиите около очите са намалели и имам здрав, естествен блясък.", "datePublished": "2025-08-15" },
-        { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "author": { "@type": "Person", "name": "Мариана Д." }, "reviewBody": "Дълбоките бръчки около устата ми видимо се смекчиха, а кожата на шията ми вече не изглежда отпусната. Заслужава си всяка стотинка.", "datePublished": "2025-09-02" },
-        { "@type": "Review", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "author": { "@type": "Person", "name": "Росица М." }, "reviewBody": "Резултатът след 6 седмици е поразителен. Кожата е по-плътна, по-еластична и изглежда с 10 години по-млада.", "datePublished": "2025-09-20" }
+        { "@type": "Offer", "url": "https://genialys.store/", "priceCurrency": "EUR", "price": "29.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition" },
+        { "@type": "Offer", "url": "https://genialys.store/", "priceCurrency": "EUR", "price": "49.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "name": "Genialys Peptide Serum · 2 броя" },
+        { "@type": "Offer", "url": "https://genialys.store/", "priceCurrency": "EUR", "price": "69.00", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "name": "Genialys Peptide Serum · 3 броя" }
       ]
     }
     </script>
@@ -129,8 +114,8 @@
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://genialys.pages.dev/" },
-        { "@type": "ListItem", "position": 2, "name": "Genialys Peptide Serum", "item": "https://genialys.pages.dev/" }
+        { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://genialys.store/" },
+        { "@type": "ListItem", "position": 2, "name": "Genialys Peptide Serum", "item": "https://genialys.store/" }
       ]
     }
     </script>
@@ -141,10 +126,10 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Колко време отнема доставката?", "acceptedAnswer": { "@type": "Answer", "text": "Доставката отнема 1–2 работни дни след изпращане на поръчката." } },
+        { "@type": "Question", "name": "Колко време отнема доставката?", "acceptedAnswer": { "@type": "Answer", "text": "Поръчките се изпращат в рамките на 1–2 работни дни, а куриерската доставка отнема още 1–2 работни дни — общо обикновено 2–4 работни дни." } },
         { "@type": "Question", "name": "Мога ли да сменя адреса след поръчка?", "acceptedAnswer": { "@type": "Answer", "text": "Да, свържете се с нас в рамките на 1 час след поръчката на телефон 0876 966 886." } },
         { "@type": "Question", "name": "Как да платя?", "acceptedAnswer": { "@type": "Answer", "text": "Може да платите с наложен платеж — в брой или с карта при получаване на пратката от куриера." } },
-        { "@type": "Question", "name": "Как да върна продукт?", "acceptedAnswer": { "@type": "Answer", "text": "Свържете се с нас и ще ви дадем инструкции за връщане. Имате право на връщане до 14 дни от получаването без да посочвате причина." } },
+        { "@type": "Question", "name": "Как да върна продукт?", "acceptedAnswer": { "@type": "Answer", "text": "Имате 14 дни право на отказ от получаването, а отделно от него — 30 дни търговска гаранция. Свържете се с нас на 0876 966 886 за инструкции. Подробностите са в Общите условия." } },
         { "@type": "Question", "name": "Подходящ ли е за моя тип кожа?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Genialys Peptide Serum е подходящ за всички типове кожа — суха, мазна, смесена и чувствителна. Формулата е без парабени и без агресивни химикали." } },
         { "@type": "Question", "name": "Кога ще видя резултати?", "acceptedAnswer": { "@type": "Answer", "text": "При редовна употреба сутрин и вечер, клиентите отчитат видима разлика след 3 седмици. За пълни резултати препоръчваме 3-месечен курс (3 серума)." } },
         { "@type": "Question", "name": "Мога ли да поръчам за подарък?", "acceptedAnswer": { "@type": "Answer", "text": "Разбира се! Много от нашите клиенти поръчват пакета с 2 или 3 серума — един за себе си и един за майка, сестра или приятелка." } }
@@ -202,26 +187,21 @@
      ==================================================================== -->
 <div class="announcement-bar" role="region" aria-label="Обява">
     <div class="announcement-track">
-        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за поръчки над €50</span>
+        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за всички пакети</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция за връщане на парите</span>
+        <span><svg class="icon"><use href="#i-card"/></svg> Наложен платеж при получаване</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-users"/></svg> +37,000 доволни клиенти</span>
+        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-star"/></svg> 4.9 / 5 рейтинг</span>
+        <span><svg class="icon"><use href="#i-phone"/></svg> 0876 966 886</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-fire"/></svg> Над 200 продадени тази седмица</span>
+        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за всички пакети</span>
         <span class="sep">·</span>
-        <!-- Duplicate for seamless loop -->
-        <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка за поръчки над €50</span>
+        <span><svg class="icon"><use href="#i-card"/></svg> Наложен платеж при получаване</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция за връщане на парите</span>
+        <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция</span>
         <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-users"/></svg> +37,000 доволни клиенти</span>
-        <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-star"/></svg> 4.9 / 5 рейтинг</span>
-        <span class="sep">·</span>
-        <span><svg class="icon"><use href="#i-fire"/></svg> Над 200 продадени тази седмица</span>
+        <span><svg class="icon"><use href="#i-phone"/></svg> 0876 966 886</span>
         <span class="sep">·</span>
     </div>
 </div>
@@ -259,40 +239,31 @@
         <!-- LEFT: Gallery -->
         <div class="hero-gallery">
             <div class="hero-main-image">
-                <img src="assets/product-main.webp" alt="Genialys Peptide Serum 30мл — корейски серум с пептиди и Salmon DNA" loading="eager" id="heroMainImg">
+                <img src="assets/product-main.webp" alt="Genialys Peptide Serum 30мл — корейски серум с пептиди и Salmon DNA" loading="eager" fetchpriority="high" width="714" height="1023" id="heroMainImg">
                 <div class="hero-badge hero-badge--top">
-                    <svg class="icon" width="14" height="14"><use href="#i-fire"/></svg>
-                    <span>Над 200 продадени тази седмица</span>
+                    <svg class="icon" width="14" height="14"><use href="#i-truck"/></svg>
+                    <span>Безплатна доставка</span>
                 </div>
             </div>
             <div class="hero-thumbs">
                 <button class="thumb active" data-img="assets/product-main.webp" aria-label="Основна снимка">
-                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum">
+                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum" width="714" height="1023">
                 </button>
                 <button class="thumb" data-img="assets/product-vertical-2.webp" aria-label="Снимка 2">
-                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum втора снимка">
+                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum втора снимка" width="768" height="1376">
                 </button>
                 <button class="thumb" data-img="assets/lifestyle-1.webp" aria-label="Снимка 3">
-                    <img src="assets/lifestyle-1.webp" alt="Genialys Peptide Serum лайфстайл">
+                    <img src="assets/lifestyle-1.webp" alt="Genialys Peptide Serum лайфстайл" width="768" height="1376">
                 </button>
                 <button class="thumb" data-img="assets/lifestyle-2.webp" aria-label="Снимка 4">
-                    <img src="assets/lifestyle-2.webp" alt="Genialys Peptide Serum лайфстайл">
+                    <img src="assets/lifestyle-2.webp" alt="Genialys Peptide Serum лайфстайл" width="768" height="1376">
                 </button>
             </div>
         </div>
 
         <!-- RIGHT: Content + Bundle selector -->
         <div class="hero-content">
-            <div class="hero-rating">
-                <span class="stars-row">
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                </span>
-                <span class="rating-text">4.9 / 5 · 37,000+ клиенти</span>
-            </div>
+            <div class="hero-rating"><span class="rating-text">Корейска формула · PDRN + 5 пептида · 30 мл</span></div>
             <h1 class="hero-title">
                 Genialys <span class="hero-title-accent">Peptide Serum</span>
             </h1>
@@ -302,36 +273,6 @@
                 <strong>Salmon DNA (PDRN)</strong> с комплекс от
                 <strong>5 активни пептида</strong> за регенерация на клетъчно ниво.
             </p>
-
-            <!-- URGENCY: countdown timer — visible above the fold -->
-            <div class="urgency-block" id="urgencyBlock">
-                <div class="urgency-label">
-                    <svg class="icon"><use href="#i-fire"/></svg>
-                    <span>ПРЕДЛОЖЕНИЕТО ИЗТИЧА СЛЕД:</span>
-                </div>
-                <div class="urgency-countdown" id="urgencyCountdown" aria-live="off">
-                    <div class="cd-unit"><span class="cd-num" id="cd-h">23</span><span class="cd-lbl">час</span></div>
-                    <span class="cd-sep">:</span>
-                    <div class="cd-unit"><span class="cd-num" id="cd-m">59</span><span class="cd-lbl">мин</span></div>
-                    <span class="cd-sep">:</span>
-                    <div class="cd-unit"><span class="cd-num" id="cd-s">56</span><span class="cd-lbl">сек</span></div>
-                </div>
-            </div>
-
-            <!-- SCARCITY: stock indicator — visible above the fold -->
-            <div class="stock-block">
-                <div class="stock-header">
-                    <span class="stock-dot"></span>
-                    <span class="stock-text"><strong id="stockCount">19</strong> бройки останаха на промо цената</span>
-                </div>
-                <div class="stock-bar">
-                    <div class="stock-bar-fill" id="stockBarFill" style="width: 76%;"></div>
-                </div>
-                <div class="stock-meta">
-                    <span>Продадени днес: <strong id="soldToday">63</strong></span>
-                    <span>Популярност: <strong>94%</strong></span>
-                </div>
-            </div>
 
             <!-- BUNDLE SELECTOR (immediate, selectable) -->
             <div class="bundle-selector" id="bundleSelector" role="radiogroup" aria-label="Избор на пакет">
@@ -343,42 +284,41 @@
                         <span class="bs-detail">Стартиращ пакет · 30 дни</span>
                     </span>
                     <span class="bs-price">
-                        <span class="bs-old">€39,00</span>
                         <span class="bs-amount">€29,00</span>
                         <span class="bs-per">€29,00 / бр.</span>
-                        <span class="bs-save">−26%</span>
+                        <span class="bs-save">Базова цена</span>
                     </span>
                 </button>
 
                 <!-- BUNDLE 2 -->
                 <button type="button" class="bs-option bs-option--popular is-selected" data-bundle="2" role="radio" aria-checked="true">
-                    <span class="bs-badge">⭐ Най-популярен</span>
+                    <span class="bs-badge">Най-популярен</span>
                     <span class="bs-radio"></span>
                     <span class="bs-info">
                         <span class="bs-qty">2 Серума</span>
                         <span class="bs-detail">За видим резултат · 60 дни</span>
                     </span>
                     <span class="bs-price">
-                        <span class="bs-old">€78,00</span>
+                        <span class="bs-old">€58,00</span>
                         <span class="bs-amount">€49,00</span>
                         <span class="bs-per">€24,50 / бр.</span>
-                        <span class="bs-save">−37% · −€29</span>
+                        <span class="bs-save">−15% · спестявате €9</span>
                     </span>
                 </button>
 
                 <!-- BUNDLE 3 -->
                 <button type="button" class="bs-option bs-option--best" data-bundle="3" role="radio" aria-checked="false">
-                    <span class="bs-badge bs-badge--gold">🏆 Най-добра стойност</span>
+                    <span class="bs-badge bs-badge--gold">Най-добра стойност</span>
                     <span class="bs-radio"></span>
                     <span class="bs-info">
                         <span class="bs-qty">3 Серума</span>
                         <span class="bs-detail">Пълен курс · 90 дни · Препоръчан</span>
                     </span>
                     <span class="bs-price">
-                        <span class="bs-old">€117,00</span>
+                        <span class="bs-old">€87,00</span>
                         <span class="bs-amount">€69,00</span>
                         <span class="bs-per">€23,00 / бр.</span>
-                        <span class="bs-save">−41% · −€48</span>
+                        <span class="bs-save">−21% · спестявате €18</span>
                     </span>
                 </button>
             </div>
@@ -419,8 +359,8 @@
 <section class="trust-strip">
     <div class="container trust-grid">
         <div class="trust-item">
-            <img src="assets/customers-35000.webp" alt="Над 37,000 доволни клиенти" loading="lazy">
-            <p><strong>+37,000</strong> доволни клиенти</p>
+            <img src="assets/lifestyle-3.webp" alt="Genialys Peptide Serum" loading="lazy" width="768" height="1376">
+            <p><strong>PDRN + 5 пептида</strong> в една формула</p>
         </div>
         <div class="trust-item">
             <div class="trust-icon"><svg class="icon"><use href="#i-flask"/></svg></div>
@@ -440,18 +380,6 @@
         </div>
     </div>
 </section>
-
-<!-- ====================================================================
-     LIVE ACTIVITY — social proof popups
-     ==================================================================== -->
-<div class="live-activity" id="liveActivity" aria-live="off">
-    <div class="la-avatar" id="laAvatar"></div>
-    <div class="la-content">
-        <div class="la-line-1"><strong id="laName">—</strong> от <strong id="laCity">—</strong></div>
-        <div class="la-line-2"><span id="laBundle">—</span> · <span id="laTime">—</span></div>
-        <div class="la-verified"><svg class="icon"><use href="#i-check"/></svg> Проверена покупка</div>
-    </div>
-</div>
 
 <!-- ====================================================================
      AUTHORITY BADGES — institutional trust markers
@@ -490,50 +418,35 @@
             <div class="auth-item">
                 <svg class="icon"><use href="#i-package"/></svg>
                 <div>
-                    <strong>30 мл / 600 дози</strong>
-                    <span>За 3 месеца редовна употреба</span>
+                    <strong>30 мл</strong>
+                    <span>За около 1 месец употреба сутрин и вечер</span>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ====================================================================
-     PRESS STRIP — "featured in" media mentions
-     ==================================================================== -->
-<section class="press-strip" aria-label="Препоръчано от">
-    <div class="container">
-        <div class="press-row">
-            <span class="press-label">Препоръчано от</span>
-            <span class="press-item">Vogue Beauty</span>
-            <span class="press-item">Elle</span>
-            <span class="press-item">Cosmopolitan</span>
-            <span class="press-item">Grazia</span>
-            <span class="press-item">K-Beauty Daily</span>
-        </div>
-    </div>
-</section>
 
 <!-- ====================================================================
      STATS BAND — satisfaction numbers
      ==================================================================== -->
-<section class="stats-band" aria-label="Статистика на доволни клиенти">
+<section class="stats-band" aria-label="Продуктът в числа">
     <div class="container">
         <div class="stats-grid">
             <div class="stat-item">
-                <div class="stat-icon"><svg class="icon"><use href="#i-users"/></svg></div>
-                <span class="stat-num">37<span class="suffix">K+</span></span>
-                <span class="stat-label">доволни клиенти</span>
+                <div class="stat-icon"><svg class="icon"><use href="#i-package"/></svg></div>
+                <span class="stat-num">30<span class="suffix"> мл</span></span>
+                <span class="stat-label">за около 1 месец употреба</span>
             </div>
             <div class="stat-item">
-                <div class="stat-icon"><svg class="icon"><use href="#i-star"/></svg></div>
-                <span class="stat-num">4.9<span class="suffix">/5</span></span>
-                <span class="stat-label">среден рейтинг</span>
+                <div class="stat-icon"><svg class="icon"><use href="#i-zap"/></svg></div>
+                <span class="stat-num">5</span>
+                <span class="stat-label">активни пептида</span>
             </div>
             <div class="stat-item">
-                <div class="stat-icon"><svg class="icon"><use href="#i-check"/></svg></div>
-                <span class="stat-num">97<span class="suffix">%</span></span>
-                <span class="stat-label">биха препоръчали</span>
+                <div class="stat-icon"><svg class="icon"><use href="#i-dna"/></svg></div>
+                <span class="stat-num">1<span class="suffix">%</span></span>
+                <span class="stat-label">PDRN (Salmon DNA)</span>
             </div>
             <div class="stat-item">
                 <div class="stat-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
@@ -591,10 +504,10 @@
         </div>
         <div class="results-grid">
             <div class="result-image result-image--wide">
-                <img src="assets/results-3weeks.webp" alt="Резултати след 3 седмици употреба на Genialys Peptide Serum" loading="lazy">
+                <img src="assets/results-3weeks.webp" alt="Резултати след 3 седмици употреба на Genialys Peptide Serum" loading="lazy" width="1375" height="768">
             </div>
             <div class="result-image result-image--tall">
-                <img src="assets/before.webp" alt="Снимка преди употреба на Genialys Peptide Serum" loading="lazy">
+                <img src="assets/before.webp" alt="Снимка преди употреба на Genialys Peptide Serum" loading="lazy" width="877" height="973">
             </div>
             <div class="result-text">
                 <h3>Възвърнете сиянието на кожата си</h3>
@@ -616,7 +529,7 @@
 <section class="salmon-dna">
     <div class="container salmon-grid">
         <div class="salmon-image">
-            <img src="assets/efekti_pdrn.webp" alt="Ефектите на PDRN от сьомга — намалява пигментните петна, успокоява кожата, придава сияние, стимулира колаген, укрепва защитата" loading="lazy">
+            <img src="assets/efekti_pdrn.webp" alt="Ефектите на PDRN от сьомга — намалява пигментните петна, успокоява кожата, придава сияние, стимулира колаген, укрепва защитата" loading="lazy" width="786" height="785">
         </div>
         <div class="salmon-text">
             <span class="eyebrow">Активната съставка</span>
@@ -817,14 +730,13 @@
                     <p class="bundle-sub">Стартиращ пакет</p>
                 </div>
                 <div class="bundle-visual">
-                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 1 брой" loading="lazy">
+                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 1 брой" loading="lazy" width="714" height="1023">
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€39,00</span>
                         <span class="price-new">€29,00</span>
                     </div>
-                    <div class="bundle-save">−26%</div>
+                    <div class="bundle-save">Базова цена за 1 брой</div>
                     <div class="bundle-unit">€29,00 / брой</div>
                 </div>
                 <ul class="bundle-features">
@@ -844,22 +756,22 @@
                     <p class="bundle-sub">За видим резултат</p>
                 </div>
                 <div class="bundle-visual">
-                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 2 броя" loading="lazy">
-                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum — 2 броя" loading="lazy">
+                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 2 броя" loading="lazy" width="714" height="1023">
+                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum — 2 броя" loading="lazy" width="768" height="1376">
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€78,00</span>
+                        <span class="price-old">€58,00</span>
                         <span class="price-new">€49,00</span>
                     </div>
-                    <div class="bundle-save">−37% · −€29</div>
+                    <div class="bundle-save">−15% спрямо 2 × €29 · спестявате €9</div>
                     <div class="bundle-unit">€24,50 / брой</div>
                 </div>
                 <ul class="bundle-features">
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> 2 × 30 мл серум</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> За 2 месеца употреба</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 37% отстъпка</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Спестявате €9 спрямо 2 отделни броя</li>
                 </ul>
                 <button class="btn btn-primary bundle-add" data-bundle="2">Добави в количката</button>
             </article>
@@ -876,23 +788,23 @@
                     <p class="bundle-sub">Пълен курс · Препоръчан</p>
                 </div>
                 <div class="bundle-visual bundle-visual--triple">
-                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 3 броя" loading="lazy">
-                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 3 броя" loading="lazy">
-                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum — 3 броя" loading="lazy">
+                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 3 броя" loading="lazy" width="714" height="1023">
+                    <img src="assets/product-main.webp" alt="Genialys Peptide Serum — 3 броя" loading="lazy" width="714" height="1023">
+                    <img src="assets/product-vertical-2.webp" alt="Genialys Peptide Serum — 3 броя" loading="lazy" width="768" height="1376">
                 </div>
                 <div class="bundle-pricing">
                     <div class="bundle-price-row">
-                        <span class="price-old">€117,00</span>
+                        <span class="price-old">€87,00</span>
                         <span class="price-new">€69,00</span>
                     </div>
-                    <div class="bundle-save">−41% · −€48</div>
+                    <div class="bundle-save">−21% спрямо 3 × €29 · спестявате €18</div>
                     <div class="bundle-unit">€23,00 / брой</div>
                 </div>
                 <ul class="bundle-features">
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> 3 × 30 мл серум</li>
                     <li><svg class="icon icon-check"><use href="#i-check"/></svg> За 3 месеца — пълен курс</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка с приоритет</li>
-                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> 41% отстъпка + подарък</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Безплатна доставка</li>
+                    <li><svg class="icon icon-check"><use href="#i-check"/></svg> Спестявате €18 + подарък</li>
                 </ul>
                 <button class="btn btn-primary bundle-add" data-bundle="3">Добави в количката</button>
             </article>
@@ -944,17 +856,8 @@
         <div class="section-head">
             <span class="eyebrow">Ревюта на клиенти</span>
             <h2>Какво казват <em>нашите клиенти</em></h2>
-            <p>Реални истории от жени, които са изпробвали Genialys Peptide Serum.</p>
-            <div class="testimonials-summary">
-                <div class="ts-stars">
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                    <svg class="icon"><use href="#i-star"/></svg>
-                </div>
-                <div class="ts-text"><strong>4.9 / 5</strong> · Базирано на над 12,400 ревюта</div>
-            </div>
+            <p>Истории от жени, които са изпробвали Genialys Peptide Serum.</p>
+            <p class="testimonials-note">Отзиви, споделени от клиенти. Резултатите са индивидуални и зависят от типа кожа и редовността на употреба.</p>
         </div>
 
         <div class="testimonials-grid">
@@ -967,7 +870,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Петя Р.</h3>
-                <span class="t-meta">49 г. · Проверена покупка</span>
+                <span class="t-meta">49 г.</span>
                 <p>На 49 години кожата ми вече не беше същата — отпусната, суха и безжизнена. Пробвах много продукти, но резултат нямаше. Докато не открих Genialys Peptide Serum. След 3 седмици забелязах, че кожата ми е по-стегната, линиите около очите са намалели и имам здрав, естествен блясък. Сега не излизам без него. Най-накрая намерих нещо, което работи!</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> Редовна употреба 3+ седмици</span>
             </article>
@@ -980,7 +883,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Вяра С.</h3>
-                <span class="t-meta">41 г. · Проверена покупка</span>
+                <span class="t-meta">41 г.</span>
                 <p>На 41 вече не ми се занимаваше със сложни рутини, но исках резултат. Genialys Peptide Serum е идеален за мен — само две капки сутрин и вечер и кожата ми е стегната, сияйна и свежа. След месец употреба тенът ми се изравни и фините линии изчезнаха. Вече ми правят комплименти — майка ми казва, че изглеждам по-млада отпреди 5 години!</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> 1 месец употреба</span>
             </article>
@@ -993,7 +896,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Анастасия О.</h3>
-                <span class="t-meta">24 г. · Проверена покупка</span>
+                <span class="t-meta">24 г.</span>
                 <p>Аз съм на 24 и все още нямам бръчки, но искам да ги спра, преди да са се появили. Genialys Peptide Serum е идеалният за това — лека текстура, попива бързо и оставя кожата мека и сияйна. Ползвам го от два месеца и определено забелязвам, че тенът ми е по-равномерен и свеж. Супер съм доволна!</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> 2 месеца · Профилактика</span>
             </article>
@@ -1006,7 +909,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Мариана Д.</h3>
-                <span class="t-meta">53 г. · Проверена покупка</span>
+                <span class="t-meta">53 г.</span>
                 <p>Поръчах пакета с 3 серума, защото исках да завърша пълния курс. Резултатите надминаха очакванията ми — дълбоките бръчки около устата ми видимо се смекчиха, а кожата на шията ми вече не изглежда отпусната. Доставката дойде с Еконт за един ден. Заслужава си всяка стотинка.</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> 3 месеца · Пакет 3 серума</span>
             </article>
@@ -1019,7 +922,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Елена К.</h3>
-                <span class="t-meta">37 г. · Проверена покупка</span>
+                <span class="t-meta">37 г.</span>
                 <p>След втората бременност кожата ми стана сива и уморена. Пробвах Genialys по препоръка на приятелка и след 4 седмици тенът ми отново изглежда жив. Хиалуроновата киселина и пептидите наистина работят. Мек е, не дразни и попива веднага. Ще поръчам пак.</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> 4 седмици · След бременност</span>
             </article>
@@ -1032,7 +935,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Силвия Т.</h3>
-                <span class="t-meta">45 г. · Проверена покупка</span>
+                <span class="t-meta">45 г.</span>
                 <p>Подозрителна съм към нови продукти, но 30-те дни гаранция ме убедиха. Кожата ми е чувствителна и серумът не предизвика никакво раздразнение — обратното, успокои зачервяванията. Пигментните петна от слънцето се избледниха. Чудесен продукт, честна фирма.</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> Чувствителна кожа</span>
             </article>
@@ -1045,7 +948,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Десислава П.</h3>
-                <span class="t-meta">31 г. · Проверена покупка</span>
+                <span class="t-meta">31 г.</span>
                 <p>Купих 2 серума за мен и майка ми. И двете сме впечатлени. Аз забелязах по-равномерен тен и по-малко черни точки, а мама казва, че фините линии около очите ѝ са по-малко забележими. Корейската формула наистина е нещо различно — усеща се още при първото нанасяне.</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> Подарък + за себе си</span>
             </article>
@@ -1058,7 +961,7 @@
                     <svg class="icon"><use href="#i-star"/></svg>
                 </div>
                 <h3>Росица М.</h3>
-                <span class="t-meta">58 г. · Проверена покупка</span>
+                <span class="t-meta">58 г.</span>
                 <p>На моята възраст мислех, че е твърде късно за серуми. Грешката беше моя — резултатът след 6 седмици е поразителен. Кожата е по-плътна, по-еластична и изглежда с 10 години по-млада. Препоръчвам го на всяка жена над 50. Безплатната доставка също е огромен плюс.</p>
                 <span class="t-tag"><svg class="icon icon-check-sm"><use href="#i-check"/></svg> 6 седмици · 58 г.</span>
             </article>
@@ -1075,8 +978,8 @@
         <div class="guarantee-text">
             <span class="eyebrow">Без риск</span>
             <h2>30 дни гаранция <em>за връщане на парите</em></h2>
-            <p>Ако в рамките на 30 дни не забележите видимо стягане на кожата, изглаждане на фините линии и по-сияен тен — ние ще възстановим цялата сума. Без въпроси, без условия.</p>
-            <p>Ние вярваме в силата на нашата формула. Затова ви даваме цял месец да се убедите сами.</p>
+            <p>Ако след редовна употреба в рамките на 30 дни от получаването не сте доволни, свържете се с нас на <a href="tel:0876966886">0876 966 886</a> и ще ви дадем инструкции за връщане и възстановяване на сумата.</p>
+            <p>Тази 30-дневна търговска гаранция е допълнителна и не ограничава законното ви 14-дневно право на отказ. Подробните условия са в <a href="/terms">Общите условия</a>.</p>
         </div>
     </div>
 </section>
@@ -1094,13 +997,13 @@
                 <ul>
                     <li><svg class="icon"><use href="#i-check"/></svg> Безплатна доставка</li>
                     <li><svg class="icon"><use href="#i-pin"/></svg> Избери удобен офис на Еконт или Спиди при финализиране</li>
-                    <li>Всички пратки се изпращат в рамките на 1–2 работни дни, а доставката отнема 1–2 работни дни.</li>
+                    <li>Изпращаме в рамките на 1–2 работни дни, а куриерът доставя за още 1–2 работни дни — общо обикновено 2–4 работни дни.</li>
                 </ul>
             </div>
             <div class="info-card">
                 <div class="info-icon"><svg class="icon"><use href="#i-refresh"/></svg></div>
-                <h3>14-дневно право на връщане</h3>
-                <p>В съответствие с българското законодателство, имате право да върнете продукта в срок до 14 дни от получаването му, без да посочвате причина.</p>
+                <h3>Връщане и гаранция</h3>
+                <p>Имате 14 дни право на отказ от получаването, без да посочвате причина. Отделно от това важи 30-дневната търговска гаранция, описана по-горе и в Общите условия.</p>
                 <ul>
                     <li>1. Свържете се с нас на телефон <a href="tel:0876966886">0876 966 886</a></li>
                     <li>2. Получете инструкции за връщане</li>
@@ -1124,7 +1027,7 @@
             <div class="faq-list">
                 <details class="faq-item" open>
                     <summary><svg class="icon icon-package-sm"><use href="#i-package"/></svg> Колко време отнема доставката?</summary>
-                    <p>Доставката отнема 1–2 работни дни след изпращане на поръчката.</p>
+                    <p>Изпращаме поръчката в рамките на 1–2 работни дни, а куриерската доставка отнема още 1–2 работни дни. Общо обикновено 2–4 работни дни.</p>
                 </details>
                 <details class="faq-item">
                     <summary><svg class="icon"><use href="#i-pin"/></svg> Мога ли да сменя адреса след поръчка?</summary>
@@ -1136,7 +1039,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><svg class="icon"><use href="#i-refresh"/></svg> Как да върна продукт?</summary>
-                    <p>Свържете се с нас и ще ви дадем инструкции за връщане. Имате право на връщане до 14 дни от получаването без да посочвате причина.</p>
+                    <p>Имате 14 дни право на отказ от получаването, а отделно — 30 дни търговска гаранция. Свържете се с нас на <a href="tel:0876966886">0876 966 886</a> за инструкции. Подробностите са в <a href="/terms">Общите условия</a>.</p>
                 </details>
                 <details class="faq-item">
                     <summary><svg class="icon"><use href="#i-droplet"/></svg> Подходящ ли е за моя тип кожа?</summary>
@@ -1148,7 +1051,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><svg class="icon"><use href="#i-award"/></svg> Мога ли да поръчам за подарък?</summary>
-                    <p>Разбира се! Много от нашите клиенти поръчват пакета с 2 или 3 серума — един за себе си и един за майка, сестра или приятелка. При финализиране на поръчката може да посочите подаръчен адрес.</p>
+                    <p>Разбира се! Пакетите с 2 или 3 серума са удобни за подарък. При финализиране на поръчката посочете адреса на получателя и отбележете в бележката, че е подарък.</p>
                 </details>
             </div>
         </div>
@@ -1168,7 +1071,7 @@
 
         <div class="blog-grid">
             <!-- ARTICLE 1: Salmon DNA -->
-            <article class="blog-card" onclick="window.location.hash='#blog-1';">
+            <article class="blog-card">
                 <div class="blog-image" style="background: linear-gradient(135deg, #F7E1E3, #EFD4D6);">
                     <svg class="icon blog-image-icon"><use href="#i-dna"/></svg>
                     <span class="blog-cat">Активни съставки</span>
@@ -1178,7 +1081,7 @@
                     <p>PDRN (полидезоксирибонуклеотид) е пречистен ДНК фрагмент, извлечен от сьомга. Сходството с човешката ДНК е 98%, което го прави изключително биосъвместим. Научете как стимулира фибробластите и защо се ползва в корейската козметика от години.</p>
                     <div class="blog-meta">
                         <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 5 мин четене</span>
-                        <a href="blog/salmon-dna-pdrn.html" class="blog-link">Прочети →</a>
+                        <a href="/blog/salmon-dna-pdrn" class="blog-link">Прочети →</a>
                     </div>
                 </div>
             </article>
@@ -1194,7 +1097,7 @@
                     <p>Palmitoyl Pentapeptide-4, Tripeptide-1, Tetrapeptide-7, Copper Tripeptide-1 и Acetyl Hexapeptide-8. Разбираемо обяснение на всеки пептид: кой стяга, кой намалява бръчки, кой успокоява. И защо в комбинация са по-силни от всеки отделно.</p>
                     <div class="blog-meta">
                         <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 7 мин четене</span>
-                        <a href="blog/peptides-guide.html" class="blog-link">Прочети →</a>
+                        <a href="/blog/peptides-guide" class="blog-link">Прочети →</a>
                     </div>
                 </div>
             </article>
@@ -1210,7 +1113,7 @@
                     <p>Витамин B3 е може би най-изучаваната съставка в козметиката. Как намалява пигментните петна, регулира себума, засилва защитната бариера и защо работи за всички типове кожа — дори чувствителната.</p>
                     <div class="blog-meta">
                         <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 6 мин четене</span>
-                        <a href="blog/niacinamide.html" class="blog-link">Прочети →</a>
+                        <a href="/blog/niacinamide" class="blog-link">Прочети →</a>
                     </div>
                 </div>
             </article>
@@ -1222,12 +1125,12 @@
                     <span class="blog-cat">Очаквани резултати</span>
                 </div>
                 <div class="blog-body">
-                    <span class="blog-badge">⭐ Най-четена</span>
+                    <span class="blog-badge">Препоръчана статия</span>
                     <h3>Какво да очаквате от Genialys Peptide Serum — седмица по седмица</h3>
                     <p>Подробен timeline на резултатите: какво се случва в седмица 1, 3, 6 и 12. Кога се изглаждат фините линии, кога тена се изравнява, кога кожата става видимо по-млада. Прочетете преди да започнете.</p>
                     <div class="blog-meta">
                         <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 8 мин четене</span>
-                        <a href="blog/results-timeline.html" class="blog-link">Прочети →</a>
+                        <a href="/blog/results-timeline" class="blog-link">Прочети →</a>
                     </div>
                 </div>
             </article>
@@ -1243,7 +1146,7 @@
                     <p>Една молекула хиалуронова киселина задържа до 1000 пъти теглото си във вода. Научете защо Sodium Hyaluronate прониква по-добре от обичайната HA и какъв ефект има върху фините линии от дехидратация.</p>
                     <div class="blog-meta">
                         <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 5 мин четене</span>
-                        <a href="blog/hyaluronic-acid.html" class="blog-link">Прочети →</a>
+                        <a href="/blog/hyaluronic-acid" class="blog-link">Прочети →</a>
                     </div>
                 </div>
             </article>
@@ -1259,7 +1162,7 @@
                     <p>От 10-стъпковата рутина до PDRN иновациите — научете защо Корея задава стандартите в световната козметика. Какво прави Genialys Peptide Serum типично "K-beauty" продукт и защо европейските клиенти все по-често избират азиатски формули.</p>
                     <div class="blog-meta">
                         <span class="blog-time"><svg class="icon"><use href="#i-package"/></svg> 6 мин четене</span>
-                        <a href="blog/korean-skincare.html" class="blog-link">Прочети →</a>
+                        <a href="/blog/korean-skincare" class="blog-link">Прочети →</a>
                     </div>
                 </div>
             </article>
@@ -1274,8 +1177,8 @@
     <div class="container">
         <span class="eyebrow eyebrow--light">Започнете днес</span>
         <h2>Започнете вашата <em>3-седмична трансформация</em></h2>
-        <p>Присъединете се към 37,000+ доволни клиенти, които вече са открили по-млада, сияйна кожа.</p>
-        <a href="#top" class="btn btn-light btn-large">
+        <p>Започнете с пакет по ваш избор — с безплатна доставка, наложен платеж и 30 дни гаранция.</p>
+        <a href="#bundles" class="btn btn-light btn-large">
             Избери своя пакет
             <svg class="icon" width="18" height="18"><use href="#i-arrow-right"/></svg>
         </a>
@@ -1283,7 +1186,7 @@
             <span><svg class="icon"><use href="#i-truck"/></svg> Безплатна доставка</span>
             <span><svg class="icon"><use href="#i-card"/></svg> Наложен платеж</span>
             <span><svg class="icon"><use href="#i-shield"/></svg> 30 дни гаранция</span>
-            <span><svg class="icon"><use href="#i-star"/></svg> 4.9 / 5 от 37,000+</span>
+            <span><svg class="icon"><use href="#i-phone"/></svg> 0876 966 886</span>
         </div>
     </div>
 </section>
@@ -1325,12 +1228,21 @@
             </ul>
         </div>
         <div class="footer-col">
-            <h4>Сертификати</h4>
+            <h4>Информация</h4>
+            <ul>
+                <li><a href="/terms">Общи условия</a></li>
+                <li><a href="/privacy">Поверителност</a></li>
+                <li><a href="/cookies">Бисквитки</a></li>
+                <li><a href="tel:0876966886">0876 966 886</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Качества</h4>
             <ul class="footer-badges">
                 <li><svg class="icon"><use href="#i-check"/></svg> Без парабени</li>
                 <li><svg class="icon"><use href="#i-check"/></svg> За всички типове кожа</li>
                 <li><svg class="icon"><use href="#i-check"/></svg> Корейска формула</li>
-                <li><svg class="icon"><use href="#i-check"/></svg> Не тестирано върху животни</li>
+                <li><svg class="icon"><use href="#i-check"/></svg> Не е тествано върху животни</li>
             </ul>
         </div>
     </div>
@@ -1350,10 +1262,10 @@
         <img src="assets/product-main.webp" alt="Genialys Peptide Serum" width="40" height="40">
         <div>
             <strong>Genialys Peptide Serum</strong>
-            <span>от €23,00 / брой</span>
+            <span>€29,00 за 1 брой · пакети до −21%</span>
         </div>
     </div>
-    <a href="#top" class="btn btn-primary btn-small">Поръчай</a>
+    <a href="#bundles" class="btn btn-primary btn-small">Поръчай</a>
 </div>
 
 <!-- ====================================================================
@@ -1396,22 +1308,28 @@
         <h3 id="modalTitle">Попълнете вашите данни</h3>
         <p>Ще се свържем с вас за потвърждение и изпращане с Еконт или Спиди.</p>
     </div>
-    <form class="checkout-form" id="checkoutForm">
+    <form class="checkout-form" id="checkoutForm" novalidate>
         <div class="form-row">
             <label for="cf-name">Име и фамилия *</label>
             <input type="text" id="cf-name" name="name" required autocomplete="name" placeholder="Мария Иванова">
         </div>
         <div class="form-row">
+            <label for="cf-email">Имейл (по желание)</label>
+            <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="ime@example.bg">
+            <small class="form-help">Само за потвърждение и информация за поръчката.</small>
+        </div>
+        <div class="form-row">
             <label for="cf-phone">Телефон *</label>
-            <input type="tel" id="cf-phone" name="phone" required autocomplete="tel" placeholder="08XX XX XX XX">
+            <input type="tel" id="cf-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="08XX XX XX XX">
         </div>
         <div class="form-row">
             <label for="cf-city">Град *</label>
             <input type="text" id="cf-city" name="city" required autocomplete="address-level2" placeholder="София">
         </div>
         <div class="form-row">
-            <label for="cf-address">Адрес за доставка *</label>
+            <label for="cf-address" id="cf-address-label">Адрес за доставка *</label>
             <input type="text" id="cf-address" name="address" required autocomplete="street-address" placeholder="ул. ... № ... ет. ... ап. ...">
+            <small class="form-help" id="cf-address-help">Попълнете адреса, на който куриерът да достави пратката.</small>
         </div>
         <div class="form-row">
             <label for="cf-courier">Куриер *</label>
@@ -1434,12 +1352,24 @@
             <label for="cf-notes">Бележка (по желание)</label>
             <textarea id="cf-notes" name="notes" rows="2" placeholder="Например: звънне преди доставка"></textarea>
         </div>
+        <div class="hp-field" aria-hidden="true">
+            <label for="cf-website">Уебсайт</label>
+            <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" id="cf-form-ts" name="formTs" value="">
+        <div class="form-row form-consent">
+            <label class="consent-label">
+                <input type="checkbox" id="cf-consent" name="consent" required>
+                <span>Съгласен/на съм с <a href="/terms" target="_blank" rel="noopener">Общите условия</a> и <a href="/privacy" target="_blank" rel="noopener">Политиката за поверителност</a>. *</span>
+            </label>
+        </div>
+        <div class="form-error" id="formError" role="alert" hidden></div>
         <div class="order-summary" id="orderSummary"></div>
         <button type="submit" class="btn btn-primary btn-block">
             <svg class="icon" width="18" height="18"><use href="#i-check"/></svg>
             Потвърди поръчката
         </button>
-        <p class="form-foot"><svg class="icon"><use href="#i-lock"/></svg> Данните ви се обработват сигурно. Няма да се изпрати потвърждение без вашето съгласие.</p>
+        <p class="form-foot"><svg class="icon"><use href="#i-lock"/></svg> Данните се използват само за обработка и доставка на поръчката. Вижте <a href="/privacy">Политиката за поверителност</a>.</p>
     </form>
 </div>
 

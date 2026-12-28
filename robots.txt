@@ -43,4 +43,4 @@ Allow: /assets/
 Allow: /blog/
 
 # Sitemap
-Sitemap: https://genialys.pages.dev/sitemap.xml
+Sitemap: https://genialys.store/sitemap.xml
