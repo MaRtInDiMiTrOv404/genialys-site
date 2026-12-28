@@ -6,7 +6,13 @@
 (function () {
     'use strict';
 
-    /* ---------------- CONFIG ---------------- */
+    /* ---------------- CONFIG ----------------
+       БРОЯЧ ЗА ПРОМОЦИЯ: задай реалната крайна дата/час на промоцията
+       в ISO формат, напр. '2027-01-15T23:59:59+02:00'. Докато е null
+       (или датата е минала), броячът НЕ се показва. Никога не се
+       рестартира сам — като изтече, изчезва. */
+    const PROMO_ENDS_AT = null;
+
     const BUNDLES = {
         1: { id: 'genialys-1', name: 'Genialys Peptide Serum · 1 брой',    units: 1, price: 29.00, image: 'assets/product-main.webp' },
         2: { id: 'genialys-2', name: 'Genialys Peptide Serum · 2 броя',    units: 2, price: 49.00, image: 'assets/product-main.webp' },
@@ -641,8 +647,111 @@
         update();
     }
 
+    /* ---------------- БРОЯЧ (само с реална крайна дата) ---------------- */
+    function initCountdown() {
+        const block = $('#urgencyBlock');
+        if (!block || !PROMO_ENDS_AT) return;
+        const end = new Date(PROMO_ENDS_AT).getTime();
+        if (isNaN(end) || end <= Date.now()) return; // минала дата — не се показва
+        const hEl = $('#cd-h'), mEl = $('#cd-m'), sEl = $('#cd-s');
+        if (!hEl || !mEl || !sEl) return;
+        const pad = (n) => String(n).padStart(2, '0');
+        function tick() {
+            const left = end - Date.now();
+            if (left <= 0) { block.hidden = true; clearInterval(timer); return; }
+            const totalSec = Math.floor(left / 1000);
+            hEl.textContent = pad(Math.floor(totalSec / 3600));
+            mEl.textContent = pad(Math.floor((totalSec % 3600) / 60));
+            sEl.textContent = pad(totalSec % 60);
+        }
+        block.hidden = false;
+        tick();
+        const timer = setInterval(tick, 1000);
+    }
+
+    /* ---------------- РЕАЛНИ ПОРЪЧКИ: „поръчки днес“ + известия ----------------
+       Данните идват от /api/recent-orders (анонимно: град, брой серуми, време).
+       Без реални поръчки нищо не се показва. */
+    function relativeTimeBg(iso) {
+        const diffMs = Date.now() - new Date(iso).getTime();
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 1) return 'току-що';
+        if (mins < 60) return mins === 1 ? 'преди 1 минута' : `преди ${mins} минути`;
+        const hours = Math.floor(mins / 60);
+        if (hours < 24) return hours === 1 ? 'преди 1 час' : `преди ${hours} часа`;
+        const days = Math.floor(hours / 24);
+        return days === 1 ? 'преди 1 ден' : `преди ${days} дни`;
+    }
+
+    function initRecentOrders() {
+        const popup = $('#liveActivity');
+        const todayBlock = $('#ordersTodayBlock');
+        if (!popup && !todayBlock) return;
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem('genialys_la_dismissed') === '1'; } catch (_) {}
+
+        fetch('/api/recent-orders', { headers: { 'Accept': 'application/json' } })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+                if (!data || !data.ok) return;
+
+                // „Поръчки днес“ — само с реално число > 0
+                if (todayBlock && Number.isInteger(data.ordersToday) && data.ordersToday > 0) {
+                    $('#ordersToday').textContent = data.ordersToday;
+                    todayBlock.hidden = false;
+                }
+
+                const orders = Array.isArray(data.orders) ? data.orders : [];
+                if (!popup || dismissed || orders.length === 0) return;
+
+                const cityEl = $('#laCity'), bundleEl = $('#laBundle'), timeEl = $('#laTime');
+                const closeBtn = $('#laClose');
+                if (!cityEl || !bundleEl || !timeEl) return;
+
+                let idx = 0, showTimer = null, hideTimer = null, stopped = false;
+                function stop() {
+                    stopped = true;
+                    clearTimeout(showTimer); clearTimeout(hideTimer);
+                    popup.classList.remove('is-visible');
+                    popup.hidden = true;
+                }
+                if (closeBtn) closeBtn.addEventListener('click', () => {
+                    try { sessionStorage.setItem('genialys_la_dismissed', '1'); } catch (_) {}
+                    stop();
+                });
+
+                function showNext() {
+                    if (stopped || idx >= orders.length) return; // всяка поръчка — веднъж
+                    // Не пречи, докато количката или checkout-ът са отворени
+                    if ($('#cartDrawer.is-open') || $('#checkoutModal.is-open')) {
+                        showTimer = setTimeout(showNext, 8000);
+                        return;
+                    }
+                    const o = orders[idx++];
+                    cityEl.textContent = o.city;
+                    bundleEl.textContent = bottlesLabel(o.bottles);
+                    timeEl.textContent = relativeTimeBg(o.placedAt);
+                    popup.hidden = false;
+                    // Малка пауза, за да тръгне CSS преходът от скрито състояние
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        if (!stopped) popup.classList.add('is-visible');
+                    }));
+                    hideTimer = setTimeout(() => {
+                        popup.classList.remove('is-visible');
+                        if (idx < orders.length && !stopped) {
+                            showTimer = setTimeout(showNext, 20000);
+                        }
+                    }, 5500);
+                }
+                showTimer = setTimeout(showNext, 6000);
+            })
+            .catch(() => { /* без данни — нищо не се показва */ });
+    }
+
     function init() {
         initConsent();
+        initCountdown();
+        initRecentOrders();
         initGallery();
         initSmoothScroll();
         initHeaderShadow();

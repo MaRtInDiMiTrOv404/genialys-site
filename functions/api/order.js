@@ -118,7 +118,15 @@ async function storeOrder(env, order) {
         return 'd1';
     }
     if (env && env.ORDERS && typeof env.ORDERS.put === 'function') {
-        await env.ORDERS.put('order:' + order.ref, payload);
+        // Metadata само с анонимни полета — ползва се от /api/recent-orders,
+        // за да не се четат целите поръчки с лични данни.
+        await env.ORDERS.put('order:' + order.ref, payload, {
+            metadata: {
+                placedAt: order.placedAt,
+                city: order.customer.city,
+                bottles: order.totalBottles,
+            },
+        });
         return 'kv';
     }
     return null;

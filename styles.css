@@ -1267,6 +1267,24 @@ h1 em, h2 em, h3 em {
     color: var(--color-success);
 }
 
+/* Реални известия: скрити, докато няма данни; кликваеми само когато се виждат */
+.live-activity[hidden],
+.urgency-block[hidden],
+.stock-block[hidden] { display: none !important; }
+.live-activity.is-visible { pointer-events: auto; }
+.la-close {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 4px;
+    margin: -4px -6px 0 0;
+    color: var(--color-ink-mute);
+    cursor: pointer;
+    line-height: 0;
+}
+.la-close .icon { width: 14px; height: 14px; }
+.la-close:hover { color: var(--color-ink); }
+
 @media (max-width: 720px) {
     .urgency-block { flex-direction: column; gap: 10px; }
     .urgency-countdown { width: 100%; justify-content: center; }
@@ -1278,10 +1296,12 @@ h1 em, h2 em, h3 em {
         gap: 18px;
     }
     .live-activity {
-        bottom: 80px;
+        /* Над лепкавия CTA бутон, компактно вляво — не закрива цени/бутони */
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
         left: 12px;
-        right: 12px;
-        max-width: none;
+        right: auto;
+        max-width: min(300px, calc(100vw - 24px));
+        padding: 10px 12px;
     }
 }
 .trust-strip {
