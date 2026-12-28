@@ -50,7 +50,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/product-main.webp" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20261228e">
+    <link rel="stylesheet" href="styles.css?v=20261228f">
     <link rel="icon" type="image/png" href="assets/logo.png" sizes="192x192">
     <link rel="apple-touch-icon" href="assets/logo.png" sizes="192x192">
     <link rel="manifest" href="manifest.webmanifest">
@@ -305,17 +305,17 @@
                 <div class="urgency-packs">Пакети на промо цена: <strong>1 бр. €29</strong> · <strong>2 бр. €49</strong> · <strong>3 бр. €69 + подарък</strong></div>
             </div>
 
-            <!-- ПОРЪЧКИ ДНЕС: реално число от /api/recent-orders.
-                 Показва се само ако днес има поне 1 поръчка. -->
-            <div class="stock-block" id="ordersTodayBlock" hidden>
+            <!-- БРОЙКИ НА ПРОМО ЦЕНА: пакети 1/2/3 броя + реални поръчки днес -->
+            <div class="stock-block" id="ordersTodayBlock">
                 <div class="stock-header">
                     <span class="stock-dot"></span>
-                    <span class="stock-text">Поръчки днес: <strong id="ordersToday">0</strong></span>
+                    <span class="stock-text">Пакети на промо цена: <strong>1, 2 и 3 бройки</strong></span>
                 </div>
                 <div class="stock-bar">
-                    <div class="stock-bar-fill" id="stockBarFill" style="width: 0%;"></div>
+                    <div class="stock-bar-fill" id="stockBarFill" style="width: 100%;"></div>
                 </div>
                 <div class="stock-meta">
+                    <span id="ordersTodayWrap" hidden>Поръчки днес: <strong id="ordersToday">0</strong></span>
                     <span><strong>Промо цена</strong></span>
                     <span>Безплатна доставка</span>
                 </div>
@@ -1461,6 +1461,6 @@
      ==================================================================== -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=20261228e"></script>
+<script src="script.js?v=20261228f"></script>
 </body>
 </html>

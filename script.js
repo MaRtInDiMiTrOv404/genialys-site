@@ -698,8 +698,8 @@
                 // „Поръчки днес“ — само с реално число > 0
                 if (todayBlock && Number.isInteger(data.ordersToday) && data.ordersToday > 0) {
                     $('#ordersToday').textContent = data.ordersToday;
-                    const fill = $('#stockBarFill');
-                    if (fill) fill.style.width = Math.min(100, data.ordersToday * 10) + '%';
+                    const wrap = $('#ordersTodayWrap');
+                    if (wrap) wrap.hidden = false;
                     todayBlock.hidden = false;
                 }
 
