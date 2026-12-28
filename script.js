@@ -11,7 +11,7 @@
        в ISO формат, напр. '2027-01-15T23:59:59+02:00'. Докато е null
        (или датата е минала), броячът НЕ се показва. Никога не се
        рестартира сам — като изтече, изчезва. */
-    const PROMO_ENDS_AT = '2027-01-04T23:59:59+02:00';
+    const PROMO_ENDS_AT = '2026-12-29T13:29:51+02:00';
 
     const BUNDLES = {
         1: { id: 'genialys-1', name: 'Genialys Peptide Serum · 1 брой',    units: 1, price: 29.00, image: 'assets/product-main.webp' },
