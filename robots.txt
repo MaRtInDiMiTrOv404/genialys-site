@@ -34,7 +34,8 @@ Allow: /
 User-agent: *
 Allow: /
 
-# Disallow internal/API paths
+# Allow product/blog images, disallow other API paths
+Allow: /api/img
 Disallow: /api/
 Disallow: /functions/
 
