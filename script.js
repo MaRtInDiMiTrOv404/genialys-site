@@ -63,6 +63,46 @@
         window.dataLayer.push({ ecommerce: null });
         window.dataLayer.push(payload);
     }
+
+    /* ---------------- CRM ANALYTICS (anonymous, cookieless) ----------------
+       Изпраща събития към /api/track за CRM таблото: разглеждане,
+       добавяне в количката, начало на поръчка, покупка, източник
+       (реклама/UTM/referrer). Без бисквитки и без лични данни. */
+    const SID = (() => {
+        try {
+            let id = sessionStorage.getItem('genialys_sid');
+            if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('genialys_sid', id); }
+            return id;
+        } catch (_) { return 'anon'; }
+    })();
+    const SRC = (() => {
+        try {
+            const saved = sessionStorage.getItem('genialys_src');
+            if (saved) return JSON.parse(saved);
+        } catch (_) {}
+        const q = new URLSearchParams(location.search);
+        const src = {
+            ref: document.referrer || '',
+            source: q.get('utm_source') || '',
+            medium: q.get('utm_medium') || '',
+            campaign: q.get('utm_campaign') || '',
+            ad: q.has('fbclid') ? 'facebook' : q.has('gclid') ? 'google' : q.has('ttclid') ? 'tiktok' : '',
+        };
+        try { sessionStorage.setItem('genialys_src', JSON.stringify(src)); } catch (_) {}
+        return src;
+    })();
+    function track(type, extra) {
+        try {
+            const body = JSON.stringify(Object.assign(
+                { type, sid: SID, page: location.pathname }, SRC, extra || {}));
+            if (navigator.sendBeacon) {
+                navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }));
+            } else {
+                fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+            }
+        } catch (_) {}
+    }
+
     function ecommerceItems() {
         return STATE.cart.map((i) => ({
             item_id: i.id, item_name: i.name, price: i.price, quantity: i.count,
@@ -160,6 +200,7 @@
         toast(`✓ Добавено в количката: ${b.name}`);
         openCart();
         STATE.lastBundle = bundleId;
+        track('add_to_cart', { value: b.price, bundle: b.name });
         gtmPush({ event: 'add_to_cart', ecommerce: { currency: 'EUR', value: b.price,
             items: [{ item_id: b.id, item_name: b.name, price: b.price, quantity: 1 }] } });
     }
@@ -234,6 +275,7 @@
         }
         renderOrderSummary();
         const ts = $('#cf-form-ts'); if (ts) ts.value = String(Date.now());
+        track('begin_checkout', { value: cartTotal() });
         gtmPush({ event: 'begin_checkout', ecommerce: { currency: 'EUR', value: cartTotal(), items: ecommerceItems() } });
         $('#checkoutModal').classList.add('is-open');
         $('#modalOverlay').classList.add('is-open');
@@ -396,6 +438,7 @@
             }
 
             // Success — server accepted the order
+            track('purchase', { value: data.total });
             gtmPush({ event: 'purchase', ecommerce: { transaction_id: data.ref, currency: 'EUR',
                 value: data.total, shipping: 0, items: ecommerceItems() } });
             closeCheckout();
@@ -758,6 +801,9 @@
 
     function init() {
         initConsent();
+        track('pageview');
+        track('view_item');
+        setInterval(() => { if (!document.hidden) track('heartbeat'); }, 30000);
         initCountdown();
         initRecentOrders();
         initGallery();

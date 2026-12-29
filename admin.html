@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Genialys CRM</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#14101c;color:#f2eef8}
+  header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  h1{font-size:20px;margin:0} h2{font-size:15px;margin:0 0 10px;color:#cdbcf0}
+  .wrap{padding:0 20px 30px;max-width:1200px;margin:0 auto}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+  .card{background:#211a30;border:1px solid #352a4d;border-radius:14px;padding:16px}
+  .card b{font-size:30px;display:block} .card span{color:#b7a8d4;font-size:13px}
+  .live b{color:#5eeaa0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:6px 4px;border-bottom:1px solid #2c2342;text-align:left;vertical-align:top}
+  .bar{height:8px;background:#352a4d;border-radius:4px;overflow:hidden;margin-top:3px}
+  .bar i{display:block;height:100%;background:#a678f0}
+  input,button{padding:12px;border-radius:10px;border:1px solid #4a3a6e;background:#211a30;color:#fff;font-size:15px}
+  button{background:#7c4dff;cursor:pointer;border:0}
+  #login{max-width:360px;margin:15vh auto;padding:24px;background:#211a30;border-radius:16px;display:grid;gap:12px}
+  .muted{color:#b7a8d4;font-size:12px}
+  .tag{background:#352a4d;border-radius:20px;padding:2px 9px;font-size:12px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>Genialys CRM</h1>
+  <input id="token" type="password" placeholder="Парола за достъп" autocomplete="current-password">
+  <button id="go">Вход</button>
+  <div class="muted" id="err"></div>
+</div>
+<div id="app" hidden>
+  <header><h1>Genialys CRM — на живо</h1><span class="muted" id="updated"></span></header>
+  <div class="wrap">
+    <div class="cards" id="cards"></div>
+    <div class="grid">
+      <div class="card"><h2>🟢 В сайта в момента</h2><div id="live"></div></div>
+      <div class="card"><h2>От къде идват днес</h2><div id="sources"></div></div>
+      <div class="card"><h2>Кампании (utm_campaign)</h2><div id="campaigns"></div></div>
+      <div class="card"><h2>Градове днес</h2><div id="cities"></div></div>
+      <div class="card"><h2>Държави / устройства</h2><div id="geo"></div></div>
+      <div class="card"><h2>Страници днес</h2><div id="pages"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h2>Последни действия</h2><div id="recent"></div></div>
+    <div class="card" style="margin-top:12px"><h2>Поръчки (CRM)</h2><div id="orders"></div></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const time=ts=>new Date(ts).toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const LABEL={pageview:'👀 разгледа страница',view_item:'🧴 видя продукта',add_to_cart:'🛒 добави в количката',begin_checkout:'🧾 започна поръчка',purchase:'✅ поръча',heartbeat:'разглежда'};
+function bars(el,rows){
+  if(!rows||!rows.length){el.innerHTML='<span class="muted">Още няма данни</span>';return}
+  const max=rows[0][1];
+  el.innerHTML=rows.map(([k,v])=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${esc(k)}</span><b>${v}</b></div><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div></div>`).join('');
+}
+async function load(){
+  const token=localStorage.getItem('genialys_admin')||'';
+  const r=await fetch('/api/stats',{headers:{Authorization:'Bearer '+token}});
+  if(r.status===401){localStorage.removeItem('genialys_admin');$('app').hidden=true;$('login').hidden=false;$('err').textContent='Грешна парола.';return}
+  const d=await r.json();
+  $('login').hidden=true;$('app').hidden=false;
+  $('updated').textContent='Обновено '+time(d.now)+' · авто-обновяване на 15 сек';
+  const t=d.today,w=d.week;
+  const conv=t.visitors?Math.round(t.purchase/t.visitors*1000)/10:0;
+  $('cards').innerHTML=[
+    ['live',d.live.length,'човека в сайта сега'],
+    ['',t.visitors,'посетители (24 ч)'],
+    ['',t.pageviews,'разгледани страници'],
+    ['',t.addToCartPeople+' ('+t.addToCart+' пъти)','добавили в количката'],
+    ['',t.beginCheckout,'започнали поръчка'],
+    ['',t.purchase,'поръчки (24 ч)'],
+    ['',conv+'%','конверсия посетител→поръчка'],
+    ['',w.visitors+' / '+w.addToCart+' / '+w.purchase,'7 дни: посетители / колички / поръчки'],
+  ].map(([c,v,l])=>`<div class="card ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('live').innerHTML=d.live.length?'<table>'+d.live.map(s=>`<tr><td>${esc(s.city||s.country||'—')}</td><td>${esc(s.page)}</td><td><span class="tag">${esc(LABEL[s.last]||s.last)}</span></td><td>${esc(s.device)}</td><td class="muted">${time(s.ts)}</td></tr>`).join('')+'</table>':'<span class="muted">В момента няма никого.</span>';
+  bars($('sources'),d.sources); bars($('campaigns'),d.campaigns);
+  bars($('cities'),d.cities); bars($('pages'),d.pages);
+  bars($('geo'),[...(d.countries||[]),...(d.devices||[])]);
+  $('recent').innerHTML='<table><tr><th>Час</th><th>Действие</th><th>От къде</th><th>Град</th><th>Страница</th><th>Стойност</th></tr>'+
+    d.recent.map(e=>`<tr><td>${time(e.ts)}</td><td>${esc(LABEL[e.type]||e.type)}${e.bundle?' · '+esc(e.bundle):''}</td><td>${esc(e.sourceLabel)}${e.campaign?' · '+esc(e.campaign):''}</td><td>${esc(e.city||e.country||'—')}</td><td>${esc(e.page)}</td><td>${e.value?'€'+e.value:''}</td></tr>`).join('')+'</table>';
+  $('orders').innerHTML=d.orders.length?'<table><tr><th>Дата</th><th>Клиент</th><th>Телефон</th><th>Град / адрес</th><th>Пакет</th><th>Сума</th><th>Статус</th></tr>'+
+    d.orders.map(o=>`<tr><td>${esc((o.placedAt||'').replace('T',' ').slice(0,16))}</td><td>${esc(o.name||o.customer?.name||'—')}</td><td>${esc(o.phone||o.customer?.phone||'—')}</td><td>${esc(o.city||o.customer?.city||'')} ${esc(o.address||o.customer?.address||'')}</td><td>${esc((o.items||[]).map(i=>i.name||i.id).join(', '))}</td><td>€${esc(o.total??'')}</td><td>${esc(o.ref||'')}</td></tr>`).join('')+'</table>':'<span class="muted">Още няма поръчки в записа.</span>';
+}
+$('go').onclick=()=>{localStorage.setItem('genialys_admin',$('token').value.trim());load()};
+$('token').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+if(localStorage.getItem('genialys_admin'))load();
+setInterval(()=>{if(!$('app').hidden)load()},15000);
+</script>
+</body>
+</html>
