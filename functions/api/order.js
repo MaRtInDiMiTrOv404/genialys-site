@@ -157,7 +157,12 @@ async function sendToTelegram(botToken, chatId, text) {
             signal: ctrl.signal,
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) throw new Error('telegram_failed_' + res.status);
+        if (!res.ok || !data.ok) {
+            const err = new Error('telegram_failed_' + res.status);
+            err.telegramStatus = res.status;
+            err.telegramDescription = String(data.description || '').slice(0, 120);
+            throw err;
+        }
         return data;
     } finally { clearTimeout(t); }
 }
@@ -277,7 +282,9 @@ export async function onRequestPost({ request, env }) {
         console.error('order_telegram_failed', String(err && err.message || err));
         if (stored) {
             // Поръчката е записана устойчиво, дори Telegram да е недостъпен.
-            return json({ ok: true, ref: order.ref, total: order.total, stored: true, notified: false });
+            return json({ ok: true, ref: order.ref, total: order.total, stored: true, notified: false,
+                          notifyError: err.telegramStatus || null,
+                          notifyDescription: err.telegramDescription || null });
         }
         return fail('Поръчката не можа да бъде изпратена. Моля, опитайте отново или се обадете на 0876 966 886.', 502);
     }
