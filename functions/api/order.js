@@ -245,11 +245,6 @@ export async function onRequestPost({ request, env }) {
     }
     if (!PAYMENTS[customer.payment]) return fail('Изберете начин на плащане.');
 
-    if (!env || !env.BOT_TOKEN || !env.CHAT_ID) {
-        console.error('order_api_not_configured');
-        return fail('Поръчките временно не се приемат онлайн. Моля, обадете се на 0876 966 886.', 500);
-    }
-
     const order = {
         ref: makeRef(), // server-side референция
         items: sanitizedItems,
@@ -263,6 +258,16 @@ export async function onRequestPost({ request, env }) {
     let stored = null;
     try { stored = await storeOrder(env, order); }
     catch (err) { console.error('order_store_failed', String(err && err.message || err)); }
+
+    if (!env || !env.BOT_TOKEN || !env.CHAT_ID) {
+        // Telegram не е конфигуриран: поръчката НЕ се отхвърля, ако е записана
+        // устойчиво (KV/D1) — вижда се в CRM-а на /admin.
+        console.error('order_api_not_configured');
+        if (stored) {
+            return json({ ok: true, ref: order.ref, total: order.total, stored: true, notified: false });
+        }
+        return fail('Поръчките временно не се приемат онлайн. Моля, обадете се на 0876 966 886.', 500);
+    }
 
     try {
         const tg = await sendToTelegram(env.BOT_TOKEN, env.CHAT_ID, buildTelegramMessage(order));
