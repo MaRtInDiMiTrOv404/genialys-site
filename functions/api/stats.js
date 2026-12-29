@@ -69,6 +69,8 @@ export async function onRequestGet({ request, env }) {
     sources: group(today.filter((e) => e.type === 'pageview').map((e) => ({ s: sourceOf(e) })), 's'),
     campaigns: group(today.filter((e) => e.campaign), 'campaign'),
     countries: group(today.filter((e) => e.type === 'pageview'), 'country'),
+    countriesWeek: group(events.filter((e) => e.type === 'pageview'), 'country'),
+    hourly: Array.from({length:24},(_,h)=>count(today,e=>e.type==='pageview'&&new Date(e.ts).getHours()===h)),
     cities: group(today.filter((e) => e.type === 'pageview' && e.city), 'city'),
     devices: group(today.filter((e) => e.type === 'pageview'), 'device'),
     pages: group(today.filter((e) => e.type === 'pageview'), 'page'),
