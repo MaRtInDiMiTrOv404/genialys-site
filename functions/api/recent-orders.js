@@ -8,13 +8,13 @@
  * Имена, телефони, адреси и имейли НИКОГА не се връщат.
  *
  * Отговор: { ok, orders: [{ city, bottles, placedAt }], ordersToday }
- *   - orders: максимум 10, само от последните 7 дни, най-нови първи
+ *   - orders: максимум 10, САМО от текущия ден (Europe/Sofia, от 00:00),
+ *     най-нови първи; стари поръчки от предишни дни НЕ се показват
  *   - ordersToday: реален брой поръчки за днес (Europe/Sofia)
  * Без KV binding или без поръчки — празен списък.
  */
 
 const MAX_ORDERS = 10;
-const WINDOW_MS = 7 * 24 * 3600 * 1000;
 const MAX_KEYS = 1000; // предпазен лимит при четене от KV
 // Промо наличност, зададена от собственика на 2026-12-28: 17 бройки.
 // Намалява с бройките от реалните поръчки след този момент.
@@ -106,12 +106,14 @@ export async function onRequestGet({ env }) {
             }
         }
 
+        // Само поръчки от текущия ден в Europe/Sofia — в полунощ списъкът
+        // се нулира сам и стари поръчки не се показват публично.
+        const today = sofiaDate(new Date(now));
         const inWindow = recent
-            .filter((o) => o.ts <= now && now - o.ts <= WINDOW_MS)
+            .filter((o) => o.ts <= now && sofiaDate(new Date(o.ts)) === today)
             .sort((a, b) => b.ts - a.ts);
 
-        const today = sofiaDate(new Date(now));
-        const ordersToday = inWindow.filter((o) => sofiaDate(new Date(o.ts)) === today).length;
+        const ordersToday = inWindow.length;
         const soldSince = recent
             .filter((o) => o.ts > PROMO_STOCK_SINCE && o.ts <= now)
             .reduce((sum, o) => sum + o.bottles, 0);

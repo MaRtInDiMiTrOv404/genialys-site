@@ -62,8 +62,8 @@
 
     <div class="grid">
       <div class="card"><h2>🟢 В сайта в момента</h2><div id="live"></div></div>
-      <div class="card"><h2>Фуния днес (24 ч)</h2><div class="funnel" id="funnel"></div></div>
-      <div class="card"><h2>Посещения по часове (24 ч)</h2><div class="hours" id="hours"></div><div class="muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>00ч</span><span>06ч</span><span>12ч</span><span>18ч</span><span>23ч</span></div></div>
+      <div class="card"><h2>Фуния днес</h2><div class="funnel" id="funnel"></div></div>
+      <div class="card"><h2>Посещения по часове днес</h2><div class="hours" id="hours"></div><div class="muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>00ч</span><span>06ч</span><span>12ч</span><span>18ч</span><span>23ч</span></div></div>
       <div class="card"><h2>От къде идват днес</h2><div id="sources"></div></div>
       <div class="card"><h2>Кампании (utm_campaign)</h2><div id="campaigns"></div></div>
       <div class="card"><h2>Градове днес</h2><div id="cities"></div></div>
@@ -73,7 +73,7 @@
     </div>
 
     <div class="card wide" style="margin-bottom:12px"><h2>⚡ Последни действия на живо</h2><div id="recent"></div></div>
-    <div class="card wide"><h2>🧾 Поръчки</h2><div id="orders"></div></div>
+    <div class="card wide"><h2>🧾 Поръчки <span id="ordersDate" class="muted"></span></h2><div style="display:flex;gap:8px;margin-bottom:10px"><button id="ordToday" type="button">Днес</button><button id="ordAll" type="button" style="opacity:.65">Всички</button></div><div id="orders"></div></div>
   </div>
 </div>
 <script>
@@ -90,6 +90,19 @@ function bars(el,rows,flags){
   const max=rows[0][1];
   el.innerHTML=rows.map(([k,v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between"><span>${flags?flag(k)+' ':''}${esc(k)}</span><b>${v}</b></div><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div></div>`).join('');
 }
+let ordersView='today',lastData=null;
+function renderOrders(){
+  if(!lastData)return;
+  const d=lastData;
+  $('ordersDate').textContent=ordersView==='today'?('— само днес ('+(d.date||'')+'), нулира се в полунощ'):'— последните 30';
+  $('ordToday').style.opacity=ordersView==='today'?'1':'.65';
+  $('ordAll').style.opacity=ordersView==='all'?'1':'.65';
+  const list=ordersView==='today'?d.orders:(d.ordersAll||d.orders);
+  $('orders').innerHTML=list.length?'<table><tr><th>Дата</th><th>Клиент</th><th>Телефон</th><th>Град / адрес</th><th>Пакет</th><th>Сума</th><th>Номер</th></tr>'+
+    list.map(o=>`<tr><td>${esc((o.placedAt||'').replace('T',' ').slice(0,16))}</td><td>${esc(o.name||o.customer?.name||'—')}</td><td>${esc(o.phone||o.customer?.phone||'—')}</td><td>${esc(o.city||o.customer?.city||'')} ${esc(o.address||o.customer?.address||'')}</td><td>${esc((o.items||[]).map(i=>i.name||i.id).join(', '))}</td><td>€${esc(o.total??'')}</td><td>${esc(o.ref||'')}</td></tr>`).join('')+'</table>':(ordersView==='today'?'<span class="muted">Днес още няма поръчки.</span>':'<span class="muted">Още няма поръчки в записа.</span>');
+}
+$('ordToday').onclick=()=>{ordersView='today';renderOrders()};
+$('ordAll').onclick=()=>{ordersView='all';renderOrders()};
 async function load(){
   const token=localStorage.getItem('genialys_admin')||'';
   const r=await fetch('/api/stats',{headers:{Authorization:'Bearer '+token}});
@@ -101,11 +114,11 @@ async function load(){
   const conv=t.visitors?Math.round(t.purchase/t.visitors*1000)/10:0;
   $('cards').innerHTML=[
     ['live',d.live.length,'човека в сайта сега'],
-    ['',t.visitors,'посетители (24 ч)'],
+    ['',t.visitors,'посетители днес'],
     ['',t.pageviews,'разгледани страници'],
     ['',t.addToCartPeople+' ('+t.addToCart+'×)','добавили в количката'],
     ['',t.beginCheckout,'започнали поръчка'],
-    ['',t.purchase,'поръчки (24 ч)'],
+    ['',d.ordersTodayCount??t.purchase,'поръчки днес'],
     ['',conv+'%','конверсия'],
     ['',w.visitors+' / '+w.addToCart+' / '+w.purchase,'7 дни: хора / колички / поръчки'],
   ].map(([c,v,l])=>`<div class="card ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
@@ -131,8 +144,7 @@ async function load(){
   bars($('devices'),d.devices); bars($('pages'),d.pages);
   $('recent').innerHTML='<table><tr><th>Час</th><th>Действие</th><th>От къде</th><th>Място</th><th>Страница</th><th>Стойност</th></tr>'+
     d.recent.map(e=>`<tr><td>${time(e.ts)}</td><td>${esc(LABEL[e.type]||e.type)}${e.bundle?' · '+esc(e.bundle):''}</td><td>${esc(e.sourceLabel)}${e.campaign?' · '+esc(e.campaign):''}</td><td>${flag(e.country)} ${esc(e.city||e.country||'—')}</td><td>${esc(e.page)}</td><td>${e.value?'€'+e.value:''}</td></tr>`).join('')+'</table>';
-  $('orders').innerHTML=d.orders.length?'<table><tr><th>Дата</th><th>Клиент</th><th>Телефон</th><th>Град / адрес</th><th>Пакет</th><th>Сума</th><th>Номер</th></tr>'+
-    d.orders.map(o=>`<tr><td>${esc((o.placedAt||'').replace('T',' ').slice(0,16))}</td><td>${esc(o.name||o.customer?.name||'—')}</td><td>${esc(o.phone||o.customer?.phone||'—')}</td><td>${esc(o.city||o.customer?.city||'')} ${esc(o.address||o.customer?.address||'')}</td><td>${esc((o.items||[]).map(i=>i.name||i.id).join(', '))}</td><td>€${esc(o.total??'')}</td><td>${esc(o.ref||'')}</td></tr>`).join('')+'</table>':'<span class="muted">Още няма поръчки в записа.</span>';
+  lastData=d; renderOrders();
 }
 $('go').onclick=()=>{localStorage.setItem('genialys_admin',$('token').value.trim());load()};
 $('token').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});

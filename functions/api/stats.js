@@ -7,8 +7,28 @@ export async function onRequestGet({ request, env }) {
   if (!env.ORDERS) return Response.json({ error: 'no storage' }, { status: 500 });
 
   const now = Date.now();
-  const dayAgo = now - 24 * 3600 * 1000;
   const weekAgo = now - 7 * 24 * 3600 * 1000;
+
+  // Начало на текущия ден в Europe/Sofia (00:00 София) като UTC timestamp.
+  // Дневните показатели се нулират автоматично в полунощ София.
+  function sofiaParts(ts) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Sofia', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date(ts));
+    const get = (t) => Number(parts.find((p) => p.type === t).value);
+    return { y: get('year'), m: get('month'), d: get('day'), h: get('hour'), min: get('minute'), s: get('second') };
+  }
+  function sofiaOffsetMs(ts) {
+    const p = sofiaParts(ts);
+    return Date.UTC(p.y, p.m - 1, p.d, p.h, p.min, p.s) - Math.floor(ts / 1000) * 1000;
+  }
+  const sp = sofiaParts(now);
+  const dayGuess = Date.UTC(sp.y, sp.m - 1, sp.d);
+  let dayStart = dayGuess - sofiaOffsetMs(dayGuess);
+  dayStart = dayGuess - sofiaOffsetMs(dayStart); // уточняване около DST преход
+  const todayDate = `${sp.y}-${String(sp.m).padStart(2, '0')}-${String(sp.d).padStart(2, '0')}`;
+  const sofiaHour = (ts) => sofiaParts(ts).h;
 
   async function listAll(prefix, limit = 1000) {
     const out = [];
@@ -33,7 +53,11 @@ export async function onRequestGet({ request, env }) {
     .sort((a, b) => (b.placedAt || '').localeCompare(a.placedAt || ''));
 
   const count = (list, fn) => list.filter(fn).length;
-  const today = events.filter((e) => e.ts >= dayAgo);
+  const today = events.filter((e) => e.ts >= dayStart && e.ts <= now);
+  const ordersToday = orders.filter((o) => {
+    const ts = Date.parse(o.placedAt || '');
+    return !isNaN(ts) && ts >= dayStart && ts <= now;
+  });
   const uniq = (list) => new Set(list.map((e) => e.sid).filter(Boolean)).size;
   const group = (list, key) => {
     const m = {};
@@ -70,11 +94,15 @@ export async function onRequestGet({ request, env }) {
     campaigns: group(today.filter((e) => e.campaign), 'campaign'),
     countries: group(today.filter((e) => e.type === 'pageview'), 'country'),
     countriesWeek: group(events.filter((e) => e.type === 'pageview'), 'country'),
-    hourly: Array.from({length:24},(_,h)=>count(today,e=>e.type==='pageview'&&new Date(e.ts).getHours()===h)),
+    hourly: Array.from({length:24},(_,h)=>count(today,e=>e.type==='pageview'&&sofiaHour(e.ts)===h)),
     cities: group(today.filter((e) => e.type === 'pageview' && e.city), 'city'),
     devices: group(today.filter((e) => e.type === 'pageview'), 'device'),
     pages: group(today.filter((e) => e.type === 'pageview'), 'page'),
     recent: events.slice(-40).reverse().map((e) => ({ ...e, sourceLabel: sourceOf(e) })),
-    orders: orders.slice(0, 30),
+    // Главният изглед в CRM е само днешните поръчки; историята остава в ordersAll.
+    date: todayDate,
+    orders: ordersToday.slice(0, 30),
+    ordersTodayCount: ordersToday.length,
+    ordersAll: orders.slice(0, 30),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
