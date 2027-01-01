@@ -98,7 +98,12 @@ export async function onRequestGet({ request, env }) {
     cities: group(today.filter((e) => e.type === 'pageview' && e.city), 'city'),
     devices: group(today.filter((e) => e.type === 'pageview'), 'device'),
     pages: group(today.filter((e) => e.type === 'pageview'), 'page'),
-    recent: events.slice(-40).reverse().map((e) => ({ ...e, sourceLabel: sourceOf(e) })),
+    // „Последни действия на живо“ — само последните 24 часа назад от сега.
+    recent: events
+      .filter((e) => e.ts >= now - 24 * 3600 * 1000 && e.ts <= now)
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 40)
+      .map((e) => ({ ...e, sourceLabel: sourceOf(e) })),
     // Главният изглед в CRM е само днешните поръчки; историята остава в ordersAll.
     date: todayDate,
     orders: ordersToday.slice(0, 30),

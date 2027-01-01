@@ -72,7 +72,7 @@
       <div class="card"><h2>Страници днес</h2><div id="pages"></div></div>
     </div>
 
-    <div class="card wide" style="margin-bottom:12px"><h2>⚡ Последни действия на живо</h2><div id="recent"></div></div>
+    <div class="card wide" style="margin-bottom:12px"><h2>⚡ Последни действия на живо <span class="muted">— последни 24 часа</span></h2><div id="recent"></div></div>
     <div class="card wide"><h2>🧾 Поръчки <span id="ordersDate" class="muted"></span></h2><div style="display:flex;gap:8px;margin-bottom:10px"><button id="ordToday" type="button">Днес</button><button id="ordAll" type="button" style="opacity:.65">Всички</button></div><div id="orders"></div></div>
   </div>
 </div>
@@ -142,8 +142,9 @@ async function load(){
   bars($('sources'),d.sources); bars($('campaigns'),d.campaigns);
   bars($('cities'),d.cities); bars($('countries'),d.countries,true);
   bars($('devices'),d.devices); bars($('pages'),d.pages);
-  $('recent').innerHTML='<table><tr><th>Час</th><th>Действие</th><th>От къде</th><th>Място</th><th>Страница</th><th>Стойност</th></tr>'+
-    d.recent.map(e=>`<tr><td>${time(e.ts)}</td><td>${esc(LABEL[e.type]||e.type)}${e.bundle?' · '+esc(e.bundle):''}</td><td>${esc(e.sourceLabel)}${e.campaign?' · '+esc(e.campaign):''}</td><td>${flag(e.country)} ${esc(e.city||e.country||'—')}</td><td>${esc(e.page)}</td><td>${e.value?'€'+e.value:''}</td></tr>`).join('')+'</table>';
+  $('recent').innerHTML=(d.recent&&d.recent.length)?('<table><tr><th>Час</th><th>Действие</th><th>От къде</th><th>Място</th><th>Страница</th><th>Стойност</th></tr>'+
+    d.recent.map(e=>`<tr><td>${time(e.ts)}</td><td>${esc(LABEL[e.type]||e.type)}${e.bundle?' · '+esc(e.bundle):''}</td><td>${esc(e.sourceLabel)}${e.campaign?' · '+esc(e.campaign):''}</td><td>${flag(e.country)} ${esc(e.city||e.country||'—')}</td><td>${esc(e.page)}</td><td>${e.value?'€'+e.value:''}</td></tr>`).join('')+'</table>')
+    :'<p class="muted">Няма действия през последните 24 часа.</p>';
   lastData=d; renderOrders();
 }
 $('go').onclick=()=>{localStorage.setItem('genialys_admin',$('token').value.trim());load()};
